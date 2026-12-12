@@ -39,3 +39,11 @@
 
 .electricalSeries { scroll-margin-top:100px; margin-top:40px; padding-top:40px; border-top:1px solid var(--line-strong); }
 .electricalSeries .copy > p { color:var(--muted); line-height:1.75; font-size:15px; }
+
+.plantFilm { grid-column:1/-1; display:flex; align-items:center; gap:16px; padding-block:8px; }
+.plantFilm img { width:clamp(72px,16vw,96px); height:auto; border-radius:4px; }
+.plantFilm strong,.plantFilm small { display:block; }
+.plantFilm strong { font:500 1.1rem/1.35 var(--font-heading),sans-serif; }
+.plantFilm small { color:var(--muted); font-size:13px; margin-bottom:3px; }
+.plantFilm svg { flex:none; }
+.plantFilm:hover strong,.plantFilm:focus-visible strong { text-decoration:underline; text-underline-offset:4px; }

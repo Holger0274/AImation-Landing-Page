@@ -68,6 +68,38 @@ export const APPLICATION_DEMOS = [
   },
 ] as const;
 
+export const PLANT_VIDEO = {
+  id: 'ri-schema-zur-3d-anlage', name: 'R&I / P&ID',
+  path: '/videos/ri-schema-zur-3d-anlage', related: '/#elektrik-entdecken',
+  seconds: 93, duration: '1:33', width: 1920, height: 1080, uploadDate: '2026-12-12',
+  de: {
+    topic: 'Vom R&I-Schema zur 3D-Anlage', status: 'Entwicklungsbeispiel',
+    headline: 'Was lässt sich aus dem R&I-Schema ableiten?',
+    description: 'Das Rohrleitungs- und Instrumentenfließschema (R&I-Schema) zeigt zwei Behälter. Im Film entsteht daraus ein 3D-Modell mit 73 Komponenten. Aus diesem Modell stammt die Stückliste.',
+    features: ['32 Kennzeichnungen im Schema nachvollziehen', 'Stückliste und Montagereihenfolge am Modell ansehen', 'Den Aufstellplan mit der räumlichen Anordnung vergleichen'],
+    note: 'Bei 1:04 geht es um den Trockenlaufschutz einer Pumpe. Der Füllstand von B01 wird erfasst. Ob die Pumpe bei niedrigem Füllstand abschaltet, bleibt im gezeigten Schema offen.',
+    poster: 'Vom R&I-Schema zum räumlichen Anlagenmodell',
+    chapters: [
+      { seconds: 18, title: 'Kennzeichnungen im Schema', text: 'Behälter, Pumpen und Messstellen zuordnen.' },
+      { seconds: 27, title: 'Die Anlage in 3D', text: 'Die Lage der Komponenten im Modell ansehen.' },
+      { seconds: 64, title: 'Trockenlaufschutz prüfen', text: 'Was passiert, wenn der Füllstand sinkt?' },
+    ],
+  },
+  en: {
+    topic: 'From a P&ID to a 3D plant model', status: 'Engineering example',
+    headline: 'What can you derive from a P&ID?',
+    description: 'The starting point is a piping and instrumentation diagram with two tanks. The film shows how it becomes a 3D model with 73 components and how the bill of materials is derived from that model.',
+    features: ['Trace 32 tags in the diagram', 'View the bill of materials and assembly sequence', 'Compare the layout drawing with the 3D arrangement'],
+    note: 'At 1:04 the film examines pump dry-run protection. The level in B01 is measured. The diagram leaves open whether the pump shuts down at low level.',
+    poster: 'From a piping and instrumentation diagram to a 3D plant model',
+    chapters: [
+      { seconds: 18, title: 'Tags in the diagram', text: 'Identify tanks, pumps and instruments.' },
+      { seconds: 27, title: 'The plant in 3D', text: 'See how the components fit together.' },
+      { seconds: 64, title: 'Check dry-run protection', text: 'What happens when the level drops?' },
+    ],
+  },
+} as const;
+
 // Existing recordings were added to the public site on 27 September 2026.
 // Dates describe the recordings, not the later creation of their watch pages.
 export const DEMO_VIDEOS = [
@@ -98,4 +130,5 @@ export const DEMO_VIDEOS = [
       poster: `Development Landscape: ${LANDSCAPE_SNAPSHOT.cases} application ideas across development phases`,
     },
   },
+  PLANT_VIDEO,
 ] as const;

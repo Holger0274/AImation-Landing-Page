@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { ELECTRICAL_VIDEO, ELECTRICAL_SHORT_CIRCUIT_VIDEO as nextVideo } from '@/lib/data/electrical-videos';
 import { ENGINEERING_EXTENSIONS } from '@/lib/data/engineering-extensions';
 import { ASSEMBLY_VIDEO } from '@/lib/data/assembly-video';
+import { PLANT_VIDEO } from '@/lib/data/demo-videos';
 import AssemblyPreview from './AssemblyPreview';
 import styles from './EngineeringExtensions.module.css';
 
@@ -46,7 +47,13 @@ export default function EngineeringExtensions({ en, showAssembly = true }: { en:
           <span className={styles.play}><Play size={16} aria-hidden="true" />{en ? 'Explore the fault scenarios' : 'Die Fehlerfälle erleben'}<span>{nextVideo.duration}</span></span>
         </Link>
         <div className={styles.copy}><p className="technical-label">KI × Elektro · {nextVideo.number}</p><h3><Link href={nextVideo.path}>{en ? 'The short-circuit test.' : 'Der Kurzschluss-Test.'}<ArrowUpRight size={20} aria-hidden="true" /></Link></h3><p>{en ? 'Forward and reverse at once. What does the model show when interlocks are missing? Follow the fault scenarios for a conveyor and then the star-delta design for a fan.' : 'Rechts und links gleichzeitig. Was zeigt das Modell, wenn Verriegelungen fehlen? Verfolgen Sie die Fehlerfälle am Förderband und anschließend den Stern-Dreieck-Entwurf für einen Lüfter.'}</p><Link href={nextVideo.path} className={styles.seriesLink}>{en ? 'Watch part 2 with chapters' : 'Teil 2 mit Kapiteln ansehen'} →</Link></div>
-      </article></div>
+      </article>
+      <Link href={PLANT_VIDEO.path} className={styles.plantFilm}>
+        <Image src={`/videos/demos/${PLANT_VIDEO.id}.webp`} width={192} height={108} sizes="96px" alt="" />
+        <span><small>{en ? 'Plant engineering' : 'Anlagenplanung'} · {PLANT_VIDEO.duration} min</small><strong>{PLANT_VIDEO[lang].topic}</strong></span>
+        <Play size={18} aria-hidden="true" />
+      </Link>
+      </div>
     </div>
   </section>;
 }
