@@ -8,6 +8,8 @@ export interface EngineeringArticle {
 }
 export const ARTICLE_DATE = '2026-10-31';
 export const ARTICLE_SOURCES: Record<string, { label: string; url: string }> = {
+  'wellen-pruefserie': { label: 'AImation, automatische Auswertung der 20 Wellenläufe (JSON)', url: '/belege/architektur/wellen-pruefserie.json' },
+  'stern-dreieck-protokoll': { label: 'AImation, beide OpenECraft-Prüfprotokolle (JSON)', url: '/belege/architektur/stern-dreieck-projektpruefung.json' },
   'aimation-drawing': { label: 'AImation: Technische Zeichnung der Welle (Originalfilm)', url: 'https://www.aimation.de/ai2cad/technische-zeichnung' },
   'onshape-projection': { label: 'Onshape: Ansichten auf dem Zeichnungsblatt projizieren', url: 'https://cad.onshape.com/help/Content/Drawing/projected_view.htm' },
   'onshape-drawing-dimensions': { label: 'Onshape: Maßbezüge und Toleranzangaben', url: 'https://cad.onshape.com/help/Content/Drawing/drawing_dimensions.htm' },

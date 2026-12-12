@@ -57,6 +57,7 @@ export const DRAWING_ARTICLE: VideoArticle = {
   ],
   sources: ['aimation-drawing', 'onshape-projection', 'onshape-drawing-dimensions'],
   related: [
+    { label: 'Wie ein KI-generiertes CAD-Modell gegen Sollmaße geprüft wird', href: '/blog/ki-cad-modell-zeichnung-deterministisch-pruefen' },
     { label: 'Die technische Zeichnung der Welle im Film ansehen', href: film },
     { label: 'Wie die Wellengeometrie vor der Ableitung geprüft wird', href: '/ai2cad/konstruktion-pruefen' },
     { label: 'Vom CAD-Modell zum CNC-Drehprogramm', href: '/blog/ki-cnc-drehprogramm-cad-cam' },

@@ -1,0 +1,53 @@
+{
+  "quelle": "OpenECraft, Projektprüfung an einer lokalen Kopie des Beispielprojekts Star-delta starter",
+  "datum": "2026-12-11",
+  "revision": "A",
+  "seiten": 8,
+  "betriebsmittel": 14,
+  "laeufe": [
+    {
+      "accepted": 0,
+      "errors": 0,
+      "issues": [
+        {
+          "accepted": false,
+          "args": [
+            "-T1",
+            "-K4"
+          ],
+          "check": "loads",
+          "code": "loads.0c06c2",
+          "fingerprint": "loads.0c06c2:3ca534e3:76",
+          "id": 76,
+          "key": "{}: no consumption data for {}",
+          "message": "-T1: keine Verbrauchsangaben für -K4",
+          "page": "2",
+          "severity": "info"
+        }
+      ],
+      "warnings": 0
+    },
+    {
+      "accepted": 0,
+      "errors": 0,
+      "issues": [
+        {
+          "accepted": false,
+          "args": [
+            "-T1",
+            "-K4"
+          ],
+          "check": "loads",
+          "code": "loads.0c06c2",
+          "fingerprint": "loads.0c06c2:3ca534e3:76",
+          "id": 76,
+          "key": "{}: no consumption data for {}",
+          "message": "-T1: keine Verbrauchsangaben für -K4",
+          "page": "2",
+          "severity": "info"
+        }
+      ],
+      "warnings": 0
+    }
+  ]
+}

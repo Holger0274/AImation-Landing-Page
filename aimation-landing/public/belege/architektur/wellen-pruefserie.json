@@ -1,0 +1,100 @@
+{
+  "quelle": "AI2Engineering, Prüfstand Welle mit Freistich, Auszug aus der automatischen Abnahmeauswertung",
+  "testsatz_fixiert_am": "2026-11-12",
+  "status": "Automatische Auswertung, Bestätigung im Prüfpult ausstehend.",
+  "laeufe": 20,
+  "faelle": [
+    "W01",
+    "W02",
+    "Z01",
+    "Z02"
+  ],
+  "laeufe_je_fall": 5,
+  "kriterien": [
+    {
+      "bezeichnung": "Freistich gegen hinterlegten Wissenseintrag geprüft",
+      "kennzahl": "K33 Freistich gegen das Wissen",
+      "erfuellt": 20,
+      "gesamt": 20,
+      "verfehlt": [],
+      "offen": [],
+      "entwicklung": [
+        10,
+        10
+      ],
+      "zurueckgehalten": [
+        10,
+        10
+      ]
+    },
+    {
+      "bezeichnung": "Maßkriterium erfüllt",
+      "kennzahl": "K1 Maße",
+      "erfuellt": 19,
+      "gesamt": 20,
+      "verfehlt": [
+        "W01 ai2e-11"
+      ],
+      "offen": [],
+      "entwicklung": [
+        9,
+        10
+      ],
+      "zurueckgehalten": [
+        10,
+        10
+      ]
+    },
+    {
+      "bezeichnung": "Keine Rückfrage nach einem hinterlegten Normwert",
+      "kennzahl": "K31 keine Rückfrage nach einem Normwert",
+      "erfuellt": 18,
+      "gesamt": 20,
+      "verfehlt": [
+        "W01 ai2e-13"
+      ],
+      "offen": [
+        "Z02 ai2e-4"
+      ],
+      "entwicklung": [
+        9,
+        10
+      ],
+      "zurueckgehalten": [
+        9,
+        10
+      ]
+    }
+  ],
+  "messbeispiel": {
+    "fall": "W01",
+    "lauf": "ai2e-11",
+    "toleranz_mm": 0.01,
+    "masse": [
+      {
+        "id": "M01",
+        "bezeichnung": "Gesamtlänge",
+        "einheit": "mm",
+        "soll": 262,
+        "ist": 262.0,
+        "abweichung": 0.0
+      },
+      {
+        "id": "M09",
+        "bezeichnung": "Länge Absatz_4",
+        "einheit": "mm",
+        "soll": 24,
+        "ist": 26.0,
+        "abweichung": 2.0
+      },
+      {
+        "id": "M13",
+        "bezeichnung": "Länge Absatz_6",
+        "einheit": "mm",
+        "soll": 24,
+        "ist": 22.0,
+        "abweichung": -2.0
+      }
+    ]
+  }
+}

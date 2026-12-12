@@ -1,9 +1,12 @@
+import { cadArchitecture, electricalArchitecture } from './architecture-articles';
 import { DRAWING_ARTICLE } from './drawing-article';
 import { MOBILE_CAD_ARTICLE } from './mobile-cad-article';
 import type { EngineeringArticle } from './engineering-articles';
 
 export interface VideoArticle extends Omit<EngineeringArticle, 'key'> {
   date: string;
+  contact?: { title: string; text: string };
+  evidence?: 'cad' | 'electrical';
   poster: string;
   posterAlt: string;
   videoHref: string;
@@ -13,6 +16,8 @@ export interface VideoArticle extends Omit<EngineeringArticle, 'key'> {
 }
 
 export const VIDEO_ARTICLES: VideoArticle[] = [
+  cadArchitecture,
+  electricalArchitecture,
   DRAWING_ARTICLE,
   MOBILE_CAD_ARTICLE,
   {
@@ -121,6 +126,7 @@ export const VIDEO_ARTICLES: VideoArticle[] = [
     ],
     sources: ['aimation-motor', 'aimation-kurzschluss', 'eplan-checks'],
     related: [
+      { label: 'KI-Schaltpläne mit OpenECraft prüfen: zwei Läufe am selben Projekt', href: '/blog/ki-schaltplan-regelwerk-projektpruefung' },
       { label: 'Teil 1: Vom Auftrag zum Motorabgang', href: '/ki-elektrik/schaltplan-motorabgang' },
       { label: 'Teil 2: Wendeschütz und Fehlerfälle im Modell', href: '/ki-elektrik/kurzschluss-wendeschuetz' },
       { label: 'Die Elektrikreihe im Überblick', href: '/ki-elektrik' },
