@@ -87,14 +87,16 @@ export const VIDEO_ARTICLES: VideoArticle[] = [
     videoHref: '/ki-elektrik/kurzschluss-wendeschuetz?t=42#video', videoLabel: 'Funktionsprüfung ansehen · ab 0:42 Min.',
     sourceNote: 'Die beschriebenen Abläufe stammen aus den beiden eigenen Videos von Holger Peschke. EPLAN dient als externe Quelle für den allgemeinen Zusammenhang zwischen Prüfkonfiguration, ausgewähltem Umfang und Prüfergebnis. Daraus folgt keine Aussage über einen EPLAN-Einsatz in den Videos. Die Empfehlungen für einen Pilot sind redaktionelle Vorschläge von AImation, keine Ergebnisse aus Kundenprojekten.',
     steps: [
-      { label: 'Auftrag und Annahmen', result: 'Teil 1 beginnt mit einem Pumpenmotor: 4 kW, 400 V, Direktanlauf. Die KI schlägt Werte vor und erhält Rückmeldung zu ihren Annahmen.', review: 'Welche Angaben sind vorgegeben, welche berechnet und welche noch offen?', href: '/ki-elektrik/schaltplan-motorabgang?t=49#video', linkLabel: 'Teil 1: Annahmen ab 0:49 ansehen' },
+      { label: 'Auftrag und Annahmen', result: 'Der Auftrag nennt einen Pumpenmotor mit 4 kW an 400 V im Direktanlauf. Der KI-Agent schlägt Komponenten vor und zeigt, welche Angaben er ergänzt hat. Bevor der Schaltplan entsteht, bekommt er Rückmeldung zu seinen Annahmen.', review: 'Welche Angaben sind vorgegeben, welche berechnet und welche noch offen?', href: '/ki-elektrik/schaltplan-motorabgang?t=49#video', linkLabel: 'Teil 1: Annahmen ab 0:49 ansehen' },
       { label: 'Schaltplan und Funktion', result: 'Der Motorabgang wird als Schaltplan dargestellt. In Teil 2 kommen Vorwärtslauf, Rückwärtslauf und Aus an einem Förderband hinzu.', review: 'Entspricht die modellierte Funktion dem vereinbarten Auftrag?', href: '/ki-elektrik/kurzschluss-wendeschuetz?t=42#video', linkLabel: 'Teil 2: Funktion ab 0:42 ansehen' },
       { label: 'Fehlerfall untersuchen', result: 'Teil 2 zeigt Fehlerfälle im Modell. Bei fehlenden Verriegelungen meldet die Demonstration einen Kurzschluss.', review: 'Welche Fälle wurden untersucht und welche Aussagen lassen sich aus dem Modell nicht ableiten?', href: '/ki-elektrik/kurzschluss-wendeschuetz?t=66#video', linkLabel: 'Teil 2: Modellprüfung ab 1:06 ansehen' },
     ],
     sections: [
       { id: 'auftrag-schaltplan', title: 'Der Auftrag ist der Anfang der Klärung', paragraphs: [
-        { text: 'In Teil 1 lautet der Ausgangspunkt sinngemäß: Ein Pumpenmotor mit 4 kW soll an 400 V im Direktanlauf betrieben werden. Die KI arbeitet mit diesen Angaben, schlägt Werte und Komponenten vor und bekommt Rückmeldung. Erst danach wird der Schaltplan dargestellt.' },
-        { text: 'Für einen Entwicklungsverantwortlichen liegt hier eine konkrete Prüffrage: Kann ich erkennen, was die KI aus meinem Auftrag übernommen hat und was sie selbst ergänzt? Eine stillschweigende Annahme kann im weiteren Ablauf wie eine bestätigte Vorgabe aussehen. Deshalb würde ich die Herkunft der Angaben bereits im Entwurf festhalten.' },
+        { text: 'Im Film zum Pumpenmotor lohnt es sich, bei Sekunde 49 anzuhalten. Welche Angaben stammen aus dem Auftrag, welche hat der Agent ergänzt? Wer den Entwurf später prüft, muss beides auseinanderhalten können. Ich würde deshalb schon beim ersten Vorschlag festhalten, welche Annahme die Elektroplanung bestätigt hat.' },
+      ], links: [
+        { label: 'Wie der Agent mit dem Schaltplaneditor arbeitet', href: '/blog/ki-schaltplan-regelwerk-projektpruefung' },
+        { label: 'Wie KI-Agenten Werkzeuge in der Entwicklung nutzen', href: '/ki-agenten-unternehmen' },
       ] },
       { id: 'zwei-beispiele', title: 'Motorabgang und Wendeschütz sind zwei verschiedene Beispiele', paragraphs: [
         { text: 'Teil 1 zeigt den Pumpenmotor und seine Schaltzustände. Teil 2 beginnt mit einem Förderband, ebenfalls mit 4 kW und 400 V, nun mit Vorwärts- und Rückwärtslauf. Das Förderband ist eine neue Aufgabe. Es wird nicht derselbe Pumpenschaltplan weitergeführt.' },

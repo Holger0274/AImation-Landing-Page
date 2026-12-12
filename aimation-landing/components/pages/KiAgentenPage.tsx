@@ -52,9 +52,8 @@ export default function KiAgentenPage() {
             className="text-muted font-inter leading-relaxed mb-8"
             style={{ fontSize: 'clamp(1rem, 2.5vw, 1.125rem)' }}
           >
-            Jeder redet 2026 über KI-Agenten. Die meisten können nicht erklären, was das eigentlich ist.
-            Kein Wunder: Die Begriffe werden wild durcheinandergeworfen. Chatbot, KI-Assistent, KI-Agent,
-            Multi-Agenten-System. Alles dasselbe? Überhaupt nicht.
+            Unser CAD-Agent liest eine Baugruppenzeichnung und schlägt eine Stückliste mit 15 Positionen vor.
+            Sobald die Konstruktion die Stückliste bestätigt, setzt er die 31 vorbereiteten Teile im CAD zusammen.
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -63,8 +62,9 @@ export default function KiAgentenPage() {
             className="text-muted font-inter leading-relaxed mb-10"
             style={{ fontSize: 'clamp(1rem, 2.5vw, 1.125rem)' }}
           >
-            Beispiele aus dem Engineering zeigen die Unterschiede. Damit Sie entscheiden können, ob ein KI-Agent für Ihr Unternehmen
-            Sinn ergibt. Oder ob eine einfachere Lösung reicht.
+            <Link href="/ai2cad/zeichnung-zu-baugruppe#video" className="text-magenta-light underline underline-offset-4">
+              Im Film ansehen, wie der CAD-Agent die Baugruppe zusammensetzt
+            </Link>
           </motion.p>
 
           {/* CTA */}
@@ -94,19 +94,15 @@ export default function KiAgentenPage() {
             <span className="text-magenta-light">30 Sekunden</span>
           </h2>
           <p className="text-muted font-inter leading-relaxed mb-4" style={{ fontSize: 'clamp(0.9rem, 2.2vw, 1rem)' }}>
-            Ein Chatbot antwortet auf Fragen. Sie fragen, er antwortet. Fragen Sie nichts, passiert
-            nichts. Er ist reaktiv.
+            Ein Chatbot kann erklären, wie sich aus einer Baugruppenzeichnung eine Stückliste ableiten lässt.
+            Ein KI-Agent erhält einen Arbeitsauftrag und kann dafür die angebundenen Werkzeuge bedienen.
           </p>
           <p className="text-muted font-inter leading-relaxed mb-10" style={{ fontSize: 'clamp(0.9rem, 2.2vw, 1rem)' }}>
-            Ein KI-Agent handelt eigenständig. Er bekommt ein Ziel, plant die Schritte, greift auf
-            Tools zu und liefert ein Ergebnis. Ohne dass Sie jeden Schritt vorgeben müssen. Er liest
-            Ihr Postfach, erkennt eine Reklamation, sucht die zugehörige Bestellung, prüft die
-            Lieferhistorie und schlägt eine Antwort vor. Alles in Sekunden. Ohne dass ein Mensch
-            auch nur eine Taste gedrückt hat.
-          </p>
-          <p className="text-dim font-inter italic mb-8" style={{ fontSize: 'clamp(0.875rem, 2vw, 1rem)' }}>
-            Der Unterschied ist wie zwischen einem Taschenrechner und einem Buchhalter. Beide rechnen.
-            Aber nur einer weiß, wann er rechnen muss.
+            Auch in der Elektroplanung lohnt sich ein Blick auf die Aufgabenverteilung. Der Agent schlägt
+            Komponenten vor. Welche Annahmen in den Entwurf eingehen, klärt er mit der Elektroplanung.{' '}
+            <Link href="/blog/ki-schaltplan-erstellen-pruefen#auftrag-schaltplan" className="text-magenta-light underline underline-offset-4">
+              Den Auftrag für einen Pumpenmotor im Schaltplanbeispiel nachvollziehen
+            </Link>
           </p>
 
           <div className="flex justify-center mb-10">
