@@ -50,7 +50,7 @@ export default function EngineeringExtensions({ en, showAssembly = true }: { en:
       </article>
       <Link href={PLANT_VIDEO.path} className={styles.plantFilm}>
         <Image src={`/videos/demos/${PLANT_VIDEO.id}.webp`} width={192} height={108} sizes="96px" alt="" />
-        <span><small>{en ? 'Plant engineering' : 'Anlagenplanung'} · {PLANT_VIDEO.duration} min</small><strong>{PLANT_VIDEO[lang].topic}</strong></span>
+        <span><small>{en ? 'Plant engineering' : 'Anlagenplanung'} · {PLANT_VIDEO.duration} min</small><strong>{PLANT_VIDEO[lang].topic}</strong><span className={styles.plantTeaser}>{PLANT_VIDEO[lang].teaser}</span></span>
         <Play size={18} aria-hidden="true" />
       </Link>
       </div>

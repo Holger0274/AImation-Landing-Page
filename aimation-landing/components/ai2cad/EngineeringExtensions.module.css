@@ -47,3 +47,4 @@
 .plantFilm small { color:var(--muted); font-size:13px; margin-bottom:3px; }
 .plantFilm svg { flex:none; }
 .plantFilm:hover strong,.plantFilm:focus-visible strong { text-decoration:underline; text-underline-offset:4px; }
+.plantTeaser { display:block; margin-top:4px; color:var(--muted); font-size:14px; line-height:1.45; }
