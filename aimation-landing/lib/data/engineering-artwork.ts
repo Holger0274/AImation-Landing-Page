@@ -15,7 +15,24 @@ export function engineeringArtworkSvg(kind: ArticleKey, variant = 0): string {
     <path d="M70 160l220 112 214-128M270 35v50M260 80h35M286 226v46M275 249h47" fill="none" stroke="${line}" opacity=".4"/>
   </g>`;
   let drawing = '';
-  if (kind === 'changes') {
+  if (kind === 'hosting') {
+    const local = variant === 0;
+    const destination = ['WERKSNETZ', 'DEUTSCHLAND', 'EU-ZONE'][variant];
+    const model = ['EIGENER SERVER', 'MIETSERVER', 'MODELLDIENST'][variant];
+    drawing = `<rect x="85" y="152" width="${local ? 830 : 355}" height="410" rx="18" fill="none" stroke="${line}" stroke-width="2" stroke-dasharray="9 7"/>
+      ${text(115,205,'WERKSNETZ',23)}
+      ${local ? '' : `<rect x="550" y="152" width="365" height="410" rx="18" fill="none" stroke="${blue}" stroke-width="2" stroke-dasharray="9 7"/>${text(575,205,destination,23)}`}
+      <g transform="translate(165 270)" fill="none" stroke="${line}" stroke-width="4">
+        <path d="M12 12h90l32 32v118H12Z M102 12v32h32 M28 132h85"/>
+        <circle cx="69" cy="82" r="25"/><path d="M33 82h72 M69 47v70"/>
+      </g>
+      <g fill="url(#metal)" stroke="${line}" stroke-width="3">
+        ${[278,328,378].map(y => `<rect x="640" y="${y}" width="175" height="40" rx="5"/><circle cx="664" cy="${y+20}" r="4" fill="${blue}"/>`).join('')}
+      </g>
+      <path d="M320 342h285l-19-14m19 14-19 14" stroke="${blue}" fill="none" stroke-width="4"/>
+      <path d="M610 387H325l19-14m-19 14 19 14" stroke="${line}" fill="none" stroke-width="3"/>
+      ${text(347,319,'AUSSCHNITT',20)}${text(370,428,'ANTWORT',20)}${text(126,466,local ? 'VERSUCH V-12' : 'SCHULUNG',20)}${text(126,496,local ? 'CAD / ZEICHNUNG' : 'MUSTERLUEFTER',20)}${text(126,526,local ? 'SOFTWARESTAND' : 'WARTUNGSBLATT',20)}${text(620,492,model,23)}`;
+  } else if (kind === 'changes') {
     drawing = `${text(150,104,variant === 2 ? 'H-204 / STAND OFFEN' : 'H-204 / REVISION C',17,.7)}${text(150,135,'SCHEMATISCHE DARSTELLUNG',11,.4)}
       <g opacity="${variant === 2 ? '.4' : '1'}">${plate(200,315,true)}${plate(200,170)}
       <path d="M325 480V334M643 480V335M470 315V170" stroke="${blue}" opacity=".45" stroke-dasharray="4 7"/>

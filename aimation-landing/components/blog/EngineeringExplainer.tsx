@@ -6,7 +6,14 @@ import type { ArticleKey } from '@/lib/data/engineering-articles';
 import s from './engineering-article.module.css';
 import EngineeringArtwork from './EngineeringArtwork';
 
+const hosting = [
+  { label: 'Im Werk', title: 'Der Prototyp bleibt im Projekt.', text: 'Für V-12 vergleicht der interne Assistent Messkurve, Zeichnungsstand und Softwareversion. Suche, Modell und Protokolle liegen im Firmennetz. Zugriff hat das berechtigte Projektteam.' },
+  { label: 'Deutsche Cloud', title: 'Ein Musterlüfter für die Schulung.', text: 'Zwei frei erfundene Wartungsblätter dürfen nach Freigabe zum gemieteten Modellserver in Deutschland. Der Server erhält nur die Schulungsunterlagen. Das Greiferprojekt bleibt intern.' },
+  { label: 'EU-Modelldienst', title: 'Die Übungsaufgabe geht an den EU-Dienst.', text: 'Auch hier erhält der Dienst ausschließlich die freigegebenen Wartungsblätter des Musterlüfters. Wo die Anfrage verarbeitet wird, hängt von der gebuchten Bereitstellung ab.' },
+];
+
 const figureNotes: Record<ArticleKey, { title: string; text: string }[]> = {
+  hosting,
   requirements: [
     { title: 'Die offene Angabe sichtbar machen.', text: 'Zeichnung und Anforderung gehören zusammen. Die Markierung verweist auf den ausgewählten Prüfausschnitt.' },
     { title: 'Zwei Vorgaben, eine Rückfrage.', text: 'Die beiden Anforderungs-IDs bleiben gemeinsam sichtbar. Das Fachteam klärt, ob dieselbe Variante gemeint ist.' },
@@ -43,10 +50,10 @@ const changes = [
 export default function EngineeringExplainer({ kind }: { kind: ArticleKey }) {
   const [selected, setSelected] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  const options = kind === 'requirements' ? requirements : kind === 'knowledge' ? knowledge : changes;
+  const options = kind === 'requirements' ? requirements : kind === 'knowledge' ? knowledge : kind === 'hosting' ? hosting : changes;
   const itemId = `explainer-${kind}`;
   return <div className={s.explainer}>
-    <div className={s.consoleHeader}><span>AImation / {kind === 'requirements' ? 'Anforderungsprüfung' : kind === 'knowledge' ? 'Quellenprüfung' : 'Änderungsprüfung'}</span><span>Interaktives Beispiel</span></div>
+    <div className={s.consoleHeader}><span>AImation / {kind === 'requirements' ? 'Anforderungsprüfung' : kind === 'knowledge' ? 'Quellenprüfung' : kind === 'hosting' ? 'Datenweg' : 'Änderungsprüfung'}</span><span>Interaktives Beispiel</span></div>
     <div className={s.options} role="group" aria-label="Beispiel auswählen">
       {options.map((option, index) => <button type="button" key={option.label} aria-pressed={selected === index} aria-controls={itemId} onClick={() => { setSelected(index); setRevealed(false); }}>{option.label}</button>)}
     </div>

@@ -1,4 +1,6 @@
-export type ArticleKey = 'requirements' | 'knowledge' | 'changes';
+import { developmentDataArticle } from './development-data-article';
+
+export type ArticleKey = 'requirements' | 'knowledge' | 'changes' | 'hosting';
 export interface EngineeringArticle {
   key: ArticleKey; slug: string; title: string; shortTitle: string; tag: string; description: string;
   date?: string;
@@ -8,6 +10,13 @@ export interface EngineeringArticle {
 }
 export const ARTICLE_DATE = '2026-10-31';
 export const ARTICLE_SOURCES: Record<string, { label: string; url: string }> = {
+  'nvidia-spark-lokal': { label: 'NVIDIA zum lokalen Modellbetrieb mit vLLM auf DGX Spark', url: 'https://build.nvidia.com/spark/vllm/over' },
+  'openai-persoenliche-konten': { label: 'OpenAI zur Trainingsnutzung persönlicher Unterhaltungen', url: 'https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/' },
+  'openai-firmenkonten': { label: 'OpenAI zum Umgang mit Geschäftsdaten', url: 'https://openai.com/enterprise-privacy/' },
+  'ollama-lokal': { label: 'Ollama zur lokalen Modelllaufzeit', url: 'https://docs.ollama.com/faq' },
+  'hetzner-kopien': { label: 'Hetzner zu Standorten von Backups und Snapshots', url: 'https://docs.hetzner.com/de/cloud/servers/backups-snapshots/faq/' },
+  'azure-verarbeitung': { label: 'Microsoft zu Datenverarbeitung und Speicherorten in Foundry', url: 'https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy' },
+  'eurlex-dsgvo': { label: 'DSGVO im Wortlaut bei EUR-Lex', url: 'https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679' },
   'wellen-pruefserie': { label: 'AImation, automatische Auswertung der 20 Wellenläufe (JSON)', url: '/belege/architektur/wellen-pruefserie.json' },
   'stern-dreieck-protokoll': { label: 'AImation, beide OpenECraft-Prüfprotokolle (JSON)', url: '/belege/architektur/stern-dreieck-projektpruefung.json' },
   'aimation-drawing': { label: 'AImation: Technische Zeichnung der Welle (Originalfilm)', url: 'https://www.aimation.de/ai2cad/technische-zeichnung' },
@@ -38,6 +47,7 @@ export const ARTICLE_SOURCES: Record<string, { label: string; url: string }> = {
   }
 };
 export const ENGINEERING_ARTICLES: EngineeringArticle[] = [
+  developmentDataArticle,
   {
     "key": "requirements",
     "slug": "ki-lastenheft-anforderungen-pruefen",
