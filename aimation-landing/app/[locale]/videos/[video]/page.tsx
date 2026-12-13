@@ -1,3 +1,4 @@
+import { PLANT_LAYOUT_ARTICLE } from '@/lib/data/plant-layout-article';
 import { videoUploadDate } from '@/lib/seo/video-date';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
@@ -64,6 +65,7 @@ export default async function DemoVideoPage({ params }: { params: Params }) {
           <h2>{copy.headline}</h2><p>{copy.description}</p>
           <ul>{copy.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
           <p id="demo-review" className={styles.watchReview}>{copy.note}</p>
+          {video.id === PLANT_VIDEO.id && !en && <p><Link href={`/blog/${PLANT_LAYOUT_ARTICLE.slug}`}>{PLANT_LAYOUT_ARTICLE.title} →</Link></p>}
           <p className={styles.author}>{en ? 'From the development work of Holger Peschke, AImation.' : 'Aus der Entwicklungsarbeit von Holger Peschke, AImation.'} <Link href="/facts/holger-peschke">{en ? 'Engineering background' : 'Zum fachlichen Hintergrund'} →</Link></p>
         </div>
         <nav className={styles.watchChapters} aria-label={en ? 'More demonstration videos' : 'Weitere Demonstrationsvideos'}>

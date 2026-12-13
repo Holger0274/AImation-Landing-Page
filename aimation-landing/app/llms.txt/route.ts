@@ -1,3 +1,4 @@
+import { PLANT_LAYOUT_ARTICLE } from '@/lib/data/plant-layout-article';
 import { PRODUCT_DEVELOPMENT_ARTICLE } from '@/lib/data/product-development-article';
 import { ELECTRICAL_VIDEOS } from '@/lib/data/electrical-videos';
 import { VIDEO_ARTICLES } from '@/lib/data/video-articles';
@@ -62,6 +63,8 @@ ${AI2CAD_VIDEOS.map(chapter => `- [${chapter.kind} ${chapter.number}: ${chapter.
 ${ELECTRICAL_VIDEOS.map(video => `- [KI × Elektro ${video.number}: ${video.de.title}](${siteUrl}${video.path}): ${video.de.description} ${video.de.check} Autor: Holger Peschke. Veröffentlicht: ${video.uploadDate}. Dauer: ${video.duration}.`).join('\n')}
 
 ## Fachartikel zur technischen Produktentwicklung
+
+- [${PLANT_LAYOUT_ARTICLE.title}](${siteUrl}/blog/${PLANT_LAYOUT_ARTICLE.slug}): ${PLANT_LAYOUT_ARTICLE.description}
 
 - [${PRODUCT_DEVELOPMENT_ARTICLE.title}](${siteUrl}/blog/${PRODUCT_DEVELOPMENT_ARTICLE.slug}): ${PRODUCT_DEVELOPMENT_ARTICLE.description} Redaktionelle Einordnung; eigenständige Demonstrationen, kein durchgehendes Kundenprojekt.
 

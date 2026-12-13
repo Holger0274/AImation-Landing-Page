@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 244" role="img" aria-labelledby="title"><title id="title">Leitung im Ausbauweg</title>
+ <defs><pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#a2b3b0"/></pattern></defs>
+ <rect width="490" height="244" fill="#faf9f7"/>
+ <g font-family="Arial,sans-serif" fill="#071013"><text x="19" y="30" font-size="19" font-weight="bold">Variante A</text><text x="470" y="30" text-anchor="end" font-size="14">Draufsicht · gleiche Höhe</text>
+ <path d="M18 49h454" stroke="#b8c2bf"/>
+ <rect x="31" y="104" width="172" height="61" rx="4" fill="#dee5e1" stroke="#263b40" stroke-width="2"/>
+ <circle cx="64" cy="135" r="20" fill="#faf9f7" stroke="#263b40" stroke-width="2"/><path d="M84 135h21" stroke="#263b40" stroke-width="4"/><rect x="105" y="115" width="84" height="40" rx="5" fill="#faf9f7" stroke="#263b40" stroke-width="2"/><text x="147" y="141" text-anchor="middle" font-size="16">Motor</text>
+ <rect x="204" y="102" width="171" height="64" fill="url(#h)" stroke="#3b5358" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M220 134h64m-9-7 9 7-9 7" fill="none" stroke="#263b40" stroke-width="3"/>
+ <path d="M321 67V198" fill="none" stroke="#344f57" stroke-width="8" stroke-linejoin="round"/><circle cx="321" cy="67" r="5" fill="#faf9f7" stroke="#344f57" stroke-width="3"/><circle cx="321" cy="198" r="5" fill="#faf9f7" stroke="#344f57" stroke-width="3"/>
+ <text x="19" y="226" font-size="17">Leitung im Ausbauweg</text></g></svg>

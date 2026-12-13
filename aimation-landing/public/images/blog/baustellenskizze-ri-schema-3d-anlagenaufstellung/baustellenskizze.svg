@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 455" role="img" aria-labelledby="t d">
+<title id="t">Baustellenskizze mit Bezugsecke, Anschluss und Ausbaufläche</title><desc id="d">Lehrbeispiel in Draufsicht. Vom Bezugspunkt A bis zur Achse des Kühlwasseranschlusses sind 2400 Millimeter als Beispielmaß eingetragen. Die Höhe über Fertigfußboden ist offen. Der Ausbauweg liegt rechts vom Pumpenmotor.</desc>
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#deded7" stroke-width=".8"/></pattern><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9L9 0" stroke="#8c9da1"/></pattern></defs>
+<rect width="640" height="455" fill="#faf9f7"/><rect width="640" height="455" fill="url(#grid)"/>
+<g font-family="Arial,sans-serif" fill="#071013"><text x="29" y="34" font-size="18" font-weight="bold">Ortstermin · Draufsicht</text><text x="611" y="34" text-anchor="end" font-size="15">Skizze ohne Maßstab</text>
+<g fill="none" stroke="#263b40"><path d="M79 365L78 143 553 142" stroke-width="8"/><path d="M84 364L83 149 555 147" stroke-width="1.2"/><path d="M78 132V72 M402 130V72 M78 87H402 M73 92l10-10 M397 92l10-10" stroke-width="1.8"/></g>
+<rect x="163" y="69" width="156" height="27" fill="#faf9f7"/><text x="240" y="89" text-anchor="middle" font-size="21">2 400 mm</text>
+<circle cx="78" cy="142" r="6" fill="#071013"/><text x="95" y="174" font-size="18">A · Bezugsecke</text>
+<path d="M402 130v38m-9-3h18m-18 5h18" stroke="#071013" stroke-width="4"/><text x="427" y="128" font-size="17">Kühlwasser</text>
+<path d="M414 175l22 21h142" fill="none" stroke="#596c71" stroke-width="1.5"/><text x="435" y="219" font-size="17">Höhe noch offen</text>
+<rect x="132" y="267" width="167" height="70" rx="4" fill="#e1e6e3" stroke="#263b40" stroke-width="2"/><circle cx="166" cy="302" r="19" fill="none" stroke="#263b40" stroke-width="2"/><rect x="198" y="282" width="78" height="39" rx="5" fill="#faf9f7" stroke="#263b40" stroke-width="2"/><text x="237" y="307" text-anchor="middle" font-size="17">Motor</text>
+<rect x="300" y="268" width="156" height="68" fill="url(#hatch)" stroke="#263b40" stroke-dasharray="6 4"/>
+<path d="M315 301h116m-12-8 12 8-12 8" stroke="#071013" stroke-width="3" fill="none"/>
+<text x="132" y="363" font-size="18">Pumpe P01A</text><text x="306" y="363" font-size="18">Ausbaurichtung</text>
+<path d="M28 393h584" stroke="#a2aaa8"/><text x="29" y="420" font-size="16">Beispielmaß in der Ebene · Höhenbezug: Oberkante Fertigfußboden</text></g></svg>

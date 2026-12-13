@@ -1,3 +1,4 @@
+import { PLANT_LAYOUT_ARTICLE } from '@/lib/data/plant-layout-article';
 import Image from 'next/image';
 import { PRODUCT_DEVELOPMENT_ARTICLE } from '@/lib/data/product-development-article';
 import { MOBILE_CAD_ARTICLE } from '@/lib/data/mobile-cad-article';
@@ -39,6 +40,10 @@ const breadcrumbs = [
 ];
 
 const ARTICLES = [
+  {
+    ...PLANT_LAYOUT_ARTICLE, excerpt: PLANT_LAYOUT_ARTICLE.description, readingTime: '6 Min.',
+    relatedPillar: { label: 'Film zur Anlagenaufstellung', href: '/videos/ri-schema-zur-3d-anlage' },
+  },
   ...[PRODUCT_DEVELOPMENT_ARTICLE, ...VIDEO_ARTICLES, ...ENGINEERING_ARTICLES].map(article => ({
     slug: article.slug, title: article.title, excerpt: article.description,
     tag: article.tag, date: article.date ?? ARTICLE_DATE, readingTime: `${articleReadingMinutes(article)} Min.`,
@@ -186,7 +191,7 @@ export default async function BlogOverviewPage({
                 key={article.slug}
                 className="bg-surface rounded-2xl border border-line p-6 md:p-8 hover:border-[#f90093] hover:shadow-md transition-all duration-200 group"
               >
-                {[PRODUCT_DEVELOPMENT_ARTICLE, ...VIDEO_ARTICLES, ...ENGINEERING_ARTICLES].some(item => item.slug === article.slug) && <Link href={`/blog/${article.slug}`} className="block relative aspect-[1200/630] rounded-xl overflow-hidden mb-6" tabIndex={-1} aria-hidden="true"><Image src={`/blog/${article.slug}/opengraph-image`} alt="" fill sizes="(max-width: 768px) 90vw, 800px" unoptimized /></Link>}
+                {[PLANT_LAYOUT_ARTICLE, PRODUCT_DEVELOPMENT_ARTICLE, ...VIDEO_ARTICLES, ...ENGINEERING_ARTICLES].some(item => item.slug === article.slug) && <Link href={`/blog/${article.slug}`} className="block relative aspect-[1200/630] rounded-xl overflow-hidden mb-6" tabIndex={-1} aria-hidden="true"><Image src={article.slug === PLANT_LAYOUT_ARTICLE.slug ? `/images/blog/${article.slug}/anlage.webp` : `/blog/${article.slug}/opengraph-image`} alt="" fill sizes="(max-width: 768px) 90vw, 800px" unoptimized /></Link>}
                 <div className="flex flex-wrap items-center gap-3 mb-4">
                   <span className="inline-flex items-center px-3 py-1 rounded-full bg-ground border border-line text-xs font-heading font-semibold text-ink">
                     {article.tag}
