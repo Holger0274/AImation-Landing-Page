@@ -20,9 +20,10 @@ for (const prefix of ['', '/en']) {
   for (const tag of home.matchAll(/<video\b[^>]*>/g)) {
     assert(/preload="none"/.test(tag[0]) && !/autoplay/i.test(tag[0]), 'No initial homepage video download');
   }
-  assert(home.includes('id="wellentest"') && home.includes('href="#wellentest"'), 'Trial linked from hero');
-  assert.match(home, /<input\b[^>]*id="review-minutes"[^>]*value="20"/, '20 minutes for review and corrections');
-  assert(home.includes('6½') && home.includes('625') && home.includes('45 min'), 'Rounded time and exact example totals');
+  assert(!/id="(?:wellentest|zeitwert|cad-system|bridge|jahrespotenzial|annual-result|showMold|review-minutes)"/.test(home), 'No repeated test or calculator after the story');
+  assert(!/Die Gesamtlänge stimmt. Der Einstich sitzt falsch|Ein neues Signal verändert das|Funktioniert das auch mit unserem CAD-System|Will this work with our CAD system/.test(home), 'No duplicate examples or CAD FAQ in content or schema');
+  assert(home.includes(`href="${prefix}/wirtschaftlichkeit#zeitpotenzial"`), 'Savings calculator linked on its own page');
+  assert(home.includes('id="winLayer"') && home.includes('6½') && home.includes('625') && home.includes('45 min'), 'Time comparison stays in the story');
   assert(home.includes('href="'+prefix+'/zusammenarbeit#pilot"'), 'Pilot plan linked');
   for (const path of paths) assert(home.includes(`href="${prefix}${path}`), `Homepage entry to ${path}`);
   for (const path of ['', ...paths]) {

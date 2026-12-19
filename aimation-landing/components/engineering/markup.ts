@@ -42,9 +42,8 @@ export function storyMarkup(en: boolean) {
 <button id="talk" type="button" class="btn" aria-haspopup="dialog">${en ? "Free consultation " : "Erstgespräch "}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ext"/></svg></button>
 <button class="act" id="watch" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>
 <path id="playicon" d="M10 8l6 4-6 4Z" fill="currentColor"/></svg><span id="playtext">${en ? "See the test" : "Test ansehen"}</span></button>
-</div><div class="jump"><a id="to-costs" href="#zeitwert">${en ? "Estimate time saved ↓" : "Zeitgewinn berechnen ↓"}</a><a id="to-year" href="#jahrespotenzial" hidden>${en ? "Other components ↓" : "Weitere Bauteile berechnen ↓"}</a><a id="film-links" href="#entwicklung-erleben" hidden>Videos ↓</a>
+</div><div class="jump"><a id="to-costs" href="${en ? '/en' : ''}/wirtschaftlichkeit#zeitpotenzial" hidden>${en ? "Estimate time saved ↗" : "Zeitgewinn berechnen ↗"}</a><a id="film-links" href="#entwicklung-erleben" hidden>Videos ↓</a>
 <a id="pilot-link" href="#prozess" hidden>${en ? "How it works and what it costs ↓" : "Ablauf und Preise ↓"}</a>
-<a id="cad-link" href="#cad-system" hidden>${en ? "Our CAD system?" : "Unser CAD-System?"} ↓</a>
 <button type="button" class="open" aria-haspopup="dialog" hidden>${en ? "A2 drawing ↗" : "A2-Zeichnung ↗"}</button>
 <button type="button" id="toHousing">${en ? "Housing →" : "Gehäuse →"}</button>
 <button type="button" id="toRules" hidden>${en ? "Shaft ↑" : "Zur Welle ↑"}</button>

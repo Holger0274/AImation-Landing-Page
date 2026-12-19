@@ -271,12 +271,10 @@ export function enableIntro(hero, en, openLeadForm) {
       $('#statusTag').hidden = step === 0;
       $('#statusTag').textContent = step === 0 ? '' : label;
       title.classList.toggle('tight', step >= 2);
-      $('#talk').firstChild.textContent = step === 6 ? en ? "Use your own figures " : 'Selbst nachrechnen ' : step === 7 || step === 8 ? en ? "Compare M4 and M5 " : 'M4 und M5 vergleichen ' : step === 9 ? en ? "Check clearance " : 'Abstand zur Dichtnut ' : step >= 10 && step <= 12 ? en ? "Trace change " : 'Änderung verfolgen ' : step === 13 ? en ? "Request a call " : 'Erstgespräch anfragen ' : en ? "Free consultation " : 'Erstgespräch ';
-      $('#talk').setAttribute('aria-haspopup', step >= 6 && step <= 8 ? 'false' : 'dialog');
+      $('#talk').firstChild.textContent = step === 6 ? en ? "Discuss savings " : 'Ersparnis besprechen ' : step === 7 || step === 8 ? en ? "Compare M4 and M5 " : 'M4 und M5 vergleichen ' : step === 9 ? en ? "Check clearance " : 'Abstand zur Dichtnut ' : step >= 10 && step <= 12 ? en ? "Trace change " : 'Änderung verfolgen ' : step === 13 ? en ? "Request a call " : 'Erstgespräch anfragen ' : en ? "Free consultation " : 'Erstgespräch ';
+      $('#talk').setAttribute('aria-haspopup', step === 7 || step === 8 ? 'false' : 'dialog');
       $('#toWerk').hidden = step >= 10;
-      $('#to-costs').hidden = step >= 6;
-      $('#to-year').hidden = step !== 6;
-      $('#cad-link').hidden = step !== 2;
+      $('#to-costs').hidden = step !== 6;
       $('#film-links').hidden = step < 6 || step === 13;
       $('#toHousing').hidden = step >= 7;
       $('#toRules').hidden = step < 7 || step === 13;
@@ -680,8 +678,6 @@ export function enableIntro(hero, en, openLeadForm) {
     $('#moldDetail').showModal();
   }
   listen($('#toolOpen'), 'click', moldOpen);
-  const lowerLink = document.getElementById('showMold');
-  if (lowerLink) listen(lowerLink, 'click', moldOpen);
   listen($('#toRules'), 'click', () => jump(0));
   listen($('#toHousing'), 'click', () => jump(7));
   listen($('#toWerk'), 'click', () => jump(10));
@@ -705,22 +701,9 @@ export function enableIntro(hero, en, openLeadForm) {
   }
   listen(zoomButton, 'click', () => setZoom(zoomButton.getAttribute('aria-pressed') !== 'true'));
   listen($('#drawing'), 'close', () => setZoom(false));
-  function openCalculator(event) {
-    const box = document.getElementById('zeitwert');
-    if (!box) return;
-    event?.preventDefault?.();
-    halt();
-    box.open = true;
-    box.scrollIntoView({ block: 'start' });
-    box.querySelector('summary').focus({ preventScroll: true });
-  }
-  listen($('#to-costs'), 'click', openCalculator);
-  const calculatorLink = document.querySelector('#bridge a[href="#zeitwert"]');
-  if (calculatorLink) listen(calculatorLink, 'click', openCalculator);
   listen($('#talk'), 'click', () => {
     halt();
-    if (step === 6) openCalculator();
-    else if (step === 7 || step === 8) jump(9);
+    if (step === 7 || step === 8) jump(9);
     else if (step === 9) $('#wgMath').showModal();
     else if (step >= 10 && step <= 12) $('#trace').showModal();
     else openLeadForm();

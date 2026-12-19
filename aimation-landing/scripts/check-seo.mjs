@@ -137,7 +137,7 @@ for (const locale of ['', '/en']) {
   const fields = [...sheet.matchAll(/<select\b[^>]*id="(review-\d+)"/g)].map(m => m[1]);
   assert.equal(new Set(fields).size, 12, `${review}: review fields`);
   for (const id of fields) assert(sheet.includes(`for="${id}"`), `${review}: missing label for ${id}`);
-  for (const route of [locale || '/', locale + '/ai2cad/technische-zeichnung']) {
+  for (const route of [locale + '/ki-produktentwicklung', locale + '/ai2cad/technische-zeichnung']) {
     assert(rendered.get(route).html.includes(`href="${review}"`), `${route}: missing link to drawing review`);
   }
   const company = rendered.get(`${locale}/facts/aimation`);

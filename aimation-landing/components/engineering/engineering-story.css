@@ -158,17 +158,6 @@ html:has(#w01intro),body:has(#w01intro){overflow-x:clip!important;overflow-y:vis
 #w01intro #scene{overflow:hidden}
 #w01intro #title.tight{font-size:clamp(42px,min(4.8vw,8vh),82px)}
 #w01intro #talk{letter-spacing:-.02em}
-#zeitwert .fieldrow{display:flex;gap:14px;flex-wrap:wrap;margin:5px 0 15px}
-#zeitwert .fieldrow label{display:block;flex:1 1 124px;font-size:14px;color:#e3eaed}
-#zeitwert .fieldrow input{display:block;font:500 17px var(--font-body),sans-serif;width:100%;padding:11px 13px;border:1px solid #718289;border-radius:6px;min-height:46px;color:#faf9f7;background:#071013;margin:7px 0}
-#zeitwert #capacity{display:block;font:500 clamp(20px,2vw,28px)/1.27 var(--font-heading),sans-serif;color:#faf9f7}
-#zeitwert .assumption{font-size:14px;line-height:1.55;margin-bottom:16px}
-#zeitwert .calcreset{color:#faf9f7;font-size:14px;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#f90093;cursor:pointer}
-#bridge{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:5%;padding-block:clamp(38px,5vw,82px);border-top:1px solid #faf9f72b}
-#bridge p{font-size:clamp(16px,1.3vw,20px);line-height:1.55;color:#d4dfe3}
-#bridge blockquote{margin:0;max-width:19ch;font:500 clamp(32px,3.8vw,56px)/1.08 var(--font-heading),sans-serif;letter-spacing:-.046em}
-#bridge blockquote span{color:#f90093}
-#bridge a{margin-top:13px;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:#f90093;text-underline-offset:6px}
 @media(min-width:901px){
  #w01intro.enhanced #track{height:calc(100svh + 186vh)}
  #w01intro #title{margin-block:clamp(14px,2vh,22px)}
@@ -194,7 +183,6 @@ html:has(#w01intro),body:has(#w01intro){overflow-x:clip!important;overflow-y:vis
  #w01intro #title.tight{font-size:clamp(33px,7vw,55px)}
  #w01intro .switch{gap:6px}
  #w01intro .flow{gap:2px}
- #bridge{display:block}#bridge blockquote{margin-bottom:20px}
 }
 @media(max-width:400px){#w01intro .flow button{font-size:9.7px;letter-spacing:-.04em}#w01intro .flow{margin-left:-2%;margin-right:-2%}#w01intro .jump button,#w01intro .jump a{font-size:13px}}
 @media(max-width:350px){#w01intro .flow{grid-template-columns:repeat(3,1fr)}#w01intro .flow button{font-size:12px}}
@@ -392,21 +380,19 @@ html:has(#w01intro),body:has(#w01intro){overflow-x:clip!important;overflow-y:vis
 #w01intro #moldDetail p{line-height:1.55;font-size:15px;margin-inline:0}
 #w01intro #moldDetail .moldNote{font-size:13px;border-top:1px solid #faf9f733;color:#c9d2d5;padding-top:12px}
 #praxisbeispiele{background:#071013;color:#faf9f7;border-block:1px solid #faf9f724;scroll-margin-top:86px}
-#praxisbeispiele .proofgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,104px);padding-block:clamp(38px,5vw,82px);text-align:left}
-#praxisbeispiele .proofgrid{row-gap:32px}#praxisbeispiele .purpose{grid-column:1/-1;padding-bottom:24px;border-bottom:1px solid #faf9f724}#praxisbeispiele .purpose p{max-width:83ch;color:#faf9f7;font-size:clamp(18px,1.52vw,24px);text-wrap:pretty}#praxisbeispiele h2{font:600 clamp(26px,2.35vw,42px)/1.12 var(--font-heading),Arial,sans-serif;letter-spacing:-.04em;margin:12px 0 16px;text-wrap:balance}
-#praxisbeispiele p{line-height:1.58;color:#d4dfe3;font-size:clamp(16px,1.15vw,19px);margin:0}
+#praxisbeispiele .purpose{padding-block:clamp(34px,4vw,60px);text-align:left}
+#praxisbeispiele h2{font:600 clamp(26px,2.35vw,42px)/1.12 var(--font-heading),Arial,sans-serif;letter-spacing:-.04em;margin:12px 0 16px;text-wrap:balance}
+#praxisbeispiele p{max-width:72ch;line-height:1.58;color:#d4dfe3;font-size:clamp(16px,1.15vw,19px);margin:0}
 #praxisbeispiele small{color:#c3d0d5;font:600 12px/1.45 var(--font-body),Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase}
-#praxisbeispiele a,#praxisbeispiele button{display:inline-flex;align-items:center;color:#faf9f7;min-height:44px;margin:12px 0 0;padding:0;background:transparent;text-decoration:underline;text-decoration-color:#f90093;text-underline-offset:6px;font-weight:600;cursor:pointer}
+#praxisbeispiele a{display:inline-flex;align-items:center;color:#faf9f7;min-height:44px;margin:12px 0 0;padding:0;background:transparent;text-decoration:underline;text-decoration-color:#f90093;text-underline-offset:6px;font-weight:600;cursor:pointer}
 #praxisbeispiele :focus-visible,#w01intro #moldDetail button:focus-visible{outline:2px solid #faf9f7;outline-offset:2px}
-@media(max-width:760px){#praxisbeispiele .proofgrid{grid-template-columns:1fr}#w01intro .moldOptions{grid-template-columns:1fr 1fr}#w01intro #moldDetail header{font-size:17px}#w01intro #moldDetail img{max-height:32svh}}
-.home-page :is(#prozess,#wellentest,#zeitwert,#entwicklung-erleben,#faq,#anwendungsdemos,#aufgabe-waehlen){scroll-margin-top:94px}
+@media(max-width:760px){#w01intro .moldOptions{grid-template-columns:1fr 1fr}#w01intro #moldDetail header{font-size:17px}#w01intro #moldDetail img{max-height:32svh}}
+.home-page :is(#prozess,#entwicklung-erleben,#faq,#anwendungsdemos,#aufgabe-waehlen){scroll-margin-top:94px}
 /* Keep the first render stable before the client controls attach. */
 #w01intro:not(.enhanced) .flow button:nth-child(n+8){display:none}
 #w01intro .atmos .grid{display:block}
 #w01intro .viewport svg{max-width:100%}
 #w01intro .flow button:focus-visible{outline-offset:-3px}
-#praxisbeispiele .proofgrid > *{min-width:0}
-#zeitwert .fieldrow input{accent-color:var(--magenta)}
 @media(max-width:480px){#w01intro .jump{flex-wrap:wrap}#w01intro .buttons{flex-wrap:wrap;row-gap:6px}}
 
 
@@ -417,8 +403,6 @@ body:has(#w01intro)[data-scroll-locked],body:has(#w01intro dialog[open]){overflo
   -webkit-user-select:none;
   user-select:none;
 }
-#praxisbeispiele .purpose h2 {max-width:28ch}
-#praxisbeispiele .purpose p {max-width:72ch}
 @media (max-width:430px) {
   #w01intro #talk {padding-inline:10px;font-size:13px}
   #w01intro .jump {row-gap:0}

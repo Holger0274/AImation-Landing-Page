@@ -1,4 +1,3 @@
-import ShaftTrial from '@/components/sections/ShaftTrial';
 import HomeDiscovery from '@/components/discovery/HomeDiscovery';
 import LegacyHomeAnchors from '@/components/discovery/LegacyHomeAnchors';
 import Header from '@/components/layout/Header';
@@ -63,7 +62,6 @@ export default async function Home({
         <EngineeringStory en={locale === 'en'} />
         <FounderIntro />
         <PracticeExamples en={locale === 'en'} />
-        <ShaftTrial en={locale === 'en'} />
         <ExperienceRoute en={locale === 'en'} />
         <HomeDiscovery en={locale === 'en'} />
         <HomeTrust en={locale === 'en'} />

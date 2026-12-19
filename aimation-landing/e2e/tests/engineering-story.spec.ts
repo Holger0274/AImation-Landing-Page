@@ -11,17 +11,16 @@ for (const en of [false, true]) {
       await expect(page.locator('#trialOverlay')).toContainText(en ? 'before review' : 'vor der Prüfung');
       await expect(page.locator('#caption')).toContainText(en ? 'CAD in 4 minutes' : 'CAD in 4 Minuten');
       await expect(page.locator('#caption')).toContainText(en ? 'Drawing in 21 minutes' : 'Zeichnung in 21 Minuten');
-      await expect(page.locator('#wellentest')).not.toContainText(/FreeCAD/i);
+      await expect(page.locator('#w01intro')).not.toContainText(/FreeCAD/i);
       await expect(page.locator('h1')).toHaveText(en ? 'AI in product engineering' : 'KI in der technischen Produktentwicklung');
     });
 
-    test('Nach der Story kommt das Gründerporträt vor den Praxisbeispielen', async ({ page }) => {
+    test('Direkt nach der Story kommt das Gründerporträt ohne weitere Testberichte und Rechner', async ({ page }) => {
       const firstSection = page.locator('#main-content > div:has(> #w01intro) + #holger-peschke');
       await expect(firstSection.locator('figure img')).toHaveAttribute('alt', /Holger Peschke/);
       await expect(page.locator('#holger-peschke + #praxisbeispiele')).toHaveCount(1);
-      await expect(page.locator('#annual-title')).toHaveText(en
-        ? '100 variants in 75 hours instead of 700?'
-        : '100 Varianten in 75 statt 700 Stunden?');
+      await expect(page.locator('#praxisbeispiele article, #wellentest, #cad-system, #bridge, #zeitwert, #jahrespotenzial')).toHaveCount(0);
+      await expect(page.locator('#to-costs')).toBeHidden();
     });
 
     test('14 Kapitel, Gehäuse, Werksnorm und A17', async ({ page }) => {
@@ -63,6 +62,9 @@ for (const en of [false, true]) {
         }
         if (i === 4) await expect(page.locator('#title')).toContainText(en ? 'first cut' : 'Span');
         if (i === 6) {
+          await expect(page.locator('#to-costs')).toBeVisible();
+          await expect(page.locator('#to-costs')).toHaveAttribute('href', (en ? '/en' : '') + '/wirtschaftlichkeit#zeitpotenzial');
+          await expect(page.locator('#talk')).toHaveAttribute('aria-haspopup', 'dialog');
           await expect(page.locator('#summary')).toContainText(en ? '€62,500' : '62.500 €');
           const comparison = page.locator('#winLayer');
           await expect(comparison).toHaveAttribute('opacity', '1.000');
@@ -139,49 +141,11 @@ for (const en of [false, true]) {
       await expect(overlay).toHaveAttribute('opacity', '1.000');
     });
 
-    test('Jahrespotenzial rechnet je Bauteil und berücksichtigt Mehraufwand und Kosten', async ({ page }) => {
-      const total = page.locator('#annual-result');
-      await expect(total).toContainText('625 h');
-      await expect(total).toContainText(en ? '62,500' : '62.500');
-      await page.locator('#annual-1-count').fill('10');
-      await expect(total).toContainText(en ? 'Check all values' : 'Bitte prüfen');
-      await page.locator('#annual-1-before').fill('90');
-      await page.locator('#annual-1-after').fill('30');
-      await expect(total).toContainText('635 h');
-      await page.locator('#annual-2-count').fill('10');
-      await page.locator('#annual-2-before').fill('30');
-      await page.locator('#annual-2-after').fill('60');
-      await page.locator('#annual-cost').fill('1500');
-      await expect(total).toContainText('630 h');
-      await expect(total).toContainText(en ? '61,500' : '61.500');
-      await expect(page.locator('#cad-system')).toContainText('STEP');
-    });
-
-    test('Rechner mit eigenen Werten und reduzierter Bewegung', async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await expect(page.locator('#watch')).toBeHidden();
-      await page.locator('#to-costs').click();
-      await expect(page.locator('#zeitwert summary')).toBeFocused();
-      await page.locator('#zeitwert summary').click();
-      await page.locator('#bridge a[href="#zeitwert"]').click();
-      await expect(page.locator('#zeitwert summary')).toBeFocused();
-      await expect(page.locator('#capacity')).toContainText(en ? 'Nearly 6½ hours' : 'Knapp 6½ Stunden');
-      await expect(page.locator('#calc-minutes')).toContainText('420 − (25 + 20) = 375');
-      await expect(page.locator('#capacity')).toContainText(en ? '625.00' : '625,00');
-      await page.locator('#manual-minutes').fill('45');
-      await expect(page.locator('#capacity')).toContainText('0 min');
-      await page.locator('#manual-minutes').fill('30');
-      await expect(page.locator('#capacity')).toContainText(en ? '15 min additional' : '15 min zusätzlicher');
-      await page.locator('#manual-minutes').fill('420');
-      await page.locator('#yearly').fill('10');
-      await page.locator('#rate').fill('100');
-      await expect(page.locator('#capacity')).toContainText('62 h 30 min');
-      await expect(page.locator('#capacity')).toContainText(en ? '6,250.00' : '6.250,00');
-      await page.locator('#zeitwert .calcreset').click();
-      await expect(page.locator('#yearly')).toHaveValue('1');
-      await expect(page.locator('#rate')).toHaveValue('100');
-      await expect(page.locator('#review-minutes')).toHaveValue('20');
-      await expect(page.locator('#capacity')).toContainText(en ? 'Nearly 6½ hours' : 'Knapp 6½ Stunden');
+    test('Frühere Rechnerlinks führen zur separaten Wirtschaftlichkeitsseite', async ({ page }) => {
+      const prefix = en ? '/en' : '';
+      await page.goto(prefix + '/#jahrespotenzial');
+      await expect(page).toHaveURL(new RegExp(prefix + '/wirtschaftlichkeit#zeitpotenzial$'));
+      await expect(page.locator('#zeitpotenzial')).toBeVisible();
     });
   });
 }

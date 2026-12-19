@@ -19,6 +19,8 @@ export const MOVED_HOME_ANCHORS: Record<string, string> = {
 };
 export function movedHomeDestination(hash: string): string | undefined {
   const id = hash.replace(/^#/, '');
+  if (id === 'zeitwert' || id === 'jahrespotenzial' || id === 'bridge') return '/wirtschaftlichkeit#zeitpotenzial';
+  if (id === 'cad-system' || id === 'wellentest') return '/entwicklungswerkstatt#entwicklung-erleben';
   const path = MOVED_HOME_ANCHORS[id] ?? (id.startsWith('use-case-') ? '/ki-anwendungsfaelle' : id.startsWith('werkzeug-') ? '/entwicklungswerkstatt' : undefined);
   return path ? `${path}#${id}` : undefined;
 }
