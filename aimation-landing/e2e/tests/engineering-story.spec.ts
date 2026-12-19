@@ -39,14 +39,22 @@ for (const en of [false, true]) {
           await expect(page.locator('#title')).toHaveText(en ? 'Drawing in 21 minutes.' : 'Zeichnung in 21 Minuten.');
           await expect(page.locator('#summary')).toContainText(en ? 'all views, five sections and four detail views' : 'allen Ansichten, fünf Schnitten und vier Detailansichten');
           await expect(page.locator('#summary')).toContainText(en ? 'dimensions and tolerances' : 'Maße und Toleranzen');
-          await expect(page.locator('#caption')).toContainText(en ? 'Drawing excerpt' : 'Zeichnungsauszug');
+          await expect(page.locator('#caption')).toContainText(en ? 'Original A2 sheet' : 'Originalzeichnung A2');
           await expect(page.locator('#marks')).toHaveAttribute('opacity', '1.000');
+          await expect(page.locator('#folio .a2-final')).toBeVisible();
+          await expect(page.locator('#folio .a2-piece')).toHaveCount(11);
           await page.locator('.jump .open').click();
+          await expect(page.locator('#a2-print img')).toBeVisible();
+          await expect.poll(() => page.locator('#a2-print img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBe(3000);
+          await page.locator('.a2-zoom').click();
+          await expect(page.locator('#a2-print')).toHaveClass(/zoomed/);
+          await page.locator('.a2-zoom').click();
           await expect(page.locator('#drawing')).toContainText(en ? 'complete A2 drawing' : 'vollständige A2-Zeichnung');
           await page.keyboard.press('Escape');
         }
         if (i === 4) await expect(page.locator('#title')).toContainText(en ? 'first cut' : 'Span');
         if (i === 6) {
+          await expect(page.locator('#summary')).toContainText(en ? '€62,500' : '62.500 €');
           const comparison = page.locator('#winLayer');
           await expect(comparison).toHaveAttribute('opacity', '1.000');
           await expect(comparison).toContainText(en ? 'Nearly 6½ hours' : 'Knapp 6½ Stunden');
@@ -108,6 +116,24 @@ for (const en of [false, true]) {
       await scrollTo(0);
       await expect(shaft).toHaveAttribute('href', initial!);
       await expect(overlay).toHaveAttribute('opacity', '1.000');
+    });
+
+    test('Jahrespotenzial rechnet je Bauteil und berücksichtigt Mehraufwand und Kosten', async ({ page }) => {
+      const total = page.locator('#annual-result');
+      await expect(total).toContainText('625 h');
+      await expect(total).toContainText(en ? '62,500' : '62.500');
+      await page.locator('#annual-1-count').fill('10');
+      await expect(total).toContainText(en ? 'Check all values' : 'Bitte prüfen');
+      await page.locator('#annual-1-before').fill('90');
+      await page.locator('#annual-1-after').fill('30');
+      await expect(total).toContainText('635 h');
+      await page.locator('#annual-2-count').fill('10');
+      await page.locator('#annual-2-before').fill('30');
+      await page.locator('#annual-2-after').fill('60');
+      await page.locator('#annual-cost').fill('1500');
+      await expect(total).toContainText('630 h');
+      await expect(total).toContainText(en ? '61,500' : '61.500');
+      await expect(page.locator('#cad-system')).toContainText('STEP');
     });
 
     test('Rechner mit eigenen Werten und reduzierter Bewegung', async ({ page }) => {

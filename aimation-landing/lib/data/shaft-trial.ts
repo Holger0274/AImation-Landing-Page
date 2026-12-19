@@ -13,6 +13,9 @@ export const reviewEstimate = 20;
 export const exampleRate = 100;
 export const exampleMinutes = runtime + reviewEstimate;
 export const timeValue = (estimate - exampleMinutes) * exampleRate / 60;
+export const exampleVariants = 100;
+export const exampleHours = (estimate - exampleMinutes) * exampleVariants / 60;
+export const exampleAnnualValue = exampleVariants * timeValue;
 
 // Only round the headline. All comparisons use the original minutes.
 export function timeHeadline(en: boolean) {

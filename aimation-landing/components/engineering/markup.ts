@@ -1,9 +1,23 @@
 import { frames } from './frames';
 // Static illustration and accessible text for the server-rendered opening.
 // Only build-time literals go into this template. Never interpolate visitor data.
-import { estimate, exampleMinutes, exampleRate, reviewEstimate, runtime, shaftTrial, timeHeadline, timeValue } from '../../lib/data/shaft-trial';
+import { estimate, exampleVariants, exampleAnnualValue, exampleHours, exampleMinutes, exampleRate, reviewEstimate, runtime, shaftTrial, timeHeadline, timeValue } from '../../lib/data/shaft-trial';
+
+// Source: AI2E-Welle-01, A2, 29 Nov 2026. All crops share one lossless ink mask.
+// The rectangles follow blank gutters on this sheet. Coordinates are percentages.
+const a2Regions = [
+  [4, 4, 61, 48],                 // longitudinal view
+  [61, 4, 76, 24], [76, 4, 97, 24], [61, 24, 76, 48], [76, 24, 97, 48],
+  [4, 48, 22, 71], [22, 48, 73, 71], [73, 48, 97, 71], // section views
+  [4, 71, 41, 97], [41, 71, 66, 97], [66, 71, 100, 100], // notes, fits, title block
+];
+const sheetSrc = '/images/w01/welle-a2.webp';
+const drawingLayers = a2Regions.map(([l,t,r,b]) =>
+  `<span class="a2-piece" style="clip-path:inset(${t}% ${100-r}% ${100-b}% ${l}%);transform-origin:${(l+r)/2}% ${(t+b)/2}%"></span>`
+).join('');
 
 export function storyMarkup(en: boolean) {
+  const annual = new Intl.NumberFormat(en ? 'en-GB' : 'de-DE').format(exampleAnnualValue);
   return `<div id="w01intro" role="region" aria-label="${en ? "From a shaft to a mechatronic flap actuator" : "Von der Welle zum mechatronischen Klappenantrieb"}">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
 <path id="arrow" d="M4 12h16m-7-7 7 7-7 7"/>
@@ -19,7 +33,7 @@ export function storyMarkup(en: boolean) {
 <h1 class="eyebrow" id="topic">${en ? "AI in product engineering" : "KI in der technischen Produktentwicklung"}</h1>
 <p id="statusTag" class="eyebrow" hidden></p>
 <h2 id="title">${en ? "We help you develop products <span>faster.</span>" : "Wir machen Ihre Entwicklung <span>schneller.</span>"}</h2>
-<p id="summary">${en ? "We connect AI to the tools your engineers use. It drafts designs to your standards and checks dimensions before errors become costly." : "Wir binden KI in Ihre Entwicklungswerkzeuge ein. Die KI erstellt Entwürfe nach Ihren Werksnormen und prüft Maße, bevor Fehler teuer werden."}</p>
+<p id="summary">${en ? "Your best engineers should be developing new products. How much time do they spend revising drawings, repeating checks or rebuilding existing parts from old drawings?" : "Ihre besten Ingenieure sollen neue Produkte entwickeln. Wie viel Zeit verlieren sie mit Änderungen und wiederkehrenden Prüfungen? Wie oft müssen sie Bauteile aus alten Zeichnungen nachkonstruieren?"}</p>
 <div id="werk" hidden><div role="group" aria-label="${en ? "Select an illustrative design standard" : "Fiktive Werksnorm wählen"}" id="werkWahl">
      <button id="regelA" type="button" aria-pressed="true" aria-controls="werkWerte werkBild">A · M4</button>
      <button id="regelB" type="button" aria-pressed="false" aria-controls="werkWerte werkBild">B · M5</button>
@@ -28,9 +42,10 @@ export function storyMarkup(en: boolean) {
 <button id="talk" type="button" class="btn" aria-haspopup="dialog">${en ? "Free consultation " : "Erstgespräch "}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ext"/></svg></button>
 <button class="act" id="watch" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>
 <path id="playicon" d="M10 8l6 4-6 4Z" fill="currentColor"/></svg><span id="playtext">${en ? "See the test" : "Test ansehen"}</span></button>
-</div><div class="jump"><a id="to-costs" href="#zeitwert">${en ? "Estimate time saved ↓" : "Zeitgewinn berechnen ↓"}</a><a id="film-links" href="#entwicklung-erleben" hidden>Videos ↓</a>
+</div><div class="jump"><a id="to-costs" href="#zeitwert">${en ? "Estimate time saved ↓" : "Zeitgewinn berechnen ↓"}</a><a id="to-year" href="#jahrespotenzial" hidden>${en ? "Other components ↓" : "Weitere Bauteile berechnen ↓"}</a><a id="film-links" href="#entwicklung-erleben" hidden>Videos ↓</a>
 <a id="pilot-link" href="#prozess" hidden>${en ? "How it works and what it costs ↓" : "Ablauf und Preise ↓"}</a>
-<button type="button" class="open" aria-haspopup="dialog" hidden>${en ? "Drawing ↗" : "Zeichnung ↗"}</button>
+<a id="cad-link" href="#cad-system" hidden>${en ? "Our CAD system?" : "Unser CAD-System?"} ↓</a>
+<button type="button" class="open" aria-haspopup="dialog" hidden>${en ? "A2 drawing ↗" : "A2-Zeichnung ↗"}</button>
 <button type="button" id="toHousing">${en ? "Housing →" : "Gehäuse →"}</button>
 <button type="button" id="toRules" hidden>${en ? "Shaft ↑" : "Zur Welle ↑"}</button>
 <button type="button" id="toWerk">${en ? "Mechatronics →" : "Mechatronik →"}</button>
@@ -257,7 +272,19 @@ export function storyMarkup(en: boolean) {
 <path id="pcbLead" stroke="#faf9f7" fill="none" stroke-width="3"/><circle id="pcbTarget" r="37" fill="#f90093" fill-opacity=".09" stroke="#f90093" stroke-width="5"/></g>
 <text id="pcbLabel" x="52" y="765" font-size="39" font-weight="550" fill="#faf9f7">${en ? "A17 · Flap closed" : "A17 · Klappe geschlossen"}</text></g>
 </svg>
-<figcaption class="sr">${runtime} ${en ? "minutes for model and drawing before review." : "Minuten für Modell und Zeichnung vor der Prüfung."} ${en ? "The animation shows one view of shaft W01. The full A2 drawing includes all views, five sections and four detail views, with dimensions and tolerances. Compare the section lengths in the STEP model with the drawing. The plastic housing then opens to reveal the seal and six threaded inserts. Compare two illustrative standards and follow requirement A17 to the printed circuit board." : "Die Animation zeigt eine Ansicht der Welle W01. Die vollständige A2-Zeichnung enthält alle Ansichten, fünf Schnitte und vier Detailansichten mit Maßen und Toleranzen. Vergleichen Sie die beiden Absatzlängen im STEP-Modell mit der Zeichnung. Danach öffnet sich ein Kunststoffgehäuse. Die umlaufende Dichtung und sechs Gewindeeinsätze werden sichtbar. Vergleichen Sie zwei fiktive Werksnormen und verfolgen Sie die Anforderung A17 bis zur Leiterplatte im Klappenantrieb."}</figcaption>
+<div id="folio" aria-hidden="true">
+  <div class="a2-bed"></div><div class="a2-silver"></div><div class="a2-pink"></div>
+  <div class="a2-rig">
+    <div class="a2-sheet">
+      <div class="a2-surface"></div>
+      <div class="a2-frame"></div>
+      ${drawingLayers}
+      <img class="a2-final" src="${sheetSrc}" alt="" width="3000" height="2122" decoding="async" fetchpriority="low"/>
+      <div class="a2-glint"></div>
+    </div>
+  </div>
+</div>
+<figcaption class="sr">${runtime} ${en ? "minutes for model and drawing before review." : "Minuten für Modell und Zeichnung vor der Prüfung."} ${en ? "The main view expands into the original A2 sheet from the timed trial. The full A2 drawing includes all views, five sections and four detail views, with dimensions and tolerances. Compare the section lengths in the STEP model with the drawing. The plastic housing then opens to reveal the seal and six threaded inserts. Compare two illustrative standards and follow requirement A17 to the printed circuit board." : "Aus der Hauptansicht entsteht das vollständige A2-Blatt aus dem Zeitversuch. Die vollständige A2-Zeichnung enthält alle Ansichten, fünf Schnitte und vier Detailansichten mit Maßen und Toleranzen. Vergleichen Sie die beiden Absatzlängen im STEP-Modell mit der Zeichnung. Danach öffnet sich ein Kunststoffgehäuse. Die umlaufende Dichtung und sechs Gewindeeinsätze werden sichtbar. Vergleichen Sie zwei fiktive Werksnormen und verfolgen Sie die Anforderung A17 bis zur Leiterplatte im Klappenantrieb."}</figcaption>
 </figure>
 </div>
 <div class="wrap lower">
@@ -279,6 +306,9 @@ export function storyMarkup(en: boolean) {
 <button type="button"><b>12</b>System</button>
 <button type="button"><b>13</b>Layout</button>
 <button type="button"><b>14</b>${en ? "Your project" : "Ihr Projekt"}</button></nav>
+<span id="annual-example" hidden>${en
+  ? `For ${exampleVariants} comparable shaft variants per year, you could free up ${exampleHours} hours. At €${exampleRate} per hour, that time is worth €${annual}. What would your team develop with it?`
+  : `Bei ${exampleVariants} vergleichbaren Wellenvarianten im Jahr wären das ${exampleHours} Stunden. Bei ${exampleRate} €/h ist diese Zeit ${annual} € wert. Was könnte Ihr Team in dieser Zeit entwickeln?`}</span>
 <div class="sr" id="time-note" hidden>${en
   ? `Worked example. ${timeHeadline(en)} less work per shaft. We estimate ${estimate / 60} hours manually. We measured ${runtime} minutes with AI and allowed ${reviewEstimate} minutes for review. At €${exampleRate} per hour, the time is worth €${timeValue} before setup and running costs.`
   : `Rechenbeispiel. ${timeHeadline(en)} weniger Aufwand pro Welle. Ohne KI schätzen wir ${estimate / 60} Stunden. Mit KI haben wir ${runtime} Minuten gemessen und ${reviewEstimate} Minuten für die Prüfung angesetzt. Bei ${exampleRate} Euro pro Stunde ist die Zeit ${timeValue} Euro wert. Einrichtung und Betrieb kosten zusätzlich.`}</div>
@@ -351,17 +381,24 @@ export function storyMarkup(en: boolean) {
 <div><dt>${en ? "PCB layout" : "Leiterplattenlayout"}</dt><dd id="aPcb">${en ? "Place the sensor near the output shaft. Route the traces to the connector." : "Sensor an der Abtriebswelle platzieren. Leiterbahnen zum Stecker führen."}</dd></div>
 <div><dt>${en ? "Mechanical design and CAD" : "Mechanik und CAD"}</dt><dd id="aCad">${en ? "Check space for the sensor and magnet and clearance to the PCB." : "Bauraum für Sensor und Magnet sowie den Abstand zur Platine prüfen."}</dd></div>
 <div><dt>${en ? "Functional test" : "Funktionstest"}</dt><dd id="aTest">${en ? "Does the controller report “closed” only once the flap reaches its end position?" : "Meldet die Steuerung „geschlossen“ erst dann, wenn die Klappe die Endlage erreicht?"}</dd></div>
-</dl></div><p>${en ? "Two illustrative revisions. Together we review which requirements, electronics and CAD tools can be connected. Your team reviews the proposal and approves the change." : "Beispiel mit zwei fiktiven Änderungsständen. Wir klären mit Ihnen, welche Werkzeuge für Anforderungen, Elektronik und CAD sich verbinden lassen. Ihr Team prüft die Vorschläge und gibt die Änderung frei."}</p></dialog><dialog id="drawing" aria-labelledby="dt"><header><span id="dt">${en ? "W01 · Drawing excerpt in mm" : "W01 · Zeichnungsauszug in mm"}</span><form method="dialog">
+</dl></div><p>${en ? "Two illustrative revisions. Together we review which requirements, electronics and CAD tools can be connected. Your team reviews the proposal and approves the change." : "Beispiel mit zwei fiktiven Änderungsständen. Wir klären mit Ihnen, welche Werkzeuge für Anforderungen, Elektronik und CAD sich verbinden lassen. Ihr Team prüft die Vorschläge und gibt die Änderung frei."}</p></dialog><dialog id="drawing" aria-labelledby="dt"><header><span id="dt">${en ? "A2 · Original drawing from the trial" : "A2 · Originalzeichnung aus dem Zeitversuch"}</span><form method="dialog">
 <button class="round" aria-label="${en ? "Close drawing" : "Zeichnung schließen"}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#close"/></svg></button></form></header>
-<p>${en ? `This is the main view of the shaft. In ${shaftTrial.drawing} minutes, AI produced the complete A2 drawing with all views, five sections, four detail views, dimensions and tolerances.` : `Hier sehen Sie die Hauptansicht der Welle. In ${shaftTrial.drawing} Minuten hat die KI die vollständige A2-Zeichnung mit allen Ansichten, fünf Schnitten und vier Detailansichten erstellt. Auch die Maße und Toleranzen sind eingetragen.`}</p>
+<p>${en ? `Drawing AI2E-Welle-01, 29 November 2026. In ${shaftTrial.drawing} minutes, AI produced the complete A2 drawing with all views, five sections, four detail views, dimensions and tolerances.` : `AI2E-Welle-01 vom 29. November 2026. In ${shaftTrial.drawing} Minuten hat die KI die vollständige A2-Zeichnung mit allen Ansichten, fünf Schnitten und vier Detailansichten erstellt. Auch die Maße und Toleranzen sind eingetragen.`}</p>
+<p class="a2-note">${en ? "Draft before review. The material and approval fields are still open." : "Entwurfsstand vor der Prüfung. Werkstoff und Freigabe sind noch offen."}</p>
+<button type="button" class="a2-zoom" aria-controls="a2-print" aria-pressed="false">${en ? "Enlarge drawing" : "Zeichnung vergrößern"}</button>
+<div class="a2-print" id="a2-print" tabindex="0" role="region" aria-label="${en ? "Full drawing. Scroll to pan when enlarged." : "Gesamtes Blatt. Vergrößert in beide Richtungen verschiebbar."}">
+  <img src="${sheetSrc}" width="3000" height="2122" alt="${en ? "AI2E-Welle-01. Shaft, 262 mm, two keyways, five sections, details W, Z, Y and X and fit table." : "AI2E-Welle-01. Welle mit 262 mm Länge und zwei Passfedernuten, fünf Schnitten, Details W, Z, Y und X sowie Passungstabelle."}"/>
+</div>
+<details class="a2-excerpt"><summary>${en ? "Separate dimensional check · W01 reference dimensions in mm" : "Separater Prüflauf · Sollmaße der Welle W01 in mm"}</summary>
+<p>${en ? "The illustration below shows the reference dimensions for a separate check. Some tolerances differ from the timed draft above." : "Der folgende Ausschnitt zeigt die Sollmaße für den separaten Prüflauf. Einzelne Toleranzen weichen vom Entwurf aus dem Zeitversuch ab."}</p>
 <div class="pan" tabindex="0" aria-label="${en ? "Drawing. Scroll sideways if needed." : "Zeichnung, bei Bedarf seitlich scrollen"}" role="region">
 <svg viewBox="0 0 1200 860" role="img" aria-label="${en ? "W01, seven sections, 262 mm overall. Datum A on the left seat and B on the right." : "W01, sieben Abschnitte, 262 Millimeter Gesamtlänge. Bezug A am linken und B am rechten Sitz."}"><use href="#plate"/></svg></div>
-<p>${en ? "The Ø53 h6 bearing seat has a runout tolerance of 0.01 mm relative to common datum A-B. Checking section lengths in the model does not verify runout on the machined part." : "Der Sitz Ø53 h6 hat eine Rundlauftoleranz von 0,01 mm zum gemeinsamen Bezug A-B. Die Prüfung der Absatzlängen am Modell trifft keine Aussage über den Rundlauf des gefertigten Bauteils."}</p><p>${en ? "The groove root diameter of 48 mm is an assumption. Both nominal lengths of 24 mm follow from the dimension chain." : "Der Grunddurchmesser Ø48 mm des Einstichs ist eine Modellannahme. Die beiden Sollmaße von je 24 mm ergeben sich aus der Maßkette."}</p></dialog>
+<p>${en ? "The Ø53 h6 bearing seat has a runout tolerance of 0.01 mm relative to common datum A-B. Checking section lengths in the model does not verify runout on the machined part." : "Der Sitz Ø53 h6 hat eine Rundlauftoleranz von 0,01 mm zum gemeinsamen Bezug A-B. Die Prüfung der Absatzlängen am Modell trifft keine Aussage über den Rundlauf des gefertigten Bauteils."}</p><p>${en ? "The groove root diameter of 48 mm is an assumption. Both nominal lengths of 24 mm follow from the dimension chain." : "Der Grunddurchmesser Ø48 mm des Einstichs ist eine Modellannahme. Die beiden Sollmaße von je 24 mm ergeben sich aus der Maßkette."}</p></details></dialog>
 </div><section id="praxisbeispiele" aria-label="${en ? "AI in design and mechatronics" : "KI in Konstruktion und Mechatronik"}"><div class="engineering-wrap proofgrid">
 <div class="purpose">
   <small>${en ? "How we work with you" : "So arbeitet AImation mit Ihnen"}</small>
   <h2>${en ? "Does AI pay off for your " : "Lohnt sich KI für Ihre "}<span class="highlight">${en ? "team?" : "Entwicklung?"}</span></h2>
-  <p>${en ? "We test one recurring task with your team in a four-week pilot. We compare time and errors with your current workflow, including review and corrections. The test report helps you decide whether the time saved justifies the cost." : "Im vierwöchigen Pilotprojekt automatisieren wir mit Ihrem Team eine Aufgabe, etwa den Vergleich von Zeichnung und CAD-Modell. Wir messen den Aufwand bis zur Freigabe, einschließlich Prüfung und Nacharbeit. So sehen Sie, ob sich der Einsatz rechnet."}</p>
+  <p>${en ? "We connect AI to your engineering tools to draft designs to your standards and check dimensions. We test one recurring task with your team in a four-week pilot. We compare time and errors with your current workflow, including review and corrections. The test report helps you decide whether the time saved justifies the cost." : "Wir binden KI in Ihre Entwicklungswerkzeuge ein. Sie erstellt Entwürfe nach Ihren Werksnormen und prüft Maße, bevor Fehler teuer werden. Im vierwöchigen Pilotprojekt automatisieren wir mit Ihrem Team eine Aufgabe, etwa den Vergleich von Zeichnung und CAD-Modell. Wir messen den Aufwand bis zur Freigabe, einschließlich Prüfung und Nacharbeit. So sehen Sie, ob sich der Einsatz rechnet."}</p>
   <a href="#prozess">${en ? "See the steps and prices ↓" : "Ablauf und Preise ansehen ↓"}</a>
 </div>
 <article><small>${en ? "Shaft · In-house CAD test" : "Welle · Eigener CAD-Test"}</small><h2>${en ? "The length is right. The " : "Die Gesamtlänge stimmt. Der "}<span class="highlight">${en ? "groove" : "Einstich"}</span>${en ? " is misplaced." : " sitzt falsch."}</h2><p>${en ? "Two sections of the shaft were off by the same amount in opposite directions. A rule checked each section against the drawing and caught the error before machining." : "Ein Absatz war zu lang, der andere um denselben Betrag zu kurz. Eine Prüfregel verglich jeden Absatz mit der Zeichnung. So fiel der Fehler auf, bevor die Welle auf der Drehmaschine lag."}</p><a href="#wellentest">${en ? "See the test results and times ↓" : "Messwerte und Zeitversuch ansehen ↓"}</a></article>

@@ -423,3 +423,48 @@ body:has(#w01intro)[data-scroll-locked],body:has(#w01intro dialog[open]){overflo
   #w01intro #talk {padding-inline:10px;font-size:13px}
   #w01intro .jump {row-gap:0}
 }
+
+/* A2 sheet on the drafting table. Preserve perspective down to each ink plane. */
+#w01intro #folio {
+  position:absolute; inset:0; pointer-events:none; visibility:hidden; opacity:0;
+  overflow:clip; container-type:size;
+}
+#w01intro #folio > div {position:absolute;inset:0}
+#w01intro #folio .a2-bed,
+#w01intro #folio .a2-silver,
+#w01intro #folio .a2-pink {
+  inset:-9%; background:center / cover no-repeat;
+  -webkit-mask-image:radial-gradient(ellipse,#071013 49%,transparent 73%);
+  mask-image:radial-gradient(ellipse,#071013 49%,transparent 73%);
+}
+#w01intro #folio .a2-bed {background-image:url('/images/w01/graphite.webp')}
+#w01intro #folio .a2-silver {background-image:url('/images/w01/silver.webp');mix-blend-mode:screen}
+#w01intro #folio .a2-pink {background-image:url('/images/w01/pink.webp');mix-blend-mode:screen}
+#w01intro .a2-rig {display:grid;place-items:center;perspective:1050px;perspective:145cqw}
+#w01intro .a2-sheet {
+  position:relative; width:88%; width:min(91cqw,123cqh); aspect-ratio:3000/2122;
+  transform-style:preserve-3d; transform-origin:center;
+}
+#w01intro .a2-sheet > * {position:absolute;inset:0;display:block;width:100%;height:100%;backface-visibility:hidden}
+#w01intro .a2-surface {
+  background:linear-gradient(125deg,#20333af5,#0d181ef7 42%,#0c161bfc 80%,#281622f7);
+  box-shadow:0 12px 37px #071013aa, inset 0 0 0 1px #e5edf238,0 2px 0 #92a4ad4d;
+  transform:translateZ(-1px);
+}
+#w01intro .a2-frame, #w01intro .a2-piece {background:url('/images/w01/welle-a2.webp') center / 100% 100% no-repeat}
+#w01intro .a2-frame {clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,4% 4%,4% 97%,66% 97%,66% 100%,100% 100%,100% 71%,97% 71%,97% 4%,4% 4%)}
+#w01intro .a2-glint {
+  background:linear-gradient(112deg,transparent 36%,#ffffff0b 44%,#ffffff31 47%,#ffffff0e 48%,transparent 56%);
+  background-size:300% 100%;
+}
+#w01intro #drawing {padding:clamp(15px,3vw,32px);overflow:auto;overscroll-behavior:contain}
+#w01intro #drawing header {position:sticky;top:0;z-index:1;background:var(--ink);padding:4px 0;font-size:clamp(17px,2vw,24px)}
+#w01intro #drawing p{margin:10px 0;max-width:92ch;line-height:1.55}
+#w01intro #drawing .a2-note{font-weight:550;color:var(--paper)}
+#w01intro #drawing .a2-zoom,#w01intro #drawing .a2-excerpt summary{display:flex;align-items:center;width:fit-content;cursor:pointer;min-height:44px;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:5px}
+#w01intro #drawing .a2-excerpt summary::before{content:'+';padding-right:10px}
+#w01intro #drawing .a2-excerpt[open] summary::before{content:'−'}
+#w01intro .a2-print{background:var(--paper);overflow:auto;max-height:68svh;overscroll-behavior:contain;margin:6px 0 16px}
+#w01intro .a2-print img{display:block;width:100%;height:auto;max-width:none;filter:brightness(0)}
+#w01intro .a2-print.zoomed img{width:2180px}
+#w01intro .a2-print:focus-visible{outline:2px solid var(--pink);outline-offset:2px}

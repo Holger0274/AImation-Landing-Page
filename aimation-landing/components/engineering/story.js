@@ -29,6 +29,7 @@ export function enableIntro(hero, en, openLeadForm) {
     wide = matchMedia('(min-width:901px) and (min-height:621px)');
   const modelMinutes = $('#caption').getAttribute('data-model-minutes');
   const drawingMinutes = $('#caption').getAttribute('data-drawing-minutes');
+  const annualExample = $('#annual-example').textContent;
   const chapters = [
     [0, en ? 'Timed trial' : 'Zeitversuch', $('#title').innerHTML, $('#summary').textContent, $('#caption').textContent],
     [.145, ...(en
@@ -37,9 +38,9 @@ export function enableIntro(hero, en, openLeadForm) {
     [.304, ...(en
       ? ["Parametric model · Shaft W01", `CAD in <span>${modelMinutes} minutes.</span>`, "For the next variant, change the length or diameter directly in your CAD system. You can reuse the same parametric model.", "Trial · Assumed groove root diameter of 48 mm"]
       : ["Parametrisches Modell · Welle W01", `CAD in <span>${modelMinutes} Minuten.</span>`, "Für die nächste Variante ändern Sie Länge oder Durchmesser direkt im CAD-System. So sparen Sie sich den erneuten Aufbau der Welle.", "Im Entwurf angenommen · Ø 48 mm am Einstichgrund"])],
-    [.466, ...(en
-      ? ["In-house trial · Shaft W01", `Drawing in <span>${drawingMinutes} minutes.</span>`, "AI creates the full A2 drawing with all views, five sections and four detail views. You select the DIN, ISO and company standards for dimensions and tolerances.", "Drawing excerpt · Main view of the shaft"]
-      : ["Eigener Testlauf · Welle W01", `Zeichnung in <span>${drawingMinutes} Minuten.</span>`, "Die KI erstellt die vollständige A2-Zeichnung mit allen Ansichten, fünf Schnitten und vier Detailansichten. Für Maße und Toleranzen wählen Sie die DIN-, ISO- und Werksnormen.", "Zeichnungsauszug · Hauptansicht der Welle"])],
+    [.574, ...(en
+      ? ["In-house trial · Shaft W01", `Drawing in <span>${drawingMinutes} minutes.</span>`, "AI creates the full A2 drawing with all views, five sections and four detail views. You select the DIN, ISO and company standards for dimensions and tolerances.", "Original A2 sheet · Draft before review"]
+      : ["Eigener Testlauf · Welle W01", `Zeichnung in <span>${drawingMinutes} Minuten.</span>`, "Die KI erstellt die vollständige A2-Zeichnung mit allen Ansichten, fünf Schnitten und vier Detailansichten. Für Maße und Toleranzen wählen Sie die DIN-, ISO- und Werksnormen.", "Originalzeichnung A2 · Entwurf vor der Prüfung"])],
     [.682, ...(en
       ? ["Dimensional check before release", "Before the <span>first cut.</span>", "The overall length is right. Two errors cancel each other out. Checking each section reveals that the groove is in the wrong place.", "Separate test · Drawing compared with the STEP model"]
       : ["Maßprüfung vor der Freigabe", "Noch ist kein <span>Span</span> gefallen.", "Die Gesamtlänge stimmt. Zwei Maßfehler heben sich auf. Erst der Vergleich der einzelnen Absätze zeigt, dass der Einstich falsch sitzt.", "Separater Prüflauf · Zeichnung und STEP-Modell im Vergleich"])],
@@ -47,8 +48,8 @@ export function enableIntro(hero, en, openLeadForm) {
       ? ["Release for production", "Your team approves the <span>drawing.</span>", "Engineering reviews the correction before releasing the drawing. Runout still needs to be measured on the finished shaft.", "Bearing seat Ø 53 h6 · Runout pending"]
       : ["Freigabe für die Fertigung", "Ihr Team gibt die <span>Zeichnung</span> frei.", "Den Einstich korrigieren Sie noch im CAD. Ihre Konstrukteure prüfen den neuen Stand. Den Rundlauf messen Sie später am Bauteil.", "Lagersitz Ø 53 h6 · Rundlauf noch offen"])],
     [.977, ...(en
-      ? ["Time and cost", "What is that <span>time</span> worth to you?", "How often does your team design a similar shaft? Enter your own hours, review time and hourly rate to estimate the annual value.", "Example · Before setup and running costs"]
-      : ["Zeit und Kosten", "Was ist diese <span>Zeit</span> für Sie wert?", "Wie viele ähnliche Wellen konstruiert Ihr Team im Jahr? Rechnen Sie mit Ihrem Stundensatz und der Zeit, die Sie für die Prüfung brauchen.", "Rechenbeispiel · Vor Kosten für Einrichtung und Betrieb"])],
+      ? ["Time and cost", "What is that <span>time</span> worth to you?", annualExample, "Example · Before setup and running costs"]
+      : ["Zeit und Kosten", "Was ist diese <span>Zeit</span> für Sie wert?", annualExample, "Rechenbeispiel · Vor Kosten für Einrichtung und Betrieb"])],
     [36 / 66, ...(en
       ? ["Plastic housing · Design experience", "“We’ve seen this <span>before.</span>”", "A screw boss was too close to the seal groove on a previous housing. Your team turns that lesson into a minimum clearance for future designs.", "Example · Design for injection moulding"]
       : ["Kunststoffgehäuse · Erfahrungswissen", "„Das hatten wir <span>schon mal.</span>“", "Beim letzten Gehäuse saß ein Schraubdom zu nah an der Dichtnut. Ihr Team hält den Mindestabstand als Regel für neue Entwürfe fest.", "Beispiel aus dem Spritzguss"])],
@@ -186,6 +187,8 @@ export function enableIntro(hero, en, openLeadForm) {
       $('#talk').setAttribute('aria-haspopup', step >= 6 && step <= 8 ? 'false' : 'dialog');
       $('#toWerk').hidden = step >= 10;
       $('#to-costs').hidden = step >= 6;
+      $('#to-year').hidden = step !== 6;
+      $('#cad-link').hidden = step !== 2;
       $('#film-links').hidden = step < 6 || step === 13;
       $('#toHousing').hidden = step >= 7;
       $('#toRules').hidden = step < 7 || step === 13;
@@ -272,13 +275,56 @@ export function enableIntro(hero, en, openLeadForm) {
     const fill = Math.min(1, .08 + .92 * (p - base) / (ends[step] - base));
     dots[step].style.setProperty('--fill', (fill * 100).toFixed(2) + '%');
   }
+  // One normalized timeline for scroll, play and reverse. Each plate moves
+  // independently in 3D space, with the original sheet replacing all crops at rest.
+  const folio = $('#folio'), ink = $$('.a2-piece'), full = $('.a2-final');
+  const arrivals = [
+    // Start time, horizontal and vertical offset, depth, roll.
+    [.437, -14, 11, 14, -3],
+    [.448,  14,-13, 26,  9], [.454, 19, -8, 24, 6],
+    [.460,  23,  6, 22, -6], [.466, 16, 10, 25,-4],
+    [.456, -19,  9, 18, -6], [.464, -3, 18, 19, 2], [.472, 15, 16, 22, 7],
+    [.477, -10, 14, 12,  3], [.482,  4, 17, 15,-3], [.487, 10, 13, 18, 4]
+  ];
+  let sheetActive = false;
+  function drawSheet(t) {
+    const fade = phase(.435, .463, t) * (1 - phase(.589, .619, t));
+    if (!fade && !sheetActive) return;
+    sheetActive = fade > 0;
+    folio.style.visibility = sheetActive ? 'visible' : 'hidden';
+    folio.style.opacity = String(fade);
+    $('#scene').style.opacity = String(1 - fade);
+    if (!sheetActive) return;
+    const enter = 1 - phase(.435, .533, t);
+    const leave = phase(.58, .621, t);
+    const settle = 1 - phase(.528, .574, t);
+    const table = $('.a2-sheet');
+    table.style.transform = `translate3d(${16*enter-12*leave}%,${13*enter-11*leave}%,${-17*enter+27*leave}cqw) rotateX(${36*enter+6*settle-8*leave}deg) rotateY(${-23*enter-3*settle+14*leave}deg) rotateZ(${-9*enter-1.6*settle+3*leave}deg)`;
+    $('.a2-silver').style.transform = `translate3d(${-9*enter+6*leave}%,${10*enter-5*leave}%,0)`;
+    $('.a2-pink').style.transform = `translate3d(${6*enter-12*leave}%,${-7*enter+4*leave}%,0)`;
+    const glint = $('.a2-glint');
+    glint.style.backgroundPosition = (100 - 100 * phase(.462,.552,t)) + '% 0';
+    glint.style.opacity = String(1 - phase(.534, .555, t));
+    const landed = t >= .525;
+    full.style.visibility = landed ? 'visible' : 'hidden';
+    $('.a2-frame').style.visibility = landed ? 'hidden' : 'visible';
+    ink.forEach((plane, i) => {
+      plane.style.visibility = landed ? 'hidden' : 'visible';
+      if (landed) return;
+      const [start, x, y, z, roll] = arrivals[i];
+      const remaining = 1 - phase(start, start + .036, t);
+      plane.style.opacity = String(phase(start, start + .012, t));
+      plane.style.transform = `translate3d(${x*remaining}%,${y*remaining}%,${z*remaining}cqw) rotateX(${-18*remaining}deg) rotateZ(${roll*remaining}deg)`;
+    });
+  }
   function drawShaft(t, secs) {
+    drawSheet(t);
     const sketchIn = phase(.038, .136, t),
       build = phase(.175, .274, t),
       lay = phase(.314, .427, t),
       sheet = phase(.4, .443, t);
     // Hold the dimensioned view before moving into the groove comparison.
-    const zoom = phase(.545, .64, t),
+    const zoom = phase(.588, .644, t),
       compare = phase(.63, .657, t),
       inspect = phase(.728, .8, t),
       win = phase(.865, .933, t);
@@ -313,9 +359,9 @@ export function enableIntro(hero, en, openLeadForm) {
     show(paper, sheet * (1 - compare));
     const z = 1 + 4 * zoom;
     attr(paper, 'transform', 'translate(600 ' + (430 - 140 * zoom) + ') scale(' + z + ') translate(' + (-600 - 96 * zoom) + ' ' + (-430 + 98 * zoom) + ')');
-    show($('#marks'), 1 - phase(.545, .584, t));
+    show($('#marks'), 1 - phase(.59, .621, t));
     show($('#projection'), .37 + .63 * zoom);
-    show($('#range'), phase(.505, .54, t) * (1 - phase(.573, .618, t)));
+    show($('#range'), phase(.588, .606, t) * (1 - phase(.619, .636, t)));
     show(comparison, compare * (1 - phase(.722, .766, t)));
     const found = phase(.648, .673, t);
     show($('#row1'), found);
@@ -357,7 +403,7 @@ export function enableIntro(hero, en, openLeadForm) {
     draw(n);
   }
   // Chapter boundaries on the playback clock. Scrolling still uses the original artwork timeline.
-  const playbackEnds = [5, 10.5, 16, 25, 30.5, 36, 43, 49, 54, 60, 65, 70, 76, 82];
+  const playbackEnds = [7, 12.5, 18, 34, 39.5, 45, 54, 60, 65, 71, 76, 81, 87, 93];
   function mapTime(value, source, target) {
     const i = source.findIndex(end => value <= end);
     if (i < 0) return target[target.length - 1];
@@ -402,15 +448,16 @@ export function enableIntro(hero, en, openLeadForm) {
     }
     const j = Math.max(0, k),
       target = chapters[j][0],
-      start = p;
+      revealSheet = j === 3 && step !== 3 && !still.matches,
+      start = revealSheet ? (step === 2 ? p : .423 * 34 / 66) : p;
     // A direct chapter choice should not flash through every intermediate scene.
-    if (still.matches || Math.abs(step - j) > 1 || Math.abs(start - target) < .015) {
+    if (still.matches || (!revealSheet && Math.abs(step - j) > 1) || Math.abs(start - target) < .015) {
       place(target);
       halt();
       return;
     }
     const startTime = performance.now(),
-      duration = 400 + Math.min(580, Math.abs(start - target) * 1600);
+      duration = revealSheet ? 1560 : 400 + Math.min(580, Math.abs(start - target) * 1600);
     animating = true;
     function move(now) {
       if (!animating) return;
@@ -557,6 +604,16 @@ export function enableIntro(hero, en, openLeadForm) {
     halt();
     $('#drawing').showModal();
   });
+  const zoomButton = $('.a2-zoom');
+  function setZoom(on) {
+    const sheet = $('#a2-print');
+    sheet.classList.toggle('zoomed', on);
+    attr(zoomButton, 'aria-pressed', String(on));
+    zoomButton.textContent = on ? (en ? 'Fit sheet' : 'Ganzes Blatt') : (en ? 'Enlarge drawing' : 'Zeichnung vergrößern');
+    sheet.scrollLeft = sheet.scrollTop = 0;
+  }
+  listen(zoomButton, 'click', () => setZoom(zoomButton.getAttribute('aria-pressed') !== 'true'));
+  listen($('#drawing'), 'close', () => setZoom(false));
   function openCalculator(event) {
     const box = document.getElementById('zeitwert');
     if (!box) return;

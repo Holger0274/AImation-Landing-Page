@@ -1,16 +1,20 @@
 import Link from 'next/link';
+import AnnualPotential from './AnnualPotential';
+import { cadCompatibility } from '@/lib/data/faqs';
 import { shaftTrial as trial, runtime, estimate } from '@/lib/data/shaft-trial';
 import ShaftComparison from './ShaftComparison';
 import s from './ShaftTrial.module.css';
 
 export default function ShaftTrial({ en }: { en: boolean }) {
   const date = new Date(trial.date).toLocaleDateString(en ? 'en-GB' : 'de-DE', { timeZone: 'UTC' });
+  const cad = cadCompatibility[en ? 'en' : 'de'];
   return <>
     <aside id="bridge" className="engineering-wrap">
       <blockquote>{en ? <>What could the next <span>variant</span> save you?</> : <>Mehr Zeit für die nächste <span>Variante.</span></>}</blockquote>
       <div>
         <p>{en ? 'How much time does your team spend producing similar drawings? Estimate how many hours a year you could free up for other work.' : 'Wie viel Zeit verbringt Ihr Team damit, ähnliche Zeichnungen immer wieder neu zu erstellen? Rechnen Sie aus, wie viele Stunden im Jahr für andere Aufgaben frei würden.'}</p>
         <a href="#zeitwert">{en ? 'Compare your time' : 'Mit eigenen Zahlen rechnen'} ↓</a>
+        <a className={s.moreParts} href="#jahrespotenzial">{en ? 'Compare multiple part types' : 'Jahrespotenzial für mehrere Bauteile'} ↓</a>
       </div>
     </aside>
     <section id="wellentest" aria-labelledby="shaft-title" className={s.section}>
@@ -39,6 +43,10 @@ export default function ShaftTrial({ en }: { en: boolean }) {
           <Link className="engineering-text-link" href="/blog/ki-cad-modell-zeichnung-deterministisch-pruefen">{en ? 'Explore 20 test runs (German)' : 'Die 20 Prüfläufe ansehen'} ↗</Link>
         </div>
       </div>
+      <aside className={s.compatibility} id="cad-system">
+        <h3>{cad.question}</h3>
+        <div><p>{cad.answer}</p><a href="#kontakt">{en ? 'Discuss my CAD setup' : 'Mein CAD-System besprechen'} ↗</a></div>
+      </aside>
       <nav className={s.links} aria-label={en ? 'Engineering checks' : 'Prüfregeln in der Praxis'}>
         <Link href={(en ? '/en' : '') + '/checklisten/zeichnungspruefung'}>{en ? 'Drawing review checklist' : 'Checkliste zur Zeichnungsprüfung'} ↗</Link>
         <Link href="/blog/technische-zeichnung-ki-masse-pruefen">{en ? 'Drawing checks (DE)' : 'Maße aus Zeichnungen prüfen'} ↗</Link>
@@ -46,6 +54,7 @@ export default function ShaftTrial({ en }: { en: boolean }) {
         <Link href={(en ? '/en' : '') + '/zusammenarbeit#pilot'}>{en ? 'Plan a pilot for your part' : 'Pilot für Ihr Bauteil planen'} ↗</Link>
       </nav>
     </div>
-  </section>
+    </section>
+    <AnnualPotential en={en} />
   </>;
 }

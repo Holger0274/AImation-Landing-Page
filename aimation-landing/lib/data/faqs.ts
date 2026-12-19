@@ -1,6 +1,17 @@
 import enMessages from '@/messages/en.json';
 import { PRICING } from './pricing';
 
+export const cadCompatibility = {
+  de: {
+    question: 'Funktioniert das auch mit unserem CAD-System?',
+    answer: 'Das hängt von Ihrer CAD-Version und den verfügbaren Schnittstellen ab. Eine STEP-Datei überträgt die Geometrie. Wenn Sie später Maße im Konstruktionsbaum ändern möchten, brauchen Sie ein parametrisches Modell in Ihrem System. An einem Beispielteil prüfen wir mit Ihrer IT, was sich anbinden lässt und wie wir Ihre Zeichnungsvorlagen und Werksnormen einbinden können.',
+  },
+  en: {
+    question: 'Will this work with our CAD system?',
+    answer: 'It depends on your CAD version and the interfaces available. STEP transfers geometry. To edit dimensions in the feature tree, you need a parametric model in your own system. We use a sample part to check integration with your IT team, including your drawing templates and design standards.',
+  },
+};
+
 export const faqs = [
   {
     question: 'Was passiert mit unseren Konstruktions- und Projektdaten?',
@@ -41,9 +52,9 @@ export const faqs = [
 
 // The visible accordion and its structured data must use the same language and prices.
 export function getHomeFaqs(locale: string) {
-  if (locale !== 'en') return faqs;
-  return enMessages.faq.items.map((item, index) => index === 5 ? {
+  if (locale !== 'en') return [cadCompatibility.de, ...faqs];
+  return [cadCompatibility.en, ...enMessages.faq.items.map((item, index) => index === 5 ? {
     ...item,
     answer: `The AI Landscape Map starts at ${PRICING.kiLandkarte.priceFrom.toLocaleString('en-GB')} euros for one workshop day. The four-week pilot costs ${PRICING.pilot.price.toLocaleString('en-GB')} euros. Implementation starts at ${PRICING.umsetzung.setupFrom.toLocaleString('en-GB')} euros, plus ${PRICING.umsetzung.monthlyFrom} to ${PRICING.umsetzung.monthlyTo} euros per month. We agree the scope and price before starting.`,
-  } : item);
+  } : item)];
 }
