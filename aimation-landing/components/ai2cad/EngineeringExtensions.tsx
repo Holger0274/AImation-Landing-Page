@@ -19,13 +19,13 @@ export default function EngineeringExtensions({ en, showAssembly = true }: { en:
             <Image src={`/videos/ai2cad/${ASSEMBLY_VIDEO.id}.webp`} alt={assembly.poster} width={1920} height={1080} sizes="(max-width: 900px) 90vw, 55vw" />
             <span className={styles.play}><Play size={16} aria-hidden="true" />{en ? 'Watch part 8' : 'Teil 8 ansehen'}<span>{ASSEMBLY_VIDEO.duration}</span></span>
           </Link>
-          <div className={styles.copy}><p className="technical-label">{en ? 'Agentic engineering · Parts 8 + 9' : 'Agentisches Entwicklungssystem · Teil 8 + 9'}</p><h2>{en ? 'A drawing becomes an ' : 'Aus einer Zeichnung wird eine '}<span className="highlight">{en ? 'assembly.' : 'Baugruppe.'}</span></h2><p>{assembly.teaser}</p><Link href={`/ai2cad/${ASSEMBLY_VIDEO.slug}`} className={styles.seriesLink}>{en ? 'Follow the assembly process' : 'Den Zusammenbau verfolgen'} →</Link></div>
+          <div className={styles.copy}><p className="technical-label">{en ? 'Assembly planning · Parts 8 and 9' : 'Montage vorbereiten · Teil 8 und 9'}</p><h2>{en ? 'A drawing becomes an ' : 'Aus einer Zeichnung wird eine '}<span className="highlight">{en ? 'assembly.' : 'Baugruppe.'}</span></h2><p>{assembly.teaser}</p><Link href={`/ai2cad/${ASSEMBLY_VIDEO.slug}`} className={styles.seriesLink}>{en ? 'Follow the assembly process' : 'Den Zusammenbau verfolgen'} →</Link></div>
         </article>
         <AssemblyPreview en={en} />
       </div>}
       <div className={styles.heading}>
-        <div><p className="technical-label">{en ? 'Explore further after CAD and FEM' : 'Nach CAD und FEM weiterentdecken'}</p><h2 id="extensions-heading">{en ? 'From patents to ' : 'Vom Patent bis zum '}<span className="highlight">{en ? 'schematics.' : 'Schaltplan.'}</span></h2></div>
-        <p>{en ? 'Choose the task closest to your project. Each example follows its own engineering workflow.' : 'Wählen Sie die Aufgabe, die Ihrem Projekt am nächsten kommt. Jedes Beispiel zeigt einen eigenen Entwicklungsablauf.'}</p>
+        <div><p className="technical-label">{en ? 'More engineering tasks' : 'Weitere Entwicklungsaufgaben'}</p><h2 id="extensions-heading">{en ? 'From patents to ' : 'Vom Patent bis zum '}<span className="highlight">{en ? 'schematics.' : 'Schaltplan.'}</span></h2></div>
+        <p>{en ? 'How do you inspect a design described in a patent? What happens when a circuit fails? The videos show each case in a model.' : 'Wie lässt sich eine Idee aus einem Patent prüfen? Was passiert bei einem Fehler in der Schaltung? Die Videos zeigen den jeweiligen Versuch im Modell.'}</p>
       </div>
       <div className={styles.grid}>{ENGINEERING_EXTENSIONS.filter(video => !['baugruppe', 'montageanleitung'].includes(video.id)).map(video => <article key={video.id} className={styles.card}>
         <Link href={`/ai2cad/${video.slug}`} className={styles.media} aria-label={`${video[lang].title}: ${en ? 'watch video' : 'Video ansehen'} (${video.duration})`}>

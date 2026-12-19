@@ -9,7 +9,8 @@ export function articleShareImage(kind: ArticleKey) {
     {/* The identical original vector motif ties the card to the article. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src={engineeringArtworkUri(kind)} alt="" width={790} height={569} style={{position:'absolute',right:-125,top:62,opacity:.85}} />
-    <div style={{position:'absolute',inset:0,background:'linear-gradient(90deg, #071013 0%, rgba(7,16,19,0.97) 30%, rgba(7,16,19,0.3) 63%, rgba(7,16,19,0) 100%)'}} />
+    {/* Explicit dimensions keep the title readable when rendered by next/og. */}
+    <div style={{position:'absolute',top:0,left:0,width:1200,height:630,backgroundImage:'linear-gradient(90deg, #071013 0%, #071013 48%, rgba(7,16,19,0.88) 56%, rgba(7,16,19,0) 78%)'}} />
     <div style={{display:'flex',justifyContent:'space-between',fontSize:23,color:'#bbc3c7'}}><span>AImation</span><span>Engineering / Praxiswissen</span></div>
     <div style={{display:'flex',fontSize:17,color:'#bbc3c7',marginTop:85,letterSpacing:1}}>{article.tag}</div>
     <div style={{display:'flex',fontSize:64,fontWeight:700,lineHeight:1.08,letterSpacing:'-2px',marginTop:24,maxWidth:650}}>{article.shortTitle}</div>

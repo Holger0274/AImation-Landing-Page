@@ -42,7 +42,9 @@
 .steps li:last-child { border-right:0; }
 .steps li > span { color:var(--muted); font-size:.75rem; }
 .steps h3 { font-size:1.3rem; margin:.8rem 0 .5rem; }
-.steps p { color:var(--muted); font-variant-numeric:tabular-nums; }
+.steps p { color:var(--muted); font-variant-numeric:tabular-nums; line-height:1.55; }
+.steps p + p { margin-top:.75rem; }
+.steps li p:first-of-type { font-weight:600; color:inherit; }
 .membership { margin-top:3rem; }
 .membership > a { margin-top:1rem; }
 .detailHero { padding-top:clamp(104px,9vw,132px); padding-bottom:2rem; }

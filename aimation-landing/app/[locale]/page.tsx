@@ -60,9 +60,9 @@ export default async function Home({
       <Header />
       <main id="main-content" className="home-page">
         <EngineeringStory en={locale === 'en'} />
+        <ShaftTrial en={locale === 'en'} />
         <FounderIntro />
         <ExperienceRoute en={locale === 'en'} />
-        <ShaftTrial en={locale === 'en'} />
         <HomeDiscovery en={locale === 'en'} />
         <HomeTrust en={locale === 'en'} />
         <FAQ items={faqs} />

@@ -5,27 +5,27 @@ export const faqs = [
   {
     question: 'Was passiert mit unseren Konstruktions- und Projektdaten?',
     answer:
-      'Ihre Daten werden DSGVO-konform in der EU verarbeitet und nicht zum Training von KI-Modellen verwendet. Ein Auftragsverarbeitungsvertrag (AV-Vertrag) liegt unterschriftsreif bereit. Und Projekte unter Geheimhaltung behandeln wir wie das, was sie sind: vertraulich. Welche Architektur im Einzelfall passt, klären wir vor dem Projekt, nicht währenddessen.',
+      'Sie behalten die Kontrolle über Ihre Konstruktionsdaten. Ihre IT legt vor dem ersten Entwurf fest, welche Dateien die KI lesen darf. Die Verarbeitung erfolgt in der EU. Wir schließen die Nutzung Ihrer Daten für das Modelltraining aus. Ein Auftragsverarbeitungsvertrag (AV-Vertrag) liegt unterschriftsreif bereit.',
   },
   {
-    question: 'Sind die Lösungen DSGVO-konform und rechtlich sauber?',
+    question: 'Wie berücksichtigen Sie unsere Datenschutzvorgaben?',
     answer:
-      'Ja, das ist bei uns keine Option, sondern Auswahlkriterium für jedes Tool: Verarbeitung in der EU, herstellerneutral, nachvollziehbar dokumentiert. Der AV-Vertrag liegt unterschriftsreif bereit. Wenn ein gewünschtes Werkzeug das nicht hergibt, sagen wir es und schlagen eine Alternative vor.',
+      'Wir prüfen mit Ihrer IT und Ihren Datenschutzbeauftragten, ob das Werkzeug Ihre DSGVO-Vorgaben erfüllt. Dazu gehören EU-Hosting, Zugriffsrechte und der AV-Vertrag. Wir sind an keinen Anbieter gebunden. Passt ein Werkzeug nicht, schlagen wir eine Alternative vor.',
   },
   {
-    question: 'Funktioniert das mit unseren bestehenden Systemen, etwa Microsoft 365, SharePoint oder unserem ERP?',
+    question: 'Können Sie Microsoft 365, SharePoint oder unser ERP anbinden?',
     answer:
       'Das hängt von den Schnittstellen und Zugriffsrechten Ihrer Systeme ab. Für die KI-Landkarte prüfen wir mit Ihrer IT, welche Daten wir lesen und welche Ergebnisse wir zurückschreiben dürfen. Offene Punkte halten wir vor der Umsetzung fest.',
   },
   {
-    question: 'Ersetzt das unsere Ingenieure?',
+    question: 'Wer gibt den Entwurf frei?',
     answer:
-      'Die Freigabe bleibt bei Ihren Ingenieuren. Bei der Welle kann die KI Maße auslesen und Abweichungen markieren. Ihr Team beurteilt, ob der Entwurf die Funktion erfüllt und welche Prüfungen am Bauteil noch fehlen.',
+      'Ihre Ingenieure entscheiden über jede Freigabe. Bei der Welle liest die KI Maße aus und markiert Abweichungen. Ihr Team beurteilt die Funktion und legt fest, was am Bauteil noch zu prüfen ist. Für das Gespräch mit dem Betriebsrat stellen wir Unterlagen bereit.',
   },
   {
     question: 'Wie schnell sehen wir Ergebnisse?',
     answer:
-      'Zur KI-Landkarte erhalten Sie 3 bis 5 Tage nach dem Workshop einen Bericht mit priorisierten Use Cases. Im vierwöchigen Pilot prüfen wir einen Prozess anhand Ihrer Daten auf Zeitgewinn und Ergebnisqualität. Welche Schritte bis zum produktiven Einsatz nötig sind, halten wir gemeinsam fest.',
+      'Für die KI-Landkarte planen wir einen Workshop-Tag ein. Drei bis fünf Tage später erhalten Sie den Bericht mit unserer Empfehlung. Im vierwöchigen Pilotprojekt vergleichen wir Zeitaufwand und Qualität mit Ihrem bisherigen Ablauf. In der Schulung übt Ihr Team an Aufgaben, die es am nächsten Arbeitstag wieder braucht.',
   },
   {
     question: 'Was kostet das?',
@@ -35,7 +35,7 @@ export const faqs = [
   {
     question: 'Was ist der Unterschied zwischen einer Automatisierung und einem KI-Agenten?',
     answer:
-      'Eine Automatisierung folgt festen Regeln: Wenn A passiert, tue B. Ein KI-Agent kann darüber hinaus selbst recherchieren, bewerten und Vorschläge erarbeiten, etwa eine technische Anfrage lesen, den Kontext aus Ihren Systemen sammeln und einen Antwortentwurf vorlegen. Die Freigabe bleibt bei Ihrem Team. Mehr dazu auf der Seite zu KI-Agenten.',
+      'Ein festes Prüfprogramm vergleicht jedes Maß mit der Zeichnung. Ein KI-Agent kann zum Beispiel zu einer Änderungsanfrage die betroffenen Unterlagen suchen und einen Vorschlag für die Konstruktion ausarbeiten. Ihr Team prüft ihn und entscheidet.',
   },
 ];
 

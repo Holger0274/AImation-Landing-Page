@@ -2,8 +2,13 @@
 import { frames, housing, pcbFrames, pcbPoints } from './frames';
 /** @param {HTMLElement} hero @param {boolean} en @param {() => void} openLeadForm */
 export function enableIntro(hero, en, openLeadForm) {
-  const $ = s => hero.querySelector(s),
-    $$ = s => Array.from(hero.querySelectorAll(s));
+  // These scene nodes stay mounted for the lifetime of the controller.
+  const nodes = new Map();
+  function $(selector) {
+    if (!nodes.has(selector)) nodes.set(selector, hero.querySelector(selector));
+    return nodes.get(selector);
+  }
+  const $$ = s => Array.from(hero.querySelectorAll(s));
   const clear = [];
   function listen(o, k, f, opt) {
     o.addEventListener(k, f, opt);
@@ -13,6 +18,8 @@ export function enableIntro(hero, en, openLeadForm) {
     part = $('#part'),
     sketch = $('#sketch'),
     spin = $('#spin'),
+    backdrop = $('#draftBackdrop'),
+    trial = $('#trialOverlay'),
     paper = $('#paper'),
     comparison = $('#compare'),
     watch = $('#watch'),
@@ -21,20 +28,46 @@ export function enableIntro(hero, en, openLeadForm) {
   const still = matchMedia('(prefers-reduced-motion: reduce)'),
     wide = matchMedia('(min-width:901px) and (min-height:621px)');
   const chapters = [
-    [0, ...(en ? ["AI in engineering", "Production starts <span>tomorrow.</span>", "Would you release this shaft?", "Shaft W01 · 262 mm overall"] : ['KI in der Konstruktion', 'Morgen startet die <span>Fertigung.</span>', 'Würden Sie diese Welle freigeben?', 'Welle W01 · 262 mm Gesamtlänge'])],
-    [.145, ...(en ? ["Sketch", "One dimension is <span>missing.</span>", "How deep should the groove be?", "Hand sketch · Dimensions in mm"] : ['Handskizze', 'Ein Maß <span>fehlt.</span>', 'Wie tief soll der Einstich sein?', 'Handskizze · Maße in mm'])],
-    [.304, ...(en ? ["CAD model", "You choose the <span>dimension.</span>", "AI drafts the CAD model. We assume a groove root diameter of 48 mm.", "CAD model · Assumed Ø 48 mm"] : ['CAD-Modell', 'Sie legen das <span>Maß</span> fest.', 'Die KI erstellt den CAD-Entwurf. Am Einstichgrund nehmen wir Ø 48 mm an.', 'CAD-Modell · Ø 48 mm als Annahme'])],
-    [.466, ...(en ? ["Drawing", "The <span>262 mm</span> check out.", "The drawing calls for 24 mm on each side of the groove. Does the model match?", "Drawing · Dimensions in mm"] : ['Zeichnung', 'Die <span>262 mm</span> stimmen.', 'Links und rechts vom Einstich sollen es je 24 mm sein. Stimmen beide Maße auch im CAD-Modell?', 'Sollzeichnung · Maße in mm'])],
-    [.682, ...(en ? ["Geometry check", "<span>2 mm</span> too far to the right.", "Good thing the shaft is still in CAD.", "Drawing compared with STEP model"] : ['Geometrieprüfung', '<span>2 mm</span> zu weit rechts.', 'Zum Glück ist die Welle noch im CAD.', 'Zeichnung und STEP-Modell im Vergleich'])],
-    [.834, ...(en ? ["Release", "Your team <span>decides.</span>", "Correct the offset in CAD. Measure runout on the machined part.", "Bearing seat Ø 53 h6 · Runout pending"] : ['Freigabe', 'Ihr Team <span>entscheidet.</span>', 'Den Versatz korrigieren Sie im CAD. Den Rundlauf messen Sie am Bauteil.', 'Lagersitz Ø 53 h6 · Rundlauf noch offen'])],
-    [.977, ...(en ? ["Example", "Time left for <span>review?</span>", "We measured 25 minutes. A 90% saving would leave 17 minutes for review and rework.", "Example · Manual estimate of 7 hours"] : ['Rechenbeispiel', 'Was bleibt fürs <span>Prüfen?</span>', '25 Minuten gemessen. Für 90 % Zeitgewinn blieben noch 17 Minuten.', 'Rechenbeispiel · 7 Stunden Handarbeit geschätzt'])],
-    [36 / 66, ...(en ? ["Flap actuator", "What about the <span>housing?</span>", "Your standards guide the AI from the first CAD draft.", "G01 · Flap actuator concept"] : ['Klappenantrieb', 'Und beim <span>Gehäuse?</span>', 'Ihre Werksnorm bestimmt schon im ersten CAD-Entwurf, wie die KI das Gehäuse auslegt.', 'G01 · Klappenantrieb im Konzept'])],
-    [42 / 66, ...(en ? ["Example standard A", "“We use <span>M4.</span>”", "In this example, AI designs six bosses for brass inserts.", "G01 · Example standard A"] : ['Werksnorm A · Beispiel', '„Bei uns nehmen wir <span>M4.“</span>', 'Im Beispiel legt die KI sechs Schraubdome für Messingeinsätze aus.', 'G01 · Werksnorm A · Beispiel'])],
-    [45.05 / 66, ...(en ? ["Two standards", "What changes with <span>M5?</span>", "The boss gets larger. Its axis moves 1.30 mm inwards in version B.", "G01 · Two illustrative standards"] : ['Zwei Werksnormen', 'Was ändert sich bei <span>M5?</span>', 'Der Dom wird größer. In Variante B rückt seine Achse 1,30 mm nach innen.', 'G01 · Zwei fiktive Werksnormen'])],
-    [51 / 66, ...(en ? ["Requirement A17", "“Is the flap fully <span>closed?</span>”", "The actuator needs to report when the flap closes.", "A17 · Requirements management"] : ['Anforderung A17', '„Ist die Klappe wirklich <span>zu?“</span>', 'Der Antrieb soll melden, sobald die Klappe geschlossen ist.', 'A17 · Anforderungsmanagement'])],
-    [54.5 / 66, ...(en ? ["Systems engineering", "The <span>signal</span> starts here.", "The sensor detects the end position. The electronics report it to the controller.", "A17 · Systems engineering"] : ['Systems Engineering', 'Hier entsteht das <span>Signal.</span>', 'Der Sensor erkennt die Endlage. Die Elektronik meldet sie an die Steuerung.', 'A17 · Systems Engineering'])],
-    [58.6 / 66, ...(en ? ["PCB layout", "From schematic to <span>PCB.</span>", "The goal is for AI to draft the schematic and layout. Your team checks the signal path.", "A17 · PCB layout concept"] : ['Leiterplattenlayout', 'Vom Schaltplan auf die <span>Platine.</span>', 'Die KI soll Schaltplan und Layout entwerfen. Ihr Team prüft den Signalweg.', 'A17 · Leiterplattenlayout · Zielbild'])],
-    [65.9 / 66, ...(en ? ["Your project", "One <span>requirement</span> changes.", "Where does that mean extra work? Let’s go through your example.", "Mechatronics · Free consultation"] : ['Ihr Projekt', 'Ein Satz im <span>Lastenheft</span> ändert sich.', 'Wo müssen Sie jetzt nacharbeiten? Gehen wir das an Ihrem Beispiel durch.', 'Mechatronik · Kostenloses Erstgespräch'])]
+    [0, en ? 'Timed trial' : 'Zeitversuch', $('#title').innerHTML, $('#summary').textContent, $('#caption').textContent],
+    [.145, ...(en
+      ? ["Protecting your data", "Who can see your <span>sketch?</span>", "Before the first file is shared, we agree with your IT team where AI runs and which files it can read.", "Data access · Your IT team sets the limits"]
+      : ["Schutz Ihrer Entwicklungsdaten", "Wer darf die <span>Skizze</span> sehen?", "Bevor Sie die erste Datei freigeben, klären wir mit Ihrer IT, wo die KI läuft und auf welche Daten sie zugreifen darf.", "Datenzugriff vor dem ersten Entwurf"])],
+    [.304, ...(en
+      ? ["CAD · In-house trial", "A model in <span>4 minutes.</span>", "AI built this shaft in FreeCAD. For the next variant, your engineers can edit the dimensions in the same model.", "Trial · Assumed groove root diameter of 48 mm"]
+      : ["CAD · Eigener Testlauf", "Nach <span>4 Minuten</span> stand das Modell.", "Die KI hat die Welle in FreeCAD konstruiert. Für die nächste Variante kann Ihr Team die Maße direkt im Modell ändern.", "Im Entwurf angenommen · Ø 48 mm am Einstichgrund"])],
+    [.466, ...(en
+      ? ["Drawing · Your standards", "Which <span>tolerance</span> applies?", "You select the DIN and ISO standards. Where your own rules set a tighter tolerance, AI uses it in the drawing.", "In-house trial · 21 minutes for the A2 drawing"]
+      : ["Zeichnung nach Ihren Werksnormen", "Welche <span>Toleranz</span> gilt hier?", "Sie legen die DIN- und ISO-Normen fest. Schreibt Ihre Werksnorm am Lagersitz eine engere Toleranz vor, übernimmt die KI sie in die Zeichnung.", "Eigener Testlauf · 21 Minuten für die A2-Zeichnung"])],
+    [.682, ...(en
+      ? ["Dimensional check before release", "Before the <span>first cut.</span>", "The overall length is right. Two errors cancel each other out. Checking each section reveals that the groove is in the wrong place.", "Separate test · Drawing compared with the STEP model"]
+      : ["Maßprüfung vor der Freigabe", "Noch ist kein <span>Span</span> gefallen.", "Die Gesamtlänge stimmt. Zwei Maßfehler heben sich auf. Erst der Vergleich der einzelnen Absätze zeigt, dass der Einstich falsch sitzt.", "Separater Prüflauf · Zeichnung und STEP-Modell im Vergleich"])],
+    [.834, ...(en
+      ? ["Release for production", "Your team approves the <span>drawing.</span>", "Engineering reviews the correction before releasing the drawing. Runout still needs to be measured on the finished shaft.", "Bearing seat Ø 53 h6 · Runout pending"]
+      : ["Freigabe für die Fertigung", "Ihr Team gibt die <span>Zeichnung</span> frei.", "Den Einstich korrigieren Sie noch im CAD. Ihre Konstrukteure prüfen den neuen Stand. Den Rundlauf messen Sie später am Bauteil.", "Lagersitz Ø 53 h6 · Rundlauf noch offen"])],
+    [.977, ...(en
+      ? ["Time and cost", "What is that <span>time</span> worth to you?", "How often does your team design a similar shaft? Enter your own hours, review time and hourly rate to estimate the annual value.", "Example · Before setup and running costs"]
+      : ["Zeit und Kosten", "Was ist diese <span>Zeit</span> für Sie wert?", "Wie viele ähnliche Wellen konstruiert Ihr Team im Jahr? Rechnen Sie mit Ihrem Stundensatz und der Zeit, die Sie für die Prüfung brauchen.", "Rechenbeispiel · Vor Kosten für Einrichtung und Betrieb"])],
+    [36 / 66, ...(en
+      ? ["Plastic housing · Design experience", "“We’ve seen this <span>before.</span>”", "A screw boss was too close to the seal groove on a previous housing. Your team turns that lesson into a minimum clearance for future designs.", "Example · Design for injection moulding"]
+      : ["Kunststoffgehäuse · Erfahrungswissen", "„Das hatten wir <span>schon mal.</span>“", "Beim letzten Gehäuse saß ein Schraubdom zu nah an der Dichtnut. Ihr Team hält den Mindestabstand als Regel für neue Entwürfe fest.", "Beispiel aus dem Spritzguss"])],
+    [42 / 66, ...(en
+      ? ["Applying your design standard", "One rule for <span>six</span> bosses.", "Your standard specifies M4 inserts and the clearance to the seal groove. AI applies both rules when placing all six bosses.", "Illustrative standard A · M4 inserts"]
+      : ["Konstruktion nach Werksnorm", "Eine Regel für <span>sechs</span> Schraubdome.", "Im Beispiel legt Ihre Werksnorm M4 und den Abstand zur Dichtnut fest. Die KI berücksichtigt beides schon beim Konstruieren.", "Beispiel für eine Werksnorm · M4-Einsätze"])],
+    [45.05 / 66, ...(en
+      ? ["Release for tooling", "Before you order the <span>mould.</span>", "Would M5 still leave enough room for the seal? Check the clearance in CAD now to avoid a costly change to the mould.", "Compare M4 and M5 · Two illustrative standards"]
+      : ["Freigabe für den Werkzeugbau", "Noch ist kein <span>Werkzeug</span> bestellt.", "Bleibt bei M5 genug Platz für die Dichtung? Das lässt sich jetzt im CAD klären. Nach der Bestellung kann ein Werkzeugumbau nötig werden.", "M4 und M5 im Vergleich · Zwei beispielhafte Werksnormen"])],
+    [51 / 66, ...(en
+      ? ["Flap actuator · Change to requirement A17", "The customer changes <span>one line.</span>", "The actuator must now report when the flap is closed. Which designs need to change before the next release?", "Concept · Requirements management"]
+      : ["Klappenantrieb · Anforderung A17", "Der Kunde ändert <span>einen Satz.</span>", "Der Antrieb soll jetzt melden, wenn die Klappe geschlossen ist. Was müssen Mechanik und Elektronik bis zur nächsten Freigabe ändern?", "Konzept · Anforderungsmanagement"])],
+    [54.5 / 66, ...(en
+      ? ["Systems engineering · Interfaces", "Is there room for a <span>sensor?</span>", "The signal must reach the controller. Check the sensor position on the board, the connector pin and the space in the housing together.", "Concept · Systems engineering"]
+      : ["Systems Engineering · Schnittstellen", "Passt der <span>Sensor</span> noch ins Gehäuse?", "Das Signal muss zur Steuerung. Dafür prüfen Mechanik und Elektronik gemeinsam den Platz auf der Platine, den Stecker und den Einbau im Gehäuse.", "Konzept · Vom Sensor bis zur Steuerung"])],
+    [58.6 / 66, ...(en
+      ? ["Release the PCB layout for ordering", "Is it the right <span>pin?</span>", "In this concept, AI drafts the schematic and PCB layout. Your team checks the signal path and approves the revision before ordering.", "Concept · Schematic and PCB layout"]
+      : ["Layout zur Bestellung freigeben", "Kommt das Signal am <span>richtigen Pin</span> an?", "In diesem Konzept entwirft die KI Schaltplan und Leiterplattenlayout. Ihr Team prüft den Signalweg und gibt den Stand vor der Bestellung frei.", "Konzept · Schaltplan und Leiterplattenlayout"])],
+    [65.9 / 66, ...(en
+      ? ["Your project", "What did your last <span>change</span> cost?", "Tell us where your team had to redo work. In 30 minutes we’ll identify a task to test and how to measure the savings.", "Free consultation with Holger Peschke"]
+      : ["Ihr Projekt", "Was hat Ihre letzte <span>Änderung</span> gekostet?", "Wir gehen die Änderung mit Ihnen durch. In 30 Minuten klären wir, wo KI Ihrem Team Arbeit abnehmen kann und wie wir die Ersparnis messen.", "Kostenloses Erstgespräch mit Holger Peschke"])]
   ];
   for (let i = 0; i < 7; i++) chapters[i][0] *= 34 / 66;
   const ends = [.093, .218, .385, .658, .767, .904, 1].map(x => x * 34 / 66).concat([37.72 / 66, 42.88 / 66, 48.6 / 66, 52.6 / 66, 56.6 / 66, 60.6 / 66, 1]);
@@ -53,59 +86,68 @@ export function enableIntro(hero, en, openLeadForm) {
     animId = 0,
     animating = false;
   const desktop = () => wide.matches && !still.matches;
-  const span = () => Math.max(1, track.offsetHeight - $('.stage').offsetHeight);
+  // The desktop track and sticky stage have viewport-based heights.
+  // Read them once after layout changes, outside the playback loop.
+  let scrollSpan = 1;
   const clamp = n => Math.min(1, Math.max(0, n));
   const ease = t => t * t * (3 - 2 * t);
   const phase = (a, b, n) => ease(clamp((n - a) / (b - a)));
+  function attr(el, name, value) {
+    const text = String(value);
+    if (el.getAttribute(name) !== text) el.setAttribute(name, text);
+  }
   function show(el, value) {
-    el.setAttribute('opacity', value.toFixed(3));
-    el.style.visibility = value <= 0 ? 'hidden' : 'visible';
+    attr(el, 'opacity', value.toFixed(3));
+    const visibility = value <= 0 ? 'hidden' : 'visible';
+    if (el.style.visibility !== visibility) el.style.visibility = visibility;
   }
   // Retain the last decoded frame when a connection cannot keep up with scrolling.
   // Each of the three tracks keeps at most two loads in flight. Drop superseded requests.
   let disposed = false;
   function player(el, urls) {
-    let shown = 0,
-      wanted = 0,
-      busy = 0,
-      next = -1;
-    const loaded = new Map(),
-      pending = new Set(),
-      unavailable = new Set();
-    const saveData = navigator.connection?.saveData;
+    let shown = 0, wanted = 0, direction = 1;
+    const loaded = new Map(), pending = new Set(), unavailable = new Set();
+    function display(index) {
+      if (shown === index || disposed) return;
+      el.setAttribute('href', urls[index]);
+      shown = index;
+    }
     function load(index) {
-      if (busy >= 2 || disposed || !urls[index] || pending.has(index) || loaded.has(index) || unavailable.has(index)) return;
+      if (pending.size >= 2 || !urls[index] || pending.has(index) || loaded.has(index) || unavailable.has(index)) return;
       const img = new Image();
-      busy++;
       pending.add(index);
       const done = ok => {
         pending.delete(index);
-        busy--;
         if (disposed) return;
-        if (!ok) unavailable.add(index);else {
+        if (!ok) unavailable.add(index);
+        else {
           loaded.set(index, img);
-          if (loaded.size > 6) loaded.delete(loaded.keys().next().value);
-          if (Math.abs(wanted - index) <= Math.abs(wanted - shown) || !el.hasAttribute('href')) {
-            el.setAttribute('href', urls[index]);
-            shown = index;
-          }
+          if (loaded.size > 7) loaded.delete(loaded.keys().next().value);
+          if (Math.abs(wanted - index) < Math.abs(wanted - shown)) display(index);
         }
-        if (wanted !== shown) load(wanted);
-        if (!saveData && !still.matches) load(next);
+        queue();
       };
-      img.onload = () => done(true);
+      // Keep the previous view visible until the incoming bitmap is ready.
+      img.onload = () => {
+        if (typeof img.decode !== 'function') return done(true);
+        img.decode().then(() => done(true), () => done(img.naturalWidth > 0));
+      };
       img.onerror = () => done(false);
       img.decoding = 'async';
       img.src = urls[index];
     }
+    function queue() {
+      if (disposed) return;
+      if (shown !== wanted) load(wanted);
+      if (navigator.connection?.saveData || still.matches) return;
+      // A small directional buffer covers fast scrolls without loading the entire film.
+      for (let i = 1; i <= 3 && pending.size < 2; i++) load(wanted + i * direction);
+    }
     return index => {
-      next = index + (index >= wanted ? 1 : -1);
+      if (index !== wanted) direction = Math.sign(index - wanted);
       wanted = index;
-      if (loaded.has(index)) {
-        el.setAttribute('href', urls[index]);
-        shown = index;
-      } else load(index);
-      if (!saveData && !still.matches) load(next);
+      if (loaded.has(index)) display(index);
+      queue();
     };
   }
   const turn = player(spin, frames),
@@ -122,7 +164,10 @@ export function enableIntro(hero, en, openLeadForm) {
       nav.scrollLeft += item.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - item.offsetWidth) / 2;
     }
   };
+  let imagesLinked = false;
   function draw(n) {
+    const previous = p;
+    const priorStep = step;
     p = clamp(n);
     let next = ends.findIndex(x => p < x);
     if (next < 0) next = 13;
@@ -130,14 +175,20 @@ export function enableIntro(hero, en, openLeadForm) {
       const entered = next !== step;
       step = next;
       const [, label, headline, desc, capt] = chapters[step];
+      // Keep the page heading available to screen readers while showing the current review stage.
+      $('#topic').classList.toggle('sr', step !== 0);
+      $('#statusTag').hidden = step === 0;
+      $('#statusTag').textContent = step === 0 ? '' : label;
       title.classList.toggle('tight', step >= 2);
-      $('#talk').firstChild.textContent = step === 6 ? en ? "Calculate time saved " : 'Zeitgewinn berechnen ' : step === 7 || step === 8 ? en ? "Compare M4 and M5 " : 'M4 und M5 vergleichen ' : step === 9 ? en ? "Check clearance " : 'Abstand zur Dichtnut ' : step >= 10 && step <= 12 ? en ? "Trace change " : 'Änderung verfolgen ' : step === 13 ? en ? "Discuss a change " : 'Änderung besprechen ' : en ? "Free consultation " : 'Erstgespräch ';
+      $('#talk').firstChild.textContent = step === 6 ? en ? "Use your own figures " : 'Selbst nachrechnen ' : step === 7 || step === 8 ? en ? "Compare M4 and M5 " : 'M4 und M5 vergleichen ' : step === 9 ? en ? "Check clearance " : 'Abstand zur Dichtnut ' : step >= 10 && step <= 12 ? en ? "Trace change " : 'Änderung verfolgen ' : step === 13 ? en ? "Request a call " : 'Erstgespräch anfragen ' : en ? "Free consultation " : 'Erstgespräch ';
       $('#talk').setAttribute('aria-haspopup', step >= 6 && step <= 8 ? 'false' : 'dialog');
-      $('#toWerk').hidden = step >= 10 && step < 13;
+      $('#toWerk').hidden = step >= 10;
+      $('#to-costs').hidden = step >= 6;
+      $('#film-links').hidden = step < 6 || step === 13;
       $('#toHousing').hidden = step >= 7;
-      $('#toRules').hidden = step < 7;
-      $('.jump .open').hidden = step >= 7;
-      $('#moreTrace').hidden = step !== 13;
+      $('#toRules').hidden = step < 7 || step === 13;
+      $('.jump .open').hidden = step < 2 || step >= 6;
+      $('#pilot-link').hidden = step !== 13;
       $('#toolOpen').hidden = step < 7 || step > 9;
       $('#werk').hidden = step !== 9;
       hero.classList.toggle('comparing', step === 9);
@@ -151,7 +202,7 @@ export function enableIntro(hero, en, openLeadForm) {
       $('#next').setAttribute('aria-label', step === 13 ? en ? "Restart" : 'Von vorn beginnen' : en ? "Next step" : 'Nächster Schritt');
       $('#next svg').style.transform = step === 13 ? 'rotate(180deg)' : '';
       dots.forEach((b, k) => k === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
-      $('#announce').textContent = step + 1 + (en ? " of 14. " : ' von 14. ') + label + '. ' + summary.textContent;
+      $('#announce').textContent = step + 1 + (en ? " of 14. " : ' von 14. ') + label + '. ' + title.textContent + ' ' + summary.textContent + (step === 6 ? ' ' + $('#time-note').textContent : '');
       if (entered) focusChapter(step);
       if (!still.matches && !animating && copy.animate && entered && p > 0) copy.animate([{
         opacity: .55,
@@ -178,9 +229,12 @@ export function enableIntro(hero, en, openLeadForm) {
       lastHousing = frame;
     }
     const preview = step === 9 && cursor >= 262;
-    if (step === 8 || step === 9) for (const el of $$('#werkBild image[data-src]')) {
-      el.setAttribute('href', el.getAttribute('data-src'));
-      el.removeAttribute('data-src');
+    if (!imagesLinked && (step === 8 || step === 9)) {
+      for (const el of $$('#werkBild image[data-src]')) {
+        el.setAttribute('href', el.getAttribute('data-src'));
+        el.removeAttribute('data-src');
+      }
+      imagesLinked = true;
     }
     show($('#geh'), mech || preview ? 0 : phase(33.88, 34.35, secs));
     show($('#werkBild'), preview ? 1 : 0);
@@ -191,19 +245,32 @@ export function enableIntro(hero, en, openLeadForm) {
     show($('#pcb'), mech ? 1 : 0);
     if (mech) {
       const n = Math.round(30 * clamp((secs - 49.04) / 3.4) * clamp((60.04 - secs) / 3.2));
-      if (n !== pcbLast) {
-        lift(n);
+      if (n !== pcbLast) lift(n);
+      if (n !== pcbLast || step !== priorStep) {
         pcbLast = n;
+        const idx = step === 12 ? 6 : 4,
+          x = pcbPoints[n][idx],
+          y = pcbPoints[n][idx + 1];
+        show($('#pcbMark'), step === 10 ? 0 : 1);
+        $('#pcbLead').setAttribute('d', 'M' + (x - 26) + ' ' + (y + 26) + ' L330 705 H52');
+        $('#pcbTarget').setAttribute('cx', x);
+        $('#pcbTarget').setAttribute('cy', y);
+        $('#pcbLabel').textContent = [en ? "A17 · Flap closed" : 'A17 · Klappe geschlossen', 'Sensor', en ? "Signal to connector" : 'Signal zum Stecker'][step - 10];
       }
-      const idx = step === 12 ? 6 : 4,
-        x = pcbPoints[n][idx],
-        y = pcbPoints[n][idx + 1];
-      show($('#pcbMark'), step === 10 ? 0 : 1);
-      $('#pcbLead').setAttribute('d', 'M' + (x - 26) + ' ' + (y + 26) + ' L330 705 H52');
-      $('#pcbTarget').setAttribute('cx', x);
-      $('#pcbTarget').setAttribute('cy', y);
-      $('#pcbLabel').textContent = [en ? "A17 · Flap closed" : 'A17 · Klappe geschlossen', 'Sensor', en ? "Signal to connector" : 'Signal zum Stecker'][step - 10];
     }
+    // Once the housing is visible the shaft layers are static. A jump across
+    // the boundary still paints their final state, also on reverse scroll.
+    if (secs <= 34 || previous * 66 <= 34) drawShaft(t, secs);
+    if (step !== priorStep) {
+      dots.forEach((b, k) => {
+        if (k !== step) b.style.setProperty('--fill', k < step ? '100%' : '0%');
+      });
+    }
+    const base = step === 0 ? 0 : ends[step - 1];
+    const fill = Math.min(1, .08 + .92 * (p - base) / (ends[step] - base));
+    dots[step].style.setProperty('--fill', (fill * 100).toFixed(2) + '%');
+  }
+  function drawShaft(t, secs) {
     const sketchIn = phase(.038, .136, t),
       build = phase(.175, .274, t),
       lay = phase(.314, .427, t),
@@ -213,40 +280,53 @@ export function enableIntro(hero, en, openLeadForm) {
       inspect = phase(.728, .8, t),
       win = phase(.865, .933, t);
     const story = sketchIn * (1 - build);
-    const f = Math.round(96 * phase(.192, .418, t));
+    // Let the shaft turn in front of the drawing before the sketch takes over.
+    // Reset the turn only while the part is hidden. Reverse scrolling uses the same frames.
+    const reveal = phase(0, .103, t);
+    const f = t < .15 ? Math.round(16 * reveal) : Math.round(96 * phase(.192, .418, t));
     if (t < .45 && f !== last) {
       turn(f);
       last = f;
     }
+    show(backdrop, .095 * (1 - phase(.012, .075, t)));
+    attr(backdrop, 'transform', 'translate(' + (-65 - 65 * reveal) + ' ' + (-105 - 44 * reveal) + ') scale(1.15)');
+    show(trial, 1 - phase(.054, .09, t));
     show($('#opening'), 1 - phase(.026, .09, t));
     show(sketch, story);
-    sketch.setAttribute('transform', 'translate(600 ' + (460 - 30 * sketchIn - 70 * build) + ') rotate(' + (-12 + 8 * sketchIn + 4 * build) + ') scale(' + (.79 + .145 * sketchIn + .026 * build) + ') translate(-600 -430)');
+    attr(sketch, 'transform', 'translate(600 ' + (460 - 30 * sketchIn - 70 * build) + ') rotate(' + (-12 + 8 * sketchIn + 4 * build) + ') scale(' + (.79 + .145 * sketchIn + .026 * build) + ') translate(-600 -430)');
     show(part, (1 - sheet) * (1 - phase(.047, .112, t) + phase(.191, .265, t)));
     const angle = -24 + 20 * sketchIn - 22 * build + 26 * lay;
     const scale = 1.205 - .25 * sketchIn + .247 * build - .202 * lay - .062 * Math.sin(lay * Math.PI);
-    part.setAttribute('transform', 'translate(' + (605 - 5 * sketchIn) + ' ' + (468 - 38 * sketchIn) + ') rotate(' + angle + ') scale(' + scale + ')');
+    // Project the callout anchor from part coordinates; keep the type horizontal.
+    if (t < .09) {
+      const rad = angle * Math.PI / 180;
+      const x = 605 - 5 * sketchIn + scale * (68 * Math.cos(rad) - 71 * Math.sin(rad));
+      const y = 468 - 38 * sketchIn + scale * (68 * Math.sin(rad) + 71 * Math.cos(rad));
+      attr(trial, 'transform', 'translate(' + (x - 715) + ' ' + (y - 513) + ')');
+    }
+    attr(part, 'transform', 'translate(' + (605 - 5 * sketchIn) + ' ' + (468 - 38 * sketchIn) + ') rotate(' + angle + ') scale(' + scale + ')');
     show($('#shade'), 1 - lay);
-    $('#opening').setAttribute('transform', 'translate(605 468) rotate(' + angle + ') scale(' + scale + ')');
+    attr($('#opening'), 'transform', 'translate(605 468) rotate(' + angle + ') scale(' + scale + ')');
     show(paper, sheet * (1 - compare));
     const z = 1 + 4 * zoom;
-    paper.setAttribute('transform', 'translate(600 ' + (430 - 140 * zoom) + ') scale(' + z + ') translate(' + (-600 - 96 * zoom) + ' ' + (-430 + 98 * zoom) + ')');
+    attr(paper, 'transform', 'translate(600 ' + (430 - 140 * zoom) + ') scale(' + z + ') translate(' + (-600 - 96 * zoom) + ' ' + (-430 + 98 * zoom) + ')');
     show($('#marks'), 1 - phase(.487, .54, t));
     show($('#projection'), .37 + .63 * zoom);
     show($('#range'), phase(.462, .491, t) * (1 - phase(.535, .582, t)));
     show(comparison, compare * (1 - phase(.722, .766, t)));
     const found = phase(.618, .653, t);
     show($('#row1'), found);
-    $('#row1').setAttribute('transform', 'translate(0 ' + (508 + 52 * (1 - found)) + ')');
+    attr($('#row1'), 'transform', 'translate(0 ' + (508 + 52 * (1 - found)) + ')');
     show($('#offset'), phase(.646, .664, t));
     show($('#reviewLayer'), phase(.75, .791, t) * (1 - phase(.864, .903, t)));
-    $('#bearing').setAttribute('transform', 'translate(0 ' + (42 * (1 - inspect) - 24 * win) + ')');
+    attr($('#bearing'), 'transform', 'translate(0 ' + (42 * (1 - inspect) - 24 * win) + ')');
     show($('#winLayer'), phase(.888, .931, t) * (1 - phase(33.45, 34, secs)));
-    $('#winLayer').setAttribute('transform', 'translate(0 ' + 35 * (1 - win) + ')');
-    $('#timebar').setAttribute('transform', 'translate(76 597) scale(' + (.1 + .90 * phase(.911, .965, t)) + ' 1)');
-    photo.style.transform = 'scale(' + (1.01 + .23 * sketchIn) + ') translateY(' + -2 * sketchIn + '%)';
-    photo.style.opacity = (.015 + .23 * story).toFixed(3);
-    const base = step === 0 ? 0 : ends[step - 1];
-    dots.forEach((b, k) => b.style.setProperty('--fill', k < step ? '100%' : k > step ? '0%' : (Math.min(1, .08 + .92 * (p - base) / (ends[step] - base)) * 100).toFixed(2) + '%'));
+    attr($('#winLayer'), 'transform', 'translate(0 ' + 35 * (1 - win) + ')');
+    attr($('#timebar'), 'transform', 'translate(76 597) scale(' + (.1 + .90 * phase(.911, .965, t)) + ' 1)');
+    const photoTransform = 'scale(' + (1.01 + .23 * sketchIn) + ') translateY(' + -2 * sketchIn + '%)';
+    const photoOpacity = (.015 + .23 * story).toFixed(3);
+    if (photo.style.transform !== photoTransform) photo.style.transform = photoTransform;
+    if (photo.style.opacity !== photoOpacity) photo.style.opacity = photoOpacity;
   }
   function halt() {
     if (animating) {
@@ -256,21 +336,36 @@ export function enableIntro(hero, en, openLeadForm) {
     if (playId) cancelAnimationFrame(playId);
     playId = 0;
     running = false;
-    $('#playtext').textContent = p >= .997 ? en ? "Replay" : 'Wiederholen' : p > .005 ? en ? "Resume" : 'Fortsetzen' : en ? "Play" : 'Abspielen';
-    $('#playicon').setAttribute('d', 'M10 8l6 4-6 4Z');
-    watch.setAttribute('aria-pressed', 'false');
+    const label = p >= .997 ? en ? "Replay" : 'Wiederholen' : p > .005 ? en ? "Resume" : 'Fortsetzen' : en ? "See the test" : 'Test ansehen';
+    if ($('#playtext').textContent !== label) $('#playtext').textContent = label;
+    attr($('#playicon'), 'd', 'M10 8l6 4-6 4Z');
+    attr(watch, 'aria-pressed', 'false');
   }
+  // Reserve the first eighth of the scroll distance for the promise and measured example.
+  // Position and its inverse share the same breakpoints so playback never jumps on pause.
+  const scrollEnds = ends.map((_, i) => .125 + .875 * i / (ends.length - 1));
+  const scrollPosition = n => Math.round(mapTime(n, ends, scrollEnds) * scrollSpan);
+  const scrollProgress = () => mapTime(clamp(scrollY / scrollSpan), scrollEnds, ends);
   function place(n) {
-    if (desktop()) window.scrollTo(0, Math.round(n * span()));
+    if (desktop()) {
+      const top = scrollPosition(n);
+      if (Math.round(scrollY) !== top) window.scrollTo(0, top);
+    }
     draw(n);
+  }
+  // Chapter boundaries on the playback clock. Scrolling still uses the original artwork timeline.
+  const playbackEnds = [5, 10.5, 16, 23, 28.5, 34, 41, 47, 52, 58, 63, 68, 74, 80];
+  function mapTime(value, source, target) {
+    const i = source.findIndex(end => value <= end);
+    if (i < 0) return target[target.length - 1];
+    const start = i ? source[i - 1] : 0;
+    const base = i ? target[i - 1] : 0;
+    return base + (value - start) / (source[i] - start) * (target[i] - base);
   }
   function tick(time) {
     if (!running) return;
-    const rate = 774 / 25,
-      split = .904 * rate;
-    const start = fromProgress * 66;
-    const sec = (start >= 34 ? start : start < 34 * .904 ? start * rate / 34 : split + (start - 34 * .904) * (34 - split) / (34 * .096)) + Math.max(0, time - fromTime) / 1000;
-    const t = (sec >= 34 ? sec : sec < split ? sec * 34 / rate : 34 * (.904 + .096 * (sec - split) / (34 - split))) / 66;
+    const elapsed = Math.max(0, time - fromTime) / 1000;
+    const t = mapTime(mapTime(fromProgress, ends, playbackEnds) + elapsed, playbackEnds, ends);
     place(Math.min(1, t));
     if (t >= 1) {
       halt();
@@ -287,6 +382,7 @@ export function enableIntro(hero, en, openLeadForm) {
     }
     if (p >= .997) place(0);
     if (!desktop() && scrollY > track.offsetHeight) window.scrollTo(0, 0);
+    if (p === 0) turn(0);
     fromTime = performance.now();
     fromProgress = p;
     running = true;
@@ -304,7 +400,8 @@ export function enableIntro(hero, en, openLeadForm) {
     const j = Math.max(0, k),
       target = chapters[j][0],
       start = p;
-    if (still.matches || Math.abs(start - target) < .015) {
+    // A direct chapter choice should not flash through every intermediate scene.
+    if (still.matches || Math.abs(step - j) > 1 || Math.abs(start - target) < .015) {
       place(target);
       halt();
       return;
@@ -326,7 +423,7 @@ export function enableIntro(hero, en, openLeadForm) {
   function update() {
     paintId = 0;
     if (running || animating || !desktop()) return;
-    const y = clamp(scrollY / span());
+    const y = scrollProgress();
     if (Math.abs(y - p) > .0001) {
       draw(y);
       halt();
@@ -338,13 +435,14 @@ export function enableIntro(hero, en, openLeadForm) {
   function resize() {
     halt();
     const d = desktop();
+    scrollSpan = Math.max(1, track.offsetHeight - stage.offsetHeight);
     if (d !== active) {
       active = d;
-      if (d && scrollY < track.offsetHeight) window.scrollTo(0, chapters[step < 0 ? 0 : step][0] * span());
+      if (d && scrollY < track.offsetHeight) window.scrollTo(0, scrollPosition(chapters[step < 0 ? 0 : step][0]));
     }
     $('#hint').hidden = !d;
     watch.hidden = still.matches;
-    draw(d ? scrollY / span() : chapters[Math.max(step, 0)][0]);
+    draw(d ? scrollProgress() : chapters[Math.max(step, 0)][0]);
     focusChapter(Math.max(0, step));
     halt();
   }
@@ -446,10 +544,6 @@ export function enableIntro(hero, en, openLeadForm) {
   listen($('#toRules'), 'click', () => jump(0));
   listen($('#toHousing'), 'click', () => jump(7));
   listen($('#toWerk'), 'click', () => jump(10));
-  listen($('#moreTrace'), 'click', () => {
-    halt();
-    $('#trace').showModal();
-  });
   hero.classList.add('enhanced');
   dots.forEach((button, i) => listen(button, 'click', () => jump(i)));
   listen($('#next'), 'click', () => jump(step + 1));
@@ -469,6 +563,7 @@ export function enableIntro(hero, en, openLeadForm) {
     box.scrollIntoView({ block: 'start' });
     box.querySelector('summary').focus({ preventScroll: true });
   }
+  listen($('#to-costs'), 'click', openCalculator);
   const calculatorLink = document.querySelector('#bridge a[href="#zeitwert"]');
   if (calculatorLink) listen(calculatorLink, 'click', openCalculator);
   listen($('#talk'), 'click', () => {
@@ -500,7 +595,7 @@ export function enableIntro(hero, en, openLeadForm) {
     if (!hero.contains(e.target) && e.target !== document.body) return;
     if (e.target.closest('input,textarea,select,#werk,[role=dialog]') || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
     if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', 'Escape', ' '].includes(e.key)) halt();
-    if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || scrollY > (desktop() ? span() + 5 : track.offsetHeight - 100)) return;
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || scrollY > (desktop() ? scrollSpan + 5 : track.offsetHeight - 100)) return;
     e.preventDefault();
     jump(step + (e.key === 'ArrowRight' ? 1 : -1));
   });

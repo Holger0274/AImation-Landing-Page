@@ -3,8 +3,8 @@ import { ENGLISH_PATHS, basePath, localizedPath } from './locales';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de').replace(/\/$/, '');
 export const HOME_COPY = {
-  de: { title: 'AImation UG | KI für die technische Produktentwicklung', description: 'Wie KI aus einer Handskizze ein CAD-Modell erstellt und Maße prüft. Am Klappenantrieb zeigen wir, wie Werksnormen und Elektronik den Entwurf bestimmen.' },
-  en: { title: 'AImation UG | AI for product development', description: 'From a hand sketch to a checked CAD model. See how AI supports product engineering and how design standards and electronics shape a flap actuator.' },
+  de: { title: 'AImation UG | KI für die technische Produktentwicklung', description: 'AImation integriert KI in Konstruktion und Mechatronik. Im Pilotprojekt messen Sie, wie viel Zeit und Nacharbeit Ihr Team bis zur Freigabe sparen kann.' },
+  en: { title: 'AImation UG | AI for product development', description: 'AImation brings AI to design and mechatronics. A four-week pilot measures how much time and rework your team can save before release.' },
 };
 
 export function pageMetadata(path: string, locale: string, title: string, description: string): Metadata {

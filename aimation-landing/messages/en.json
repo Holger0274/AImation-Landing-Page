@@ -619,23 +619,23 @@
     "items": [
       {
         "question": "What happens to our design and project data?",
-        "answer": "Your data is processed GDPR-compliant in the EU and is not used to train AI models. A data processing agreement is a matter of course. Projects under confidentiality we treat as exactly that: confidential. Which architecture is right in each case, we clarify before the project, not during."
+        "answer": "Your designs remain yours. We agree with IT which files AI may read. Data is processed in the EU and excluded from model training. A data processing agreement is ready to sign."
       },
       {
-        "question": "Are the solutions GDPR-compliant and legally sound?",
-        "answer": "Yes, that is not an option for us but a starting point. We select tools and architectures so that processing takes place in the EU and is transparently documented. If a desired tool cannot deliver that, we say so and suggest an alternative."
+        "question": "How do you handle our data protection requirements?",
+        "answer": "We review each tool with your IT and privacy teams against your GDPR requirements. We check EU hosting, access rights and the data processing agreement. We can propose a different supplier if needed."
       },
       {
         "question": "Does this work with our existing systems, such as Microsoft 365, SharePoint, or our ERP?",
         "answer": "That depends on the interfaces and permissions in your systems. For the AI Landscape Map, we work with IT to check what data we can read and which results we can write back. We identify open issues before implementation."
       },
       {
-        "question": "Does this replace our engineers?",
-        "answer": "Your engineers retain approval authority. In the shaft example, AI can read dimensions and flag discrepancies. Your team decides whether the design meets its functional requirements and what still needs to be tested on the part."
+        "question": "Who approves the design?",
+        "answer": "Your engineers approve each release. AI can flag dimensions that differ from the drawing. Your engineers assess function and specify the remaining physical checks. We provide material for discussions with your works council."
       },
       {
         "question": "How quickly do we see results?",
-        "answer": "For the AI Landscape Map, you receive a report with prioritised use cases 3 to 5 days after the workshop. In the four-week pilot, we test one process with your data for time savings and output quality. Together, we document the steps needed before production use."
+        "answer": "You receive our recommendations three to five days after the one-day workshop. The four-week pilot compares effort and quality with your current workflow. In training, your team practices tasks they can apply the next working day."
       },
       {
         "question": "What does it cost?",
@@ -643,7 +643,7 @@
       },
       {
         "question": "What is the difference between automation and an AI agent?",
-        "answer": "Automation follows fixed rules: if A happens, do B. An AI agent can go further — independently researching, evaluating, and drafting proposals. For example: reading a technical request, gathering context from your systems, and presenting a draft reply. The approval stays with your team."
+        "answer": "A fixed rule compares each dimension with the drawing. An AI agent can find the documents affected by a change request and draft a proposal for engineering. Your team reviews it and decides."
       }
     ]
   },
@@ -678,9 +678,9 @@
     "sizeOption4": "1000+ employees",
     "telefonLabel": "Phone (optional)",
     "telefonPlaceholder": "+44 20 1234 5678",
-    "herausforderungLabel": "What is on your mind? (optional)",
-    "herausforderungPlaceholder": "For example, find test reports or prepare project reports from Excel.",
-    "herausforderungHint": "One sentence is enough to help Holger Peschke prepare for your conversation.",
+    "herausforderungLabel": "Which task takes up your team’s time? (optional)",
+    "herausforderungPlaceholder": "For example, we check the same dimensions for every new variant.",
+    "herausforderungHint": "One sentence is enough. Please leave out confidential project details.",
     "datenschutzLabel": "I have read the",
     "datenschutzLink": "privacy policy",
     "datenschutzEnd": "and agree to the processing of my data. *",
@@ -742,8 +742,8 @@
   "founderIntro": {
     "role": "Founder of AImation",
     "headlineStart": "I'm ",
-    "experience": "I spent 20 years working in automotive development and leading teams. Today, I bring that experience to AI projects for engineering businesses.",
-    "conversation": "In our initial consultation, I'll look at a specific workflow from your engineering team with you.",
+    "experience": "I spent 20 years in automotive engineering and led development teams. I know what it costs when a small change sends a drawing back for another round of approvals.",
+    "conversation": "That’s why I count the time your team spends checking and correcting the result when we test AI together.",
     "more": "More about my background",
     "imageAlt": "Holger Peschke and his son working together at a laptop",
     "imageOrigin": "Original photo, edited with AI",

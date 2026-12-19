@@ -17,7 +17,7 @@ const nextConfig = {
     '/*/blog/technische-zeichnung-ki-masse-pruefen/opengraph-image': ['public/videos/ai2cad/zeichnung-lagersitz.webp'],
     '/*/blog/ki-schaltplan-regelwerk-projektpruefung/opengraph-image': ['public/videos/elektrik/schaltplan.webp'],
     '/*/blog/ki-cad-modell-zeichnung-deterministisch-pruefen/opengraph-image': ['public/videos/ai2cad/zeichnung-lagersitz.webp'],
-    '/*/blog/zeichnungsableitung-3d-modell-technische-zeichnung/opengraph-image': ['public/videos/ai2cad/zeichnung-lagersitz.webp'],
+    '/*/blog/zeichnungsableitung-3d-modell-technische-zeichnung/opengraph-image': ['public/videos/ai2cad/zeichnung.webp'],
     '/*/blog/cad-am-handy-workstation/opengraph-image': ['public/videos/ai2cad/skizze.webp'],
     '/*/blog/ki-cnc-drehprogramm-cad-cam/opengraph-image': ['public/videos/ai2cad/cnc.webp'],
     '/*/blog/ki-schaltplan-erstellen-pruefen/opengraph-image': ['public/videos/elektrik/kurzschluss.webp'],

@@ -1,5 +1,7 @@
 // Static illustration and accessible text for the server-rendered opening.
 // Only build-time literals go into this template. Never interpolate visitor data.
+import { estimate, exampleMinutes, exampleRate, reviewEstimate, runtime, shaftTrial, timeHeadline, timeValue } from '../../lib/data/shaft-trial';
+
 export function storyMarkup(en: boolean) {
   return `<div id="w01intro" role="region" aria-label="${en ? "From a shaft to a mechatronic flap actuator" : "Von der Welle zum mechatronischen Klappenantrieb"}">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -14,23 +16,25 @@ export function storyMarkup(en: boolean) {
 <div class="main">
 <div class="copy">
 <h1 class="eyebrow" id="topic">${en ? "AI in product engineering" : "KI in der technischen Produktentwicklung"}</h1>
-<h2 id="title">${en ? "Production starts " : "Morgen startet die "}<span>${en ? "tomorrow." : "Fertigung."}</span></h2>
-<p id="summary">${en ? "Would you release this shaft?" : "Würden Sie diese Welle freigeben?"}</p>
+<p id="statusTag" class="eyebrow" hidden></p>
+<h2 id="title">${en ? "We help you develop products <span>faster.</span>" : "Wir machen Ihre Entwicklung <span>schneller.</span>"}</h2>
+<p id="summary">${en ? "We connect AI to the tools your engineers use. It drafts designs to your standards and checks dimensions before errors become costly." : "Wir binden KI in Ihre Entwicklungswerkzeuge ein. Die KI erstellt Entwürfe nach Ihren Werksnormen und prüft Maße, bevor Fehler teuer werden."}</p>
 <div id="werk" hidden><div role="group" aria-label="${en ? "Select an illustrative design standard" : "Fiktive Werksnorm wählen"}" id="werkWahl">
      <button id="regelA" type="button" aria-pressed="true" aria-controls="werkWerte werkBild">A · M4</button>
      <button id="regelB" type="button" aria-pressed="false" aria-controls="werkWerte werkBild">B · M5</button>
     </div>
 <div id="wgResult" aria-live="polite"></div></div><div class="buttons">
-<button id="talk" type="button" class="btn" aria-haspopup="dialog">${en ? "Free consultation " : "Kostenloses Erstgespräch "}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ext"/></svg></button>
+<button id="talk" type="button" class="btn" aria-haspopup="dialog">${en ? "Free consultation " : "Erstgespräch "}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ext"/></svg></button>
 <button class="act" id="watch" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>
-<path id="playicon" d="M10 8l6 4-6 4Z" fill="currentColor"/></svg><span id="playtext">${en ? "Play" : "Abspielen"}</span></button>
-</div><div class="jump"><a id="film-links" href="#entwicklung-erleben">Videos ↓</a>
-<button type="button" class="open" aria-haspopup="dialog">${en ? "Drawing ↗" : "Zeichnung ↗"}</button>
+<path id="playicon" d="M10 8l6 4-6 4Z" fill="currentColor"/></svg><span id="playtext">${en ? "See the test" : "Test ansehen"}</span></button>
+</div><div class="jump"><a id="to-costs" href="#zeitwert">${en ? "Estimate time saved ↓" : "Zeitgewinn berechnen ↓"}</a><a id="film-links" href="#entwicklung-erleben" hidden>Videos ↓</a>
+<a id="pilot-link" href="#prozess" hidden>${en ? "How it works and what it costs ↓" : "Ablauf und Preise ↓"}</a>
+<button type="button" class="open" aria-haspopup="dialog" hidden>${en ? "Drawing ↗" : "Zeichnung ↗"}</button>
 <button type="button" id="toHousing">${en ? "Housing →" : "Gehäuse →"}</button>
 <button type="button" id="toRules" hidden>${en ? "Shaft ↑" : "Zur Welle ↑"}</button>
 <button type="button" id="toWerk">${en ? "Mechatronics →" : "Mechatronik →"}</button>
 <button type="button" id="toolOpen" aria-haspopup="dialog" hidden>${en ? "Moulding ↗" : "Spritzguss ↗"}</button>
-<button type="button" id="moreTrace" aria-haspopup="dialog" hidden>${en ? "Trace A17 ↗" : "A17 verfolgen ↗"}</button></div></div>
+</div></div>
 <figure class="viewport">
 <svg viewBox="0 0 1200 860" id="scene" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none">
 <defs><image id="nominal" x="76" y="310" width="1048" height="240" href="/images/engineering/8c5a01dd46d33b.webp"/><g id="plate" text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" fill="none"><g transform="translate(76 430) scale(4)"><g stroke="#e5edf2" stroke-width=".55" stroke-linejoin="round">
@@ -130,7 +134,18 @@ export function storyMarkup(en: boolean) {
 <path d="M0 6V0H6" stroke="#d8e8ec" stroke-width="3" opacity=".38"/></pattern>
 <radialGradient id="glass"><stop stop-color="#faf9f7" stop-opacity=".1"/><stop offset="1" stop-color="#faf9f7" stop-opacity=".01"/></radialGradient>
 <radialGradient id="shadow"><stop stop-color="#071013" stop-opacity=".95"/><stop offset="1" stop-color="#071013" stop-opacity="0"/></radialGradient>
+<radialGradient id="draftFalloff" cx=".5" cy=".5" r=".5">
+  <stop offset=".54" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<mask id="draftMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="590">
+  <rect width="1200" height="590" fill="url(#draftFalloff)"/>
+</mask>
 </defs>
+<g mask="url(#draftMask)">
+<g id="draftBackdrop" opacity=".095" transform="translate(-65 -105) scale(1.15)">
+<use href="#plate"/>
+</g>
+</g>
 <g id="opening" transform="translate(605 468) rotate(-24) scale(1.205)">
 <g stroke="#d7e4ea" stroke-width="1.6" opacity=".8">
 <path d="M-407 -110V-222M407 -92V-222M-407 -201H-95M95 -201H407"/>
@@ -150,6 +165,14 @@ export function storyMarkup(en: boolean) {
 <g id="part" transform="translate(605 468) rotate(-24) scale(1.205)">
 <ellipse id="shade" cy="160" rx="461" ry="94" fill="url(#shadow)" />
 <image id="spin" fetchpriority="high" x="-552" y="-128" width="1104" height="256" href="/images/engineering/7ee900bdcf05de.webp"/></g>
+<g id="trialOverlay" fill="#faf9f7">
+<path d="M715 513 L787 591 H1156" stroke="#faf9f7" stroke-opacity=".72" stroke-width="2" fill="none"/>
+<circle cx="715" cy="513" r="13" fill="#071013" stroke="#faf9f7" stroke-width="2"/>
+<circle cx="715" cy="513" r="6" fill="#f90093"/>
+<text x="1156" y="672" text-anchor="end" font-weight="650" font-size="68" letter-spacing="-2">${runtime} ${en ? 'minutes' : 'Minuten'}</text>
+<text x="1156" y="730" text-anchor="end" font-size="40">${en ? 'CAD model and drawing' : 'Modell und Zeichnung'}</text>
+<text x="1156" y="781" text-anchor="end" font-size="38" fill="#d4dfe3">${en ? 'before review' : 'vor der Prüfung'}</text>
+</g>
 <g id="paper" opacity="0"><use id="projection" href="#nominal" opacity=".52"/><use id="marks" href="#plate"/><g id="range" opacity="0"><rect x="596" width="200" y="310" height="215" fill="#f90093" opacity=".1"/>
 <path d="M596 545V305h200v240" stroke-width="2.5" stroke="#ff4ecd"/></g>
 </g>
@@ -199,22 +222,23 @@ export function storyMarkup(en: boolean) {
  </g>
 </g>
 <g id="winLayer" opacity="0" style="font-family:var(--font-heading),Arial,sans-serif" fill="#faf9f7">
- <text x="76" y="96" font-size="30" letter-spacing="3">${en ? "EXAMPLE  /  TIME PER SHAFT" : "RECHENBEISPIEL  /  ZEIT PRO WELLE"}</text>
- <text x="62" y="324" font-size="232" font-weight="600" letter-spacing="-11">90 %</text>
- <text x="1120" y="237" text-anchor="end" font-size="49" font-weight="500">6 h 18 min</text>
- <text x="1120" y="296" text-anchor="end" font-size="34" fill="#d9e3e7">${en ? "Time saved" : "Zeitgewinn"}</text>
+ <text x="76" y="82" font-size="34" letter-spacing="3">${en ? "WORKED EXAMPLE" : "RECHENBEISPIEL"}</text>
+ <text x="70" y="211" font-size="106" font-weight="600" letter-spacing="-3">${timeHeadline(en)}</text>
+ <text x="76" y="279" font-size="54">${en ? "less work per shaft" : "weniger Aufwand pro Welle"}</text>
+ <text x="76" y="349" font-size="38" fill="#d9e3e7">${en ? `Value of time at €${exampleRate}/h` : `Wert der Arbeitszeit bei ${exampleRate} €/h`}</text>
+ <text x="1124" y="349" text-anchor="end" font-size="48" font-weight="600">${en ? `€${timeValue}` : `${timeValue} €`}</text>
  <g font-size="38">
- <text x="76" y="422">${en ? "Manual · estimate" : "Manuell · geschätzt"}</text><text x="1124" y="422" text-anchor="end">420 min</text>
+ <text x="76" y="422">${en ? "Manual · estimate" : "Manuell · geschätzt"}</text><text x="1124" y="422" text-anchor="end">${estimate / 60} h</text>
  <path d="M76 462H1124" stroke-width="25" stroke="#93a6af"/>
- <text x="76" y="557">${en ? "With AI · example" : "Mit KI · Rechenbeispiel"}</text><text x="1124" y="557" text-anchor="end">42 min</text>
+ <text x="76" y="557">${en ? "With AI and review · estimate" : "Mit KI und Prüfung · geschätzt"}</text><text x="1124" y="557" text-anchor="end">${exampleMinutes} min</text>
  <path d="M76 597H1124" stroke-width="25" stroke="#faf9f7" stroke-opacity=".12"/>
  <g id="timebar" transform="translate(76 597)">
-<path d="M0 0H62.381" stroke-width="25" stroke="#faf9f7"/>
-<path d="M62.381 0H104.8" stroke-width="25" stroke="#ff4ecd"/></g>
+<path d="M0 0H${1048 * runtime / estimate}" stroke-width="25" stroke="#faf9f7"/>
+<path d="M${1048 * runtime / estimate} 0H${1048 * exampleMinutes / estimate}" stroke-width="25" stroke="#ff4ecd"/></g>
  </g>
  <g font-size="34">
- <circle cx="87" cy="698" r="10" fill="#faf9f7"/><text x="121" y="709">${en ? "Measured · 4 min model + 21 min drawing" : "Gemessen · 4 min Modell + 21 min Zeichnung"}</text>
- <circle cx="87" cy="763" r="10" fill="#ff4ecd"/><text x="121" y="774">${en ? "Assumed · 17 min review and rework" : "Angenommen · 17 min Prüfung und Nacharbeit"}</text>
+ <circle cx="87" cy="698" r="10" fill="#faf9f7"/><text x="121" y="709">${en ? "Measured" : "Gemessen"} · ${runtime} min ${en ? 'for model and drawing' : 'für Modell und Zeichnung'}</text>
+ <circle cx="87" cy="763" r="10" fill="#ff4ecd"/><text x="121" y="774">${en ? "Assumed" : "Angenommen"} · ${reviewEstimate} min ${en ? 'for review and rework' : 'für Prüfung und Nacharbeit'}</text>
  </g>
 </g>
 <g id="geh" opacity="0">
@@ -232,12 +256,11 @@ export function storyMarkup(en: boolean) {
 <path id="pcbLead" stroke="#faf9f7" fill="none" stroke-width="3"/><circle id="pcbTarget" r="37" fill="#f90093" fill-opacity=".09" stroke="#f90093" stroke-width="5"/></g>
 <text id="pcbLabel" x="52" y="765" font-size="39" font-weight="550" fill="#faf9f7">${en ? "A17 · Flap closed" : "A17 · Klappe geschlossen"}</text></g>
 </svg>
-<span id="statusTag">${en ? "Release pending" : "Freigabe offen"}</span>
-<figcaption class="sr">${en ? "Shaft W01 has two keyways. Compare the section lengths in the STEP model with the drawing. The plastic housing then opens to reveal the seal and six threaded inserts. Compare two illustrative standards and follow requirement A17 to the printed circuit board." : "Welle W01 mit zwei Passfedernuten. Vergleichen Sie die beiden Absatzlängen im STEP-Modell mit der Zeichnung. Danach öffnet sich ein Kunststoffgehäuse. Die umlaufende Dichtung und sechs Gewindeeinsätze werden sichtbar. Vergleichen Sie zwei fiktive Werksnormen und verfolgen Sie die Anforderung A17 bis zur Leiterplatte im Klappenantrieb."}</figcaption>
+<figcaption class="sr">${runtime} ${en ? "minutes for model and drawing before review." : "Minuten für Modell und Zeichnung vor der Prüfung."} ${en ? "Shaft W01 has two keyways. Compare the section lengths in the STEP model with the drawing. The plastic housing then opens to reveal the seal and six threaded inserts. Compare two illustrative standards and follow requirement A17 to the printed circuit board." : "Welle W01 mit zwei Passfedernuten. Vergleichen Sie die beiden Absatzlängen im STEP-Modell mit der Zeichnung. Danach öffnet sich ein Kunststoffgehäuse. Die umlaufende Dichtung und sechs Gewindeeinsätze werden sichtbar. Vergleichen Sie zwei fiktive Werksnormen und verfolgen Sie die Anforderung A17 bis zur Leiterplatte im Klappenantrieb."}</figcaption>
 </figure>
 </div>
 <div class="wrap lower">
-<div class="score"><span id="caption">${en ? "Shaft W01 · 262 mm overall" : "Welle W01 · 262 mm Gesamtlänge"}</span><div class="switch"><span id="hint">${en ? "Scroll or choose a chapter" : "Scrollen oder Kapitel wählen"}</span>
+<div class="score"><span id="caption">${en ? "In-house trial" : "Eigener Test"} · ${shaftTrial.model} min CAD + ${shaftTrial.drawing} min ${en ? 'drawing' : 'Zeichnung'}</span><div class="switch"><span id="hint">${en ? "Scroll or choose a chapter" : "Scrollen oder Kapitel wählen"}</span>
 <button class="round" id="previous" aria-label="${en ? "Previous step" : "Vorheriger Schritt"}" disabled><svg class="icon" viewBox="0 0 24 24" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button>
 <button class="round" id="next" aria-label="${en ? "Next step" : "Nächster Schritt"}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
 <nav class="flow" aria-label="${en ? "Shaft and flap actuator in fourteen chapters" : "Welle und Klappenantrieb in vierzehn Kapiteln"}">
@@ -255,6 +278,9 @@ export function storyMarkup(en: boolean) {
 <button type="button"><b>12</b>System</button>
 <button type="button"><b>13</b>Layout</button>
 <button type="button"><b>14</b>${en ? "Your project" : "Ihr Projekt"}</button></nav>
+<div class="sr" id="time-note" hidden>${en
+  ? `Worked example. ${timeHeadline(en)} less work per shaft. We estimate ${estimate / 60} hours manually. We measured ${runtime} minutes with AI and allowed ${reviewEstimate} minutes for review. At €${exampleRate} per hour, the time is worth €${timeValue} before setup and running costs.`
+  : `Rechenbeispiel. ${timeHeadline(en)} weniger Aufwand pro Welle. Ohne KI schätzen wir ${estimate / 60} Stunden. Mit KI haben wir ${runtime} Minuten gemessen und ${reviewEstimate} Minuten für die Prüfung angesetzt. Bei ${exampleRate} Euro pro Stunde ist die Zeit ${timeValue} Euro wert. Einrichtung und Betrieb kosten zusätzlich.`}</div>
 <div class="sr" id="announce" role="status"></div>
 </div></div></div>
 
@@ -324,15 +350,20 @@ export function storyMarkup(en: boolean) {
 <div><dt>${en ? "PCB layout" : "Leiterplattenlayout"}</dt><dd id="aPcb">${en ? "Place the sensor near the output shaft. Route the traces to the connector." : "Sensor an der Abtriebswelle platzieren. Leiterbahnen zum Stecker führen."}</dd></div>
 <div><dt>${en ? "Mechanical design and CAD" : "Mechanik und CAD"}</dt><dd id="aCad">${en ? "Check space for the sensor and magnet and clearance to the PCB." : "Bauraum für Sensor und Magnet sowie den Abstand zur Platine prüfen."}</dd></div>
 <div><dt>${en ? "Functional test" : "Funktionstest"}</dt><dd id="aTest">${en ? "Does the controller report “closed” only once the flap reaches its end position?" : "Meldet die Steuerung „geschlossen“ erst dann, wenn die Klappe die Endlage erreicht?"}</dd></div>
-</dl></div><p>${en ? "Two illustrative revisions. Together we review which requirements, electronics and CAD tools can be connected. Your team reviews the proposal and approves the change." : "Beispiel mit zwei fiktiven Änderungsständen. Wir klären mit Ihnen, welche Werkzeuge für Anforderungen, Elektronik und CAD sich verbinden lassen. Ihr Team prüft die Vorschläge und gibt die Änderung frei."}</p></dialog><dialog id="drawing" aria-labelledby="dt"><header><span id="dt">${en ? "W01 · Nominal dimensions in mm" : "W01 · Sollzeichnung in mm"}</span><form method="dialog">
+</dl></div><p>${en ? "Two illustrative revisions. Together we review which requirements, electronics and CAD tools can be connected. Your team reviews the proposal and approves the change." : "Beispiel mit zwei fiktiven Änderungsständen. Wir klären mit Ihnen, welche Werkzeuge für Anforderungen, Elektronik und CAD sich verbinden lassen. Ihr Team prüft die Vorschläge und gibt die Änderung frei."}</p></dialog><dialog id="drawing" aria-labelledby="dt"><header><span id="dt">${en ? "Shaft · Nominal dimensions in mm" : "W01 · Sollzeichnung in mm"}</span><form method="dialog">
 <button class="round" aria-label="${en ? "Close drawing" : "Zeichnung schließen"}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#close"/></svg></button></form></header>
 <div class="pan" tabindex="0" aria-label="${en ? "Drawing. Scroll sideways if needed." : "Zeichnung, bei Bedarf seitlich scrollen"}" role="region">
 <svg viewBox="0 0 1200 860" role="img" aria-label="${en ? "W01, seven sections, 262 mm overall. Datum A on the left seat and B on the right." : "W01, sieben Abschnitte, 262 Millimeter Gesamtlänge. Bezug A am linken und B am rechten Sitz."}"><use href="#plate"/></svg></div>
 <p>${en ? "The Ø53 h6 bearing seat has a runout tolerance of 0.01 mm relative to common datum A-B. Checking section lengths in the model does not verify runout on the machined part." : "Der Sitz Ø53 h6 hat eine Rundlauftoleranz von 0,01 mm zum gemeinsamen Bezug A-B. Die Prüfung der Absatzlängen am Modell trifft keine Aussage über den Rundlauf des gefertigten Bauteils."}</p><p>${en ? "Drawing excerpt. The groove root diameter of 48 mm is an assumption. Both nominal lengths of 24 mm follow from the dimension chain." : "Zeichnungsauszug. Der Grunddurchmesser Ø48 mm des Einstichs ist eine Modellannahme. Die beiden Sollmaße von je 24 mm ergeben sich aus der Maßkette."}</p></dialog>
 </div><section id="praxisbeispiele" aria-label="${en ? "AI in design and mechatronics" : "KI in Konstruktion und Mechatronik"}"><div class="engineering-wrap proofgrid">
-<div class="purpose"><p>${en ? "AImation connects AI to the engineering tools used by mid-sized manufacturers. Together we define how your design standards and tolerances shape the CAD model. Your team retains approval authority." : "AImation bindet KI an die Entwicklungswerkzeuge mittelständischer Unternehmen an. Wir legen mit Ihrem Team fest, wie Ihre Werksnormen und Toleranzen in den CAD-Entwurf einfließen. Die Freigabe bleibt bei Ihnen."}</p><a href="#prozess">${en ? "Process and pricing ↓" : "Ablauf und Preise ansehen ↓"}</a></div>
-<article><small>${en ? "W01 · In-house CAD test" : "W01 · Eigener CAD-Test"}</small><h2>${en ? "Why " : "Warum die "}<span class="highlight">262 mm</span>${en ? " can be misleading." : " täuschen."}</h2><p>${en ? "The overall shaft length is correct. The drawing calls for 24 mm on each side of the groove. The STEP model shows 26 and 22 mm. Each dimension needs a separate check." : "Die Gesamtlänge der Welle stimmt. Die Zeichnung fordert beidseits des Einstichs 24 mm. Im STEP-Modell sind es 26 und 22 mm. Ihre Prüfregel muss beide Maße einzeln vergleichen."}</p><a href="#wellentest">${en ? "See the measurements and timing trial ↓" : "Messwerte und Zeitversuch ansehen ↓"}</a></article>
-<article><small>${en ? "G01 · Flap actuator concept" : "G01 · Konzept für einen Klappenantrieb"}</small><h2>${en ? "A signal needs space in the " : "Ein Signal braucht Platz im "}<span class="highlight">${en ? "housing." : "Gehäuse."}</span></h2><p>${en ? "The customer needs a closed-position signal. In this example, requirement A17 links the sensor to the schematic and PCB layout. The plastic housing also needs an opening for the connector pins." : "Der Kunde braucht ein Signal für die geschlossene Klappe. Die Anforderung A17 verbindet im Beispiel den Sensor mit Schaltplan und Leiterplattenlayout. Auch das Kunststoffgehäuse braucht ein Fenster für die Steckerkontakte."}</p>
+<div class="purpose">
+  <small>${en ? "How we work with you" : "So arbeitet AImation mit Ihnen"}</small>
+  <h2>${en ? "Does AI pay off for your " : "Lohnt sich KI für Ihre "}<span class="highlight">${en ? "team?" : "Entwicklung?"}</span></h2>
+  <p>${en ? "We test one recurring task with your team in a four-week pilot. We compare time and errors with your current workflow, including review and corrections. The test report helps you decide whether the time saved justifies the cost." : "Im vierwöchigen Pilotprojekt automatisieren wir mit Ihrem Team eine Aufgabe, etwa den Vergleich von Zeichnung und CAD-Modell. Wir messen den Aufwand bis zur Freigabe, einschließlich Prüfung und Nacharbeit. So sehen Sie, ob sich der Einsatz rechnet."}</p>
+  <a href="#prozess">${en ? "See the steps and prices ↓" : "Ablauf und Preise ansehen ↓"}</a>
+</div>
+<article><small>${en ? "Shaft · In-house CAD test" : "Welle · Eigener CAD-Test"}</small><h2>${en ? "The length is right. The " : "Die Gesamtlänge stimmt. Der "}<span class="highlight">${en ? "groove" : "Einstich"}</span>${en ? " is misplaced." : " sitzt falsch."}</h2><p>${en ? "Two sections of the shaft were off by the same amount in opposite directions. A rule checked each section against the drawing and caught the error before machining." : "Ein Absatz war zu lang, der andere um denselben Betrag zu kurz. Eine Prüfregel verglich jeden Absatz mit der Zeichnung. So fiel der Fehler auf, bevor die Welle auf der Drehmaschine lag."}</p><a href="#wellentest">${en ? "See the test results and times ↓" : "Messwerte und Zeitversuch ansehen ↓"}</a></article>
+<article><small>${en ? "Flap actuator · Design concept" : "Klappenantrieb · Konzept"}</small><h2>${en ? "A new signal can change the " : "Ein neues Signal verändert das "}<span class="highlight">${en ? "housing." : "Gehäuse."}</span></h2><p>${en ? "The customer needs to know when the flap is closed. Adding a sensor affects the circuit board, connector and housing. Checking these interfaces together can prevent changes to the mould." : "Der Kunde will wissen, ob die Klappe geschlossen ist. Ein zusätzlicher Sensor betrifft Platine, Stecker und Gehäuse. Wer die Schnittstellen vor der Bestellung prüft, kann sich einen teuren Umbau des Spritzgusswerkzeugs sparen."}</p>
 <button id="showMold" type="button" aria-haspopup="dialog">${en ? "How the connector opening is moulded ↗" : "Steckerfenster im Spritzguss ansehen ↗"}</button></article>
 </div></section>`;
 }

@@ -21,7 +21,8 @@ for (const prefix of ['', '/en']) {
     assert(/preload="none"/.test(tag[0]) && !/autoplay/i.test(tag[0]), 'No initial homepage video download');
   }
   assert(home.includes('id="wellentest"') && home.includes('href="#wellentest"'), 'Trial linked from hero');
-  assert(home.includes('id="review-minutes"') && home.includes('value="17"'), 'Extra time at 90 percent');
+  assert.match(home, /<input\b[^>]*id="review-minutes"[^>]*value="20"/, '20 minutes for review and corrections');
+  assert(home.includes('6½') && home.includes('625') && home.includes('45 min'), 'Rounded time and exact example totals');
   assert(home.includes('href="'+prefix+'/zusammenarbeit#pilot"'), 'Pilot plan linked');
   for (const path of paths) assert(home.includes(`href="${prefix}${path}`), `Homepage entry to ${path}`);
   for (const path of ['', ...paths]) {

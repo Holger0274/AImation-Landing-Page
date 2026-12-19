@@ -6,6 +6,10 @@ for (const en of [false, true]) {
       await page.route('**/api/lead', route => route.abort());
       await page.goto(en ? '/en' : '/');
       await expect(page.locator('#w01intro')).toHaveClass(/enhanced/);
+      await expect(page.locator('#title')).toHaveText(en ? 'We help you develop products faster.' : 'Wir machen Ihre Entwicklung schneller.');
+      await expect(page.locator('#trialOverlay')).toContainText(en ? '25 minutes' : '25 Minuten');
+      await expect(page.locator('#trialOverlay')).toContainText(en ? 'before review' : 'vor der Prüfung');
+      await expect(page.locator('#caption')).toContainText('4 min CAD + 21 min');
       await expect(page.locator('h1')).toHaveText(en ? 'AI in product engineering' : 'KI in der technischen Produktentwicklung');
     });
 
@@ -17,6 +21,22 @@ for (const en of [false, true]) {
         await expect(steps.nth(i)).toHaveAttribute('aria-current', 'step');
         await expect(page.locator('#title')).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+        await expect(page.locator('#trialOverlay')).toHaveAttribute('opacity', i === 0 ? '1.000' : '0.000');
+        if (i === 4) await expect(page.locator('#title')).toContainText(en ? 'first cut' : 'Span');
+        if (i === 6) {
+          const comparison = page.locator('#winLayer');
+          await expect(comparison).toHaveAttribute('opacity', '1.000');
+          await expect(comparison).toContainText(en ? 'Nearly 6½ hours' : 'Knapp 6½ Stunden');
+          await expect(comparison).toContainText(en ? '€625' : '625 €');
+          await expect(page.locator('#announce')).toContainText(en ? '20 minutes' : '20 Minuten');
+        }
+        if (i === 13) {
+          await expect(page.locator('#pilot-link')).toHaveAttribute('href', '#prozess');
+          await expect(page.locator('#pilot-link')).toBeVisible();
+          await expect(page.locator('.jump .open')).toBeHidden();
+          await expect(page.locator('#toWerk')).toBeHidden();
+        }
+        if (i === 9) await expect(page.locator('#statusTag')).toContainText(en ? 'Release for tooling' : 'Freigabe für den Werkzeugbau');
         if (i === 7) {
           await page.locator('#toolOpen').click();
           await expect(page.locator('#moldDetail')).toBeVisible();
@@ -45,18 +65,53 @@ for (const en of [false, true]) {
       await expect(page.getByRole('dialog').locator('#email')).toBeVisible();
     });
 
+    test('Beim Zurückscrollen erscheinen dieselbe Welle und die gemessene Zeit', async ({ page }) => {
+      test.skip(!await page.evaluate(() => matchMedia(
+        '(min-width:901px) and (min-height:621px) and (prefers-reduced-motion:no-preference)'
+      ).matches), 'Nur die Desktop-Ansicht wird per Scrollen gesteuert.');
+      const overlay = page.locator('#trialOverlay');
+      const shaft = page.locator('#spin');
+      const initial = await shaft.getAttribute('href');
+      const scrollTo = (progress: number) => page.locator('#track').evaluate((track, value) => {
+        const height = track.querySelector<HTMLElement>('.stage')!.offsetHeight;
+        window.scrollTo({ top: value * (track.getBoundingClientRect().height - height), behavior: 'instant' });
+      }, progress);
+      await scrollTo(.05);
+      await expect(overlay).toHaveAttribute('opacity', '1.000');
+      await expect(shaft).not.toHaveAttribute('href', initial!);
+      await scrollTo(.16);
+      await expect(overlay).toHaveAttribute('opacity', '0.000');
+      await expect(page.locator('#title')).toContainText(en ? 'sketch' : 'Skizze');
+      await scrollTo(0);
+      await expect(shaft).toHaveAttribute('href', initial!);
+      await expect(overlay).toHaveAttribute('opacity', '1.000');
+    });
+
     test('Rechner mit eigenen Werten und reduzierter Bewegung', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await expect(page.locator('#watch')).toBeHidden();
+      await page.locator('#to-costs').click();
+      await expect(page.locator('#zeitwert summary')).toBeFocused();
+      await page.locator('#zeitwert summary').click();
       await page.locator('#bridge a[href="#zeitwert"]').click();
       await expect(page.locator('#zeitwert summary')).toBeFocused();
+      await expect(page.locator('#capacity')).toContainText(en ? 'Nearly 6½ hours' : 'Knapp 6½ Stunden');
+      await expect(page.locator('#calc-minutes')).toContainText('420 − (25 + 20) = 375');
+      await expect(page.locator('#capacity')).toContainText(en ? '625.00' : '625,00');
+      await page.locator('#manual-minutes').fill('45');
+      await expect(page.locator('#capacity')).toContainText('0 min');
+      await page.locator('#manual-minutes').fill('30');
+      await expect(page.locator('#capacity')).toContainText(en ? '15 min additional' : '15 min zusätzlicher');
+      await page.locator('#manual-minutes').fill('420');
       await page.locator('#yearly').fill('10');
       await page.locator('#rate').fill('100');
-      await expect(page.locator('#capacity')).toContainText('63 h');
-      await expect(page.locator('#capacity')).toContainText(en ? '6,300.00' : '6.300,00');
+      await expect(page.locator('#capacity')).toContainText('62 h 30 min');
+      await expect(page.locator('#capacity')).toContainText(en ? '6,250.00' : '6.250,00');
       await page.locator('#zeitwert .calcreset').click();
       await expect(page.locator('#yearly')).toHaveValue('1');
-      await expect(page.locator('#rate')).toHaveValue('');
+      await expect(page.locator('#rate')).toHaveValue('100');
+      await expect(page.locator('#review-minutes')).toHaveValue('20');
+      await expect(page.locator('#capacity')).toContainText(en ? 'Nearly 6½ hours' : 'Knapp 6½ Stunden');
     });
   });
 }
