@@ -27,14 +27,15 @@ export function enableIntro(hero, en, openLeadForm) {
     dots = $$('.flow button');
   const still = matchMedia('(prefers-reduced-motion: reduce)'),
     wide = matchMedia('(min-width:901px) and (min-height:621px)');
+  const modelMinutes = $('#caption').getAttribute('data-model-minutes');
   const chapters = [
     [0, en ? 'Timed trial' : 'Zeitversuch', $('#title').innerHTML, $('#summary').textContent, $('#caption').textContent],
     [.145, ...(en
       ? ["Protecting your data", "Who can see your <span>sketch?</span>", "Before the first file is shared, we agree with your IT team where AI runs and which files it can read.", "Data access · Your IT team sets the limits"]
       : ["Schutz Ihrer Entwicklungsdaten", "Wer darf die <span>Skizze</span> sehen?", "Bevor Sie die erste Datei freigeben, klären wir mit Ihrer IT, wo die KI läuft und auf welche Daten sie zugreifen darf.", "Datenzugriff vor dem ersten Entwurf"])],
     [.304, ...(en
-      ? ["CAD · In-house trial", "A model in <span>4 minutes.</span>", "AI built this shaft in FreeCAD. For the next variant, your engineers can edit the dimensions in the same model.", "Trial · Assumed groove root diameter of 48 mm"]
-      : ["CAD · Eigener Testlauf", "Nach <span>4 Minuten</span> stand das Modell.", "Die KI hat die Welle in FreeCAD konstruiert. Für die nächste Variante kann Ihr Team die Maße direkt im Modell ändern.", "Im Entwurf angenommen · Ø 48 mm am Einstichgrund"])],
+      ? ["In-house trial · Shaft", `CAD in <span>${modelMinutes} minutes.</span>`, "AI turned the sketch into a parametric model of the shaft. For the next variant, your engineers can change the dimensions directly in the CAD system.", "Trial · Assumed groove root diameter of 48 mm"]
+      : ["Eigener Testlauf · Welle", `CAD in <span>${modelMinutes} Minuten.</span>`, "Aus der Skizze hat die KI ein parametrisches Modell der Welle erstellt. Für die nächste Variante ändern Sie die Maße direkt im CAD-System.", "Im Entwurf angenommen · Ø 48 mm am Einstichgrund"])],
     [.466, ...(en
       ? ["Drawing · Your standards", "Which <span>tolerance</span> applies?", "You select the DIN and ISO standards. Where your own rules set a tighter tolerance, AI uses it in the drawing.", "In-house trial · 21 minutes for the A2 drawing"]
       : ["Zeichnung nach Ihren Werksnormen", "Welche <span>Toleranz</span> gilt hier?", "Sie legen die DIN- und ISO-Normen fest. Schreibt Ihre Werksnorm am Lagersitz eine engere Toleranz vor, übernimmt die KI sie in die Zeichnung.", "Eigener Testlauf · 21 Minuten für die A2-Zeichnung"])],

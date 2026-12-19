@@ -9,7 +9,9 @@ for (const en of [false, true]) {
       await expect(page.locator('#title')).toHaveText(en ? 'We help you develop products faster.' : 'Wir machen Ihre Entwicklung schneller.');
       await expect(page.locator('#trialOverlay')).toContainText(en ? '25 minutes' : '25 Minuten');
       await expect(page.locator('#trialOverlay')).toContainText(en ? 'before review' : 'vor der Prüfung');
-      await expect(page.locator('#caption')).toContainText('4 min CAD + 21 min');
+      await expect(page.locator('#caption')).toContainText(en ? 'CAD in 4 minutes' : 'CAD in 4 Minuten');
+      await expect(page.locator('#caption')).toContainText(en ? 'Drawing in 21 minutes' : 'Zeichnung in 21 Minuten');
+      await expect(page.locator('#wellentest')).not.toContainText(/FreeCAD/i);
       await expect(page.locator('h1')).toHaveText(en ? 'AI in product engineering' : 'KI in der technischen Produktentwicklung');
     });
 
@@ -22,6 +24,11 @@ for (const en of [false, true]) {
         await expect(page.locator('#title')).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
         await expect(page.locator('#trialOverlay')).toHaveAttribute('opacity', i === 0 ? '1.000' : '0.000');
+        if (i === 2) {
+          await expect(page.locator('#title')).toHaveText(en ? 'CAD in 4 minutes.' : 'CAD in 4 Minuten.');
+          await expect(page.locator('#summary')).toContainText(en ? 'CAD system' : 'CAD-System');
+          await expect(page.locator('#summary')).not.toContainText(/FreeCAD/i);
+        }
         if (i === 4) await expect(page.locator('#title')).toContainText(en ? 'first cut' : 'Span');
         if (i === 6) {
           const comparison = page.locator('#winLayer');

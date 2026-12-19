@@ -22,7 +22,7 @@ KI-Beratung, Schulung und Umsetzung für die technische Produktentwicklung im DA
 
 - [KI in der technischen Produktentwicklung](${siteUrl}/#praxisbeispiele): W01 zeigt den Vergleich von Zeichnung und STEP-Modell. G01 ist eine Konzeptdarstellung mit zwei fiktiven Werksnormen und der Anforderung A17. Die gezeigten Verbindungen zwischen CAD, Schaltplan und Leiterplattenlayout sind ein Zielbild.
 
-- [Zeitvergleich an der Welle](${siteUrl}/#wellentest): Eigener Testlauf vom 29.11.2026 mit FreeCAD. 25 Minuten Laufzeit vor fachlicher Prüfung. Die sieben Stunden Handarbeit einschließlich Eigenprüfung sind geschätzt. Die Zeitersparnis bis zur Freigabe ist offen.
+- [Zeitvergleich an der Welle](${siteUrl}/#wellentest): Eigener Testlauf vom 29.11.2026. CAD in 4 Minuten, Zeichnung in weiteren 21 Minuten. Insgesamt 25 Minuten vor der fachlichen Prüfung. Die sieben Stunden Handarbeit einschließlich Eigenprüfung sind geschätzt. Die Zeitersparnis bis zur Freigabe ist offen.
 - [Messwerte der separaten Prüfserie](${siteUrl}/belege/architektur/wellen-pruefserie.json): Vorläufige automatische Auswertung von 20 Läufen an vier Wellenfällen. Die Freigabe liegt beim Konstrukteur.
 
 ## Leistungen

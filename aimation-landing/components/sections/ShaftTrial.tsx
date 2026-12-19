@@ -15,7 +15,7 @@ export default function ShaftTrial({ en }: { en: boolean }) {
     </aside>
     <section id="wellentest" aria-labelledby="shaft-title" className={s.section}>
     <div className="engineering-wrap">
-      <p className="technical-label">{en ? 'In-house test' : 'Eigener Testlauf'} · <time dateTime={trial.date}>{date}</time> · FreeCAD</p>
+      <p className="technical-label">{en ? 'In-house test' : 'Eigener Testlauf'} · <time dateTime={trial.date}>{date}</time></p>
       <h2 id="shaft-title">{en ? 'From sketch to drawing in ' : 'Von der Skizze zur Zeichnung in '}<span className="highlight">{runtime} {en ? 'minutes.' : 'Minuten.'}</span></h2>
       <div className={s.grid}>
         <div>

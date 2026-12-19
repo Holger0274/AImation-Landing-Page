@@ -260,7 +260,7 @@ export function storyMarkup(en: boolean) {
 </figure>
 </div>
 <div class="wrap lower">
-<div class="score"><span id="caption">${en ? "In-house trial" : "Eigener Test"} · ${shaftTrial.model} min CAD + ${shaftTrial.drawing} min ${en ? 'drawing' : 'Zeichnung'}</span><div class="switch"><span id="hint">${en ? "Scroll or choose a chapter" : "Scrollen oder Kapitel wählen"}</span>
+<div class="score"><span id="caption" data-model-minutes="${shaftTrial.model}">${en ? `In-house trial · CAD in ${shaftTrial.model} minutes · Drawing in ${shaftTrial.drawing} minutes` : `Eigener Test · CAD in ${shaftTrial.model} Minuten · Zeichnung in ${shaftTrial.drawing} Minuten`}</span><div class="switch"><span id="hint">${en ? "Scroll or choose a chapter" : "Scrollen oder Kapitel wählen"}</span>
 <button class="round" id="previous" aria-label="${en ? "Previous step" : "Vorheriger Schritt"}" disabled><svg class="icon" viewBox="0 0 24 24" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button>
 <button class="round" id="next" aria-label="${en ? "Next step" : "Nächster Schritt"}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
 <nav class="flow" aria-label="${en ? "Shaft and flap actuator in fourteen chapters" : "Welle und Klappenantrieb in vierzehn Kapiteln"}">
