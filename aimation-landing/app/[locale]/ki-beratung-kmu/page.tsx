@@ -11,7 +11,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
 export const metadata: Metadata = {
   title: { absolute: 'KI-Beratung für die Produktentwicklung | AImation' },
-  description: 'KI-Beratung für Entwicklungsleiter im Mittelstand: Prozesse prüfen, Use Cases priorisieren und einen Pilot festlegen. Mit KI-Landkarte und ROI-Schätzung.',
+  description: 'KI-Beratung für Entwicklungsleiter im Mittelstand. Wir prüfen Ihre Abläufe, schätzen den Aufwand und wählen mit Ihnen eine Aufgabe für den Pilotversuch.',
   alternates: { canonical: `${siteUrl}/ki-beratung-kmu` },
   openGraph: {
     title: 'KI-Beratung für die Produktentwicklung | AImation',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     url: `${siteUrl}/ki-beratung-kmu`,
     type: 'website',
     locale: 'de_DE',
-    images: [{ url: `${siteUrl}/images/og-image.png`, width: 1200, height: 630 }],
+    images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
   },
   robots: { index: true, follow: true },
 };

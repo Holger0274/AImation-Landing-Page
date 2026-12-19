@@ -10,7 +10,6 @@ import GermanOnlyNotice from '@/components/GermanOnlyNotice';
 import { BlogPostingSchema } from '@/components/StructuredData';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
-const CALENDLY_URL = 'https://calendly.com/holgerpeschke-hp/erstgespraech';
 
 export const dynamic = 'force-static';
 
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
     url: `${siteUrl}/blog/ki-projekte-priorisierung-rice`,
     type: 'article',
     locale: 'de_DE',
-    images: [{ url: `${siteUrl}/images/og-image.png`, width: 1200, height: 630 }],
+    images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
   },
   robots: { index: true, follow: true },
 };
@@ -563,9 +562,7 @@ export default async function RicePriorisierungPage({
               Eine KI-Landkarte mit strukturierter Priorisierung bringt in einem Workshop-Tag die Reihenfolge, die Ihnen sonst Monate an Diskussion kostet. Kein Framework-Verkauf, eine ehrliche, priorisierte Landkarte Ihrer Projektlandschaft mit ROI-Schätzung.
             </p>
             <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#kontakt"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-heading font-semibold text-[#071013] transition-all duration-200 hover:scale-105 active:scale-95"
               style={{
                 background: 'linear-gradient(135deg, #f90093, #ff4ecd)',

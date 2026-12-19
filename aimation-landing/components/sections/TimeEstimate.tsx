@@ -70,7 +70,7 @@ export default function TimeEstimate() {
           <small>{en ? 'All three figures are carried over. Detailed calculation from 0.5 hours per week.' : 'Alle drei Werte werden übernommen. Detailrechnung ab 0,5 Stunden pro Woche.'}</small>
         </div>
       </div>
-      {open && <ROICalculator isOpen onClose={() => setOpen(false)} initialInput={{ numEmployees: people, weeklyHours, hourlyWage }} calendlyUrl="https://calendly.com/holgerpeschke-hp/erstgespraech" />}
+      {open && <ROICalculator isOpen onClose={() => setOpen(false)} initialInput={{ numEmployees: people, weeklyHours, hourlyWage }} />}
     </section>
   );
 }

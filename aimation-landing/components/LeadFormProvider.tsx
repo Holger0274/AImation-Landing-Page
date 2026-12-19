@@ -49,7 +49,7 @@ export default function LeadFormProvider({ children }: { children: ReactNode }) 
     <LeadFormContext.Provider value={{ openLeadForm }}>
       <MotionConfig reducedMotion="user">
       {children}
-      <LeadFormModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      {isOpen && <LeadFormModal isOpen onClose={() => setIsOpen(false)} />}
       </MotionConfig>
     </LeadFormContext.Provider>
   );

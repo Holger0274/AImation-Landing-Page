@@ -7,7 +7,6 @@ import { ChevronRight } from 'lucide-react';
 import SharedFaqAccordion from '@/components/ui/FaqAccordion';
 import { FAQ_ITEMS } from '@/lib/data/faqs-ki-umsetzung';
 
-const CALENDLY_URL = 'https://calendly.com/holgerpeschke-hp/erstgespraech';
 
 const SOLUTION_WORLDS = [
   {
@@ -114,13 +113,11 @@ export default function KiUmsetzungPage() {
             className="flex flex-col sm:flex-row gap-3"
           >
             <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#kontakt"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-heading font-semibold text-[#071013]"
               style={{ background: 'linear-gradient(135deg, #f90093, #ff4ecd)' }}
             >
-              Kostenloses Erstgespräch buchen
+              Kostenloses Erstgespräch anfragen
             </a>
             <Link
               href="/ki-anwendungsfaelle"
@@ -206,16 +203,14 @@ export default function KiUmsetzungPage() {
             30 Minuten. Wir schauen gemeinsam, welche Lösung in Ihrem Unternehmen den größten Hebel hat.
           </p>
           <a
-            href={CALENDLY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#kontakt"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-heading font-bold text-[#071013]"
             style={{
               background: 'linear-gradient(135deg, #f90093, #ff4ecd)',
               boxShadow: '0 0 30px rgba(249, 0, 147, 0.4)',
             }}
           >
-            Kostenloses Erstgespräch buchen
+            Kostenloses Erstgespräch anfragen
           </a>
         </div>
       </section>

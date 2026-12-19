@@ -1,3 +1,4 @@
+import { assemblyCheck, drawingCheck } from './radar-articles';
 import { cadArchitecture, electricalArchitecture } from './architecture-articles';
 import { DRAWING_ARTICLE } from './drawing-article';
 import { MOBILE_CAD_ARTICLE } from './mobile-cad-article';
@@ -16,6 +17,8 @@ export interface VideoArticle extends Omit<EngineeringArticle, 'key'> {
 }
 
 export const VIDEO_ARTICLES: VideoArticle[] = [
+  drawingCheck,
+  assemblyCheck,
   cadArchitecture,
   electricalArchitecture,
   DRAWING_ARTICLE,

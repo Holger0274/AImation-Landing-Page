@@ -95,7 +95,8 @@ export default function DatenschutzPage() {
               <li>E-Mail-Adresse (Pflichtfeld)</li>
               <li>Unternehmen (optional)</li>
               <li>Telefonnummer (optional)</li>
-              <li>Nachrichtentext (Pflichtfeld)</li>
+              <li>Unternehmensgröße (optional)</li>
+              <li>Nachrichtentext (optional)</li>
               <li>Zeitstempel der Anfrage</li>
             </ul>
             <p className="text-soft-black leading-relaxed mb-4">
@@ -137,37 +138,13 @@ export default function DatenschutzPage() {
             </p>
 
             <h3 className="text-xl font-semibold text-soft-black mb-2 mt-6">
-              2.5 Terminbuchung über Calendly
+              2.5 E-Mail-Versand bei Anfragen zum Erstgespräch
             </h3>
             <p className="text-soft-black leading-relaxed mb-4">
-              Auf unserer Website bieten wir Ihnen die Möglichkeit, direkt einen kostenlosen Beratungstermin zu buchen. Hierfür nutzen wir den Dienst Calendly von Calendly LLC, 271 17th St NW, 10th Floor, Atlanta, GA 30363, USA.
+              Wenn Sie ein Erstgespräch anfragen, senden wir Ihre Angaben aus dem Kontaktformular per E-Mail an info@aimation.de. Holger Peschke nutzt Ihre E-Mail-Adresse, um mit Ihnen einen Termin abzustimmen. Beim Absenden wird kein Termin gebucht.
             </p>
             <p className="text-soft-black leading-relaxed mb-4">
-              <strong>Verarbeitete Daten bei Terminbuchung:</strong>
-            </p>
-            <ul className="list-disc pl-6 mb-4 text-soft-black">
-              <li>Name</li>
-              <li>E-Mail-Adresse</li>
-              <li>Gewünschter Terminzeitpunkt</li>
-              <li>Optional: Telefonnummer, Unternehmen, Nachricht</li>
-            </ul>
-            <p className="text-soft-black leading-relaxed mb-4">
-              <strong>Zweck:</strong> Ermöglichung der Terminvereinbarung, Versendung von Terminbestätigungen und -erinnerungen
-            </p>
-            <p className="text-soft-black leading-relaxed mb-4">
-              <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (zur Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage)
-            </p>
-            <p className="text-soft-black leading-relaxed mb-4">
-              <strong>Datenübermittlung in Drittland:</strong> Calendly verarbeitet Daten teilweise auf Servern in den USA. Die Übermittlung erfolgt auf Grundlage von EU-Standardvertragsklauseln. Calendly ist zudem nach dem EU-US Data Privacy Framework zertifiziert.
-            </p>
-            <p className="text-soft-black leading-relaxed mb-4">
-              <strong>Auftragsverarbeitung:</strong> Wir haben mit Calendly einen Auftragsverarbeitungsvertrag (Data Processing Agreement) nach Art. 28 DSGVO abgeschlossen. Calendly verarbeitet Ihre Daten nur gemäß unseren Weisungen.
-            </p>
-            <p className="text-soft-black leading-relaxed mb-4">
-              <strong>Speicherdauer:</strong> Termindaten werden so lange gespeichert, wie der Termin aktiv ist, zuzüglich 3 Jahre für geschäftliche Nachvollziehbarkeit, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
-            </p>
-            <p className="text-soft-black leading-relaxed mb-4">
-              <strong>Weitere Informationen:</strong> Details zu Calendlys Datenschutzpraktiken finden Sie in der <a href="https://calendly.com/privacy" target="_blank" rel="noopener noreferrer" className="text-magenta-light hover:underline">Datenschutzerklärung von Calendly</a>.
+              Für den Versand nutzen wir Resend (Plus Five Five, Inc., USA). Der Dienst verarbeitet Ihre Kontaktdaten und den Inhalt Ihrer Anfrage. Dabei können Daten in die USA übermittelt werden. Die <a href="https://resend.com/legal/dpa" target="_blank" rel="noopener noreferrer" className="text-magenta-light hover:underline">Auftragsverarbeitungsvereinbarung von Resend</a> sieht für entsprechende Übermittlungen EU-Standardvertragsklauseln vor. Weitere Informationen finden Sie in der <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-magenta-light hover:underline">Datenschutzerklärung von Resend</a>.
             </p>
 
             <h3 id="website-statistik" className="text-xl font-semibold text-soft-black mb-2 mt-6">
@@ -365,7 +342,7 @@ export default function DatenschutzPage() {
             <ul className="list-disc pl-6 mb-4 text-soft-black">
               <li><strong>Umami Software, Inc. (USA):</strong> Website-Statistik mit gewählter EU-Region; mögliche Drittlandverarbeitung für Betrieb und Support gemäß der in Abschnitt 2.6 verlinkten Auftragsverarbeitungsvereinbarung.</li>
               <li><strong>Vercel (USA):</strong> Hosting-Anbieter, Übermittlung auf Grundlage von EU-Standardvertragsklauseln</li>
-              <li><strong>Calendly (USA):</strong> Terminbuchungssystem, Übermittlung auf Grundlage von EU-Standardvertragsklauseln und EU-US Data Privacy Framework</li>
+              <li>Resend (Plus Five Five, Inc., USA) verarbeitet die E-Mails aus dem Kontaktformular. Einzelheiten finden Sie in Abschnitt 2.5.</li>
             </ul>
           </section>
 

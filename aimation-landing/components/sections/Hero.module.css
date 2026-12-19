@@ -27,3 +27,109 @@
   .copy p { margin-block: .7rem 1rem; }
   .copy button { width: auto; gap: 18px; }
 }
+
+.testLink { margin-top: 10px; }
+.testLink a { min-height: 44px; font-size: .9375rem; }
+
+/* The drawing continues behind the page instead of sitting in a media card. */
+.hero.hero {
+  padding-block: 92px 20px;
+  background: radial-gradient(ellipse at 75% 46%, #60afff13, transparent 53%),
+              radial-gradient(ellipse at 88% 73%, #f900930d, transparent 45%),
+              linear-gradient(160deg, var(--ground), #071013 65%, var(--ground));
+}
+.hero .grid {
+  position: relative;
+  min-height: clamp(530px, 76svh, 800px);
+  grid-template-rows: auto auto;
+  align-content: center;
+  row-gap: 0;
+  padding-bottom: 12px;
+}
+.copy { position: relative; z-index: 1; grid-row: 1; }
+.stage {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  position: relative;
+  align-self: stretch;
+  min-width: 0;
+  pointer-events: none;
+}
+.scene {
+  position: absolute;
+  width: 108%;
+  height: 112%;
+  max-width: none;
+  top: -9%;
+  left: -4%;
+  overflow: hidden;
+  font-family: var(--font-heading), sans-serif;
+  -webkit-mask-image: radial-gradient(ellipse 69% 76% at 50% 50%, #071013 80%, transparent 100%);
+  mask-image: radial-gradient(ellipse 69% 76% at 50% 50%, #071013 80%, transparent 100%);
+}
+.demo {
+  display: inline-flex;
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: start;
+  margin-top: 20px;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  color: var(--ink);
+  font: 500 1rem/1.35 var(--font-heading), sans-serif;
+}
+.demo small { display: block; margin-top: 2px; color: var(--muted); font: 400 .86rem/1.5 var(--font-body), sans-serif; }
+.play { display: grid; place-items: center; padding-left: 2px; width: 44px; height: 44px; border: 1px solid var(--dim); border-radius: 50%; background: #071013bb; }
+.demo:is(:hover, :focus-visible) .play { border-color: var(--magenta-light); box-shadow: 0 0 24px #f900933d; }
+@media (max-width: 760px) {
+  .hero.hero { padding-block: 100px 16px; }
+  .hero .grid { min-height: auto; grid-template-rows: auto auto auto; }
+  .copy, .stage, .demo { grid-column: 1; grid-row: auto; }
+  .stage { height: clamp(260px, 79vw, 480px); }
+  .scene { width: 106%; left: -3%; height: calc(100% - 44px); top: 0; }
+  .demo { justify-self: center; margin-top: 10px; font-size: .94rem; }
+}
+
+.stage { min-height: clamp(310px, 35vw, 514px); }
+.enlarge {
+  position: absolute;
+  bottom: -34px;
+  inset-inline: 0;
+  display: flex;
+  gap: 10px;
+  margin: auto;
+  width: max-content;
+  min-height: 44px;
+  align-items: center;
+  font-size: .9rem;
+  color: var(--muted);
+  pointer-events: auto;
+}
+.enlarge:hover { color: var(--magenta-light); }
+.drawing {
+  position: fixed;
+  margin: auto;
+  width: min(96vw, 1420px);
+  max-width: 96vw;
+  max-height: 94svh;
+  background: #071013;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 0 18px 16px;
+  overscroll-behavior: contain;
+}
+.drawing::backdrop { background: rgb(4 6 7 / 92%); }
+.drawing header { display: flex; position: sticky; top: 0; background: #071013; align-items: center; justify-content: space-between; padding-block: 6px; border-bottom: 1px solid var(--line); }
+.drawing h2 { font-size: clamp(1rem, 2vw, 1.4rem); }
+.drawing button { display: grid; place-items: center; width: 44px; height: 44px; }
+.drawing p { max-width: 92ch; font-size: .95rem; line-height: 1.5; color: var(--muted); margin: 0 auto; padding-top: 12px; }
+.pan { overflow: auto; overscroll-behavior: contain; }
+.pan svg { width: min(100%, 99svh); margin: auto; min-width: 850px; }
+@media (max-width: 760px) {
+  .stage { min-height: 0; }
+  .enlarge { bottom: 0; }
+  .pan svg { min-width: 860px; }
+  .pan { max-height: 63svh; }
+}

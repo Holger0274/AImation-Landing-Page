@@ -246,7 +246,7 @@ export default function ResultsDisplay({ results, inputData, onBookCall, onSendE
               </form>
               {emailStatus === 'error' && (
                 <p className="text-sm text-red-400 font-body mt-2">
-                  Das hat leider nicht funktioniert. Versuchen Sie es später noch einmal oder buchen Sie direkt ein Erstgespräch.
+                  Das hat leider nicht funktioniert. Versuchen Sie es später noch einmal oder fragen Sie ein Erstgespräch an.
                 </p>
               )}
               <p className="text-xs text-dim font-body mt-3">
@@ -270,12 +270,12 @@ export default function ResultsDisplay({ results, inputData, onBookCall, onSendE
           size="lg"
           className="w-full bg-gradient-to-r from-magenta to-[#ff4ecd] hover:opacity-90 text-[#071013] font-heading text-base sm:text-lg h-auto min-h-12 whitespace-normal py-4 px-4 glow-magenta group"
         >
-          Kostenloses Erstgespräch buchen
+          Kostenloses Erstgespräch anfragen
           <ExternalLink className="ml-2 w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
         </Button>
 
         <p className="text-center text-sm text-gray-400 font-body">
-          30 Minuten • Unverbindlich • Sofort verfügbare Termine
+          30 Minuten, unverbindlich. Den Termin stimmen wir per E-Mail ab.
         </p>
 
         <div className="pt-4 border-t border-gray-800 text-center">

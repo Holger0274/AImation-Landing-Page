@@ -24,8 +24,8 @@ export default function EngineeringExtensions({ en, showAssembly = true }: { en:
         <AssemblyPreview en={en} />
       </div>}
       <div className={styles.heading}>
-        <div><p className="technical-label">{en ? 'Explore further after CAD and FEM' : 'Nach CAD und FEM weiterentdecken'}</p><h2 id="extensions-heading">{en ? 'Choose your next ' : 'Wählen Sie Ihren nächsten '}<span className="highlight">{en ? 'step.' : 'Einblick.'}</span></h2></div>
-        <p>{en ? 'Understand a patent, prepare a CNC program or follow an electrical schematic taking shape. Each example opens a separate development task with its own starting point.' : 'Ein Patent verstehen, ein CNC-Programm vorbereiten oder einen Schaltplan entstehen sehen. Jedes Beispiel öffnet eine eigene Entwicklungsaufgabe mit einem eigenen Ausgangspunkt.'}</p>
+        <div><p className="technical-label">{en ? 'Explore further after CAD and FEM' : 'Nach CAD und FEM weiterentdecken'}</p><h2 id="extensions-heading">{en ? 'From patents to ' : 'Vom Patent bis zum '}<span className="highlight">{en ? 'schematics.' : 'Schaltplan.'}</span></h2></div>
+        <p>{en ? 'Choose the task closest to your project. Each example follows its own engineering workflow.' : 'Wählen Sie die Aufgabe, die Ihrem Projekt am nächsten kommt. Jedes Beispiel zeigt einen eigenen Entwicklungsablauf.'}</p>
       </div>
       <div className={styles.grid}>{ENGINEERING_EXTENSIONS.filter(video => !['baugruppe', 'montageanleitung'].includes(video.id)).map(video => <article key={video.id} className={styles.card}>
         <Link href={`/ai2cad/${video.slug}`} className={styles.media} aria-label={`${video[lang].title}: ${en ? 'watch video' : 'Video ansehen'} (${video.duration})`}>

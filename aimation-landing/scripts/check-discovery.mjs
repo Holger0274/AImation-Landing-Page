@@ -17,7 +17,12 @@ for (const prefix of ['', '/en']) {
   for (const name of ['Autodesk Developer Network', 'U-KNOW.AI', 'KI Bundesverband', 'Beraterkompetenz Oberfranken']) assert(home.includes(name), `Homepage network: ${name}`);
   assert(home.indexOf('id="founder-heading"') < home.indexOf('id="entwicklung-erleben"'), 'Founder before demos');
   assert(home.indexOf('holger-linkedin-proof-2026-10-03') < home.indexOf('id="entwicklung-erleben"'), 'LinkedIn proof before demos');
-  assert(!/<video\b/.test(home), 'No initial homepage video download');
+  for (const tag of home.matchAll(/<video\b[^>]*>/g)) {
+    assert(/preload="none"/.test(tag[0]) && !/autoplay/i.test(tag[0]), 'No initial homepage video download');
+  }
+  assert(home.includes('id="wellentest"') && home.includes('href="#wellentest"'), 'Trial linked from hero');
+  assert(home.includes('id="review-minutes"') && home.includes('value="17"'), 'Extra time at 90 percent');
+  assert(home.includes('href="'+prefix+'/zusammenarbeit#pilot"'), 'Pilot plan linked');
   for (const path of paths) assert(home.includes(`href="${prefix}${path}`), `Homepage entry to ${path}`);
   for (const path of ['', ...paths]) {
     const route = `${prefix}${path}` || '/';

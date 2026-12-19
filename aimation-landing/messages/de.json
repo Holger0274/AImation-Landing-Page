@@ -24,7 +24,7 @@
     "headlineStart": "",
     "headlineHighlight": "Schneller",
     "headlineEnd": " entwickeln mit KI.",
-    "subline": "Wir bringen KI in die Werkzeuge, die Sie in der technischen Produktentwicklung schon nutzen.",
+    "subline": "Wir verbinden KI mit Ihren Werkzeugen für die Produktentwicklung. Ihre Konstruktionsregeln legen fest, was geprüft wird. Ihr Team gibt das Ergebnis frei.",
     "cta": "Kostenloses Erstgespräch"
   },
   "painPoints": {
@@ -292,7 +292,7 @@
     "scrollLeft": "Scroll left",
     "scrollRight": "Scroll right",
     "ctaText": "Haben Sie einen ähnlichen Anwendungsfall im Kopf?",
-    "ctaButton": "Kostenloses Erstgespräch buchen",
+    "ctaButton": "Kostenloses Erstgespräch anfragen",
     "detailsView": "Details ansehen",
     "comingSoon": "In Planung",
     "status": {
@@ -627,11 +627,11 @@
       },
       {
         "question": "Funktioniert das mit unseren bestehenden Systemen, etwa Microsoft 365, SharePoint oder unserem ERP?",
-        "answer": "In der Regel ja. Wir docken an das an, was Sie haben, statt neue Insellösungen zu bauen. Was im Einzelfall geht, klären wir im Erstgespräch. Und wenn etwas nicht geht, sagen wir Ihnen das vorher."
+        "answer": "Das hängt von den Schnittstellen und Zugriffsrechten Ihrer Systeme ab. Für die KI-Landkarte prüfen wir mit Ihrer IT, welche Daten wir lesen und welche Ergebnisse wir zurückschreiben dürfen. Offene Punkte halten wir vor der Umsetzung fest."
       },
       {
         "question": "Ersetzt das unsere Ingenieure?",
-        "answer": "Nein. Es ersetzt die Fleißarbeit, die Ihre Ingenieure vom Entwickeln abhält: Sortieren, Suchen, Zusammenschreiben. Die fachliche Bewertung und die letzte Freigabe bleiben immer beim Menschen. Genau so bauen wir jede Lösung."
+        "answer": "Die Freigabe bleibt bei Ihren Ingenieuren. Bei der Welle kann die KI Maße auslesen und Abweichungen markieren. Ihr Team beurteilt, ob der Entwurf die Funktion erfüllt und welche Prüfungen am Bauteil noch fehlen."
       },
       {
         "question": "Wie schnell sehen wir Ergebnisse?",
@@ -652,7 +652,7 @@
     "headlineHighlight": "Entwicklung",
     "headlineEnd": "Zeit verliert.",
     "subline": "30 Minuten Gespräch. Sie bekommen einen konkreten ersten Schritt, auch wenn wir danach nie zusammenarbeiten.",
-    "ctaPrimary": "Kostenloses Erstgespräch buchen",
+    "ctaPrimary": "Kostenloses Erstgespräch anfragen",
     "ctaSecondary": "Oder rechnen Sie erst selbst nach",
     "microcopy1": "Kostenlos, unverbindlich. Holger Peschke antwortet persönlich.",
     "microcopy2": "2 Minuten, keine Vorkenntnisse nötig"
@@ -661,9 +661,9 @@
     "optionalDetails": "Firma oder Rückrufnummer ergänzen (optional)",
     "ariaLabel": "Kostenloses Erstgespräch vereinbaren",
     "closeAriaLabel": "Schließen",
-    "headline": "Ihr Weg zum",
-    "headlineHighlight": "KI-Erstgespräch",
-    "subline": "Kurz eintragen, Termin wählen, fertig. Holger Peschke antwortet Ihnen persönlich.",
+    "headline": "Ihr kostenloses",
+    "headlineHighlight": "Erstgespräch",
+    "subline": "Holger Peschke meldet sich persönlich per E-Mail und schlägt Ihnen einen Termin vor.",
     "nameLabel": "Name *",
     "namePlaceholder": "Max Mustermann",
     "emailLabel": "E-Mail-Adresse *",
@@ -684,17 +684,21 @@
     "datenschutzLabel": "Ich habe die",
     "datenschutzLink": "Datenschutzerklärung",
     "datenschutzEnd": "gelesen und stimme der Verarbeitung meiner Daten zu. *",
-    "submitButton": "Termin jetzt buchen →",
+    "submitButton": "Erstgespräch anfragen →",
     "submitting": "Wird gesendet...",
-    "submitNote": "Nach dem Absenden werden Sie direkt zu unserem Kalender weitergeleitet.",
-    "errorGeneric": "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+    "submitNote": "Das Gespräch dauert 30 Minuten und ist unverbindlich.",
+    "errorGeneric": "Wir konnten den Eingang Ihrer Anfrage nicht bestätigen. Bitte versuchen Sie es erneut.",
     "validation": {
       "nameRequired": "Name ist erforderlich",
       "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
       "herausforderungMax": "Maximal 500 Zeichen",
       "datenschutzRequired": "Sie müssen der Datenschutzerklärung zustimmen"
     },
-    "errorContact": "Sie können uns auch direkt schreiben: "
+    "errorContact": "Oder schreiben Sie direkt an ",
+    "successTitle": "Vielen Dank für Ihre Anfrage.",
+    "successText": "Holger Peschke antwortet Ihnen persönlich per E-Mail mit einem Terminvorschlag.",
+    "savedTitle": "Ihre Anfrage ist eingegangen.",
+    "savedText": "Die E-Mail an Holger Peschke konnte nicht bestätigt werden. Wenn es eilt, schreiben Sie ihm direkt."
   },
   "footer": {
     "tagline": "Mehr Zeit für das",
@@ -713,8 +717,8 @@
     "linkProzess": "Prozess",
     "linkFaq": "FAQ",
     "colKontakt": "Kontakt",
-    "linkErstgespraech": "Erstgespräch buchen",
-    "lastUpdated": "Zuletzt aktualisiert:",
+    "linkErstgespraech": "Erstgespräch anfragen",
+    "lastUpdated": "Letzter Fachbeitrag vom",
     "copyright": "© {year} AImation. Alle Rechte vorbehalten.",
     "impressum": "Impressum",
     "datenschutz": "Datenschutz",

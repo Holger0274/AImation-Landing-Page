@@ -7,3 +7,19 @@
 .closing::after { background:linear-gradient(90deg,rgba(7,16,19,.93),rgba(7,16,19,.7) 60%,rgba(7,16,19,.45)),linear-gradient(0deg,var(--ground,#071013),transparent 60%,var(--ground,#071013)); }
 @media(max-width:900px) { .atmosphere img { right:-38%; opacity:.65; } .atmosphere::after { background:linear-gradient(90deg,rgba(7,16,19,.94),rgba(7,16,19,.72)),linear-gradient(0deg,var(--ground,#071013),transparent 45%,rgba(4,6,7,.5)); } .section img,.closing img { opacity:.4; } }
 @media(max-width:550px) { .atmosphere img { width:1050px; right:-640px; top:0; transform:none; opacity:.55; } .atmosphere::after { background:linear-gradient(90deg,rgba(7,16,19,.96),rgba(7,16,19,.72)),linear-gradient(0deg,var(--ground,#071013) 15%,transparent 75%); } .section img,.closing img { opacity:.3; } }
+
+/* Grazing light over the existing assembly drawing, behind the text mask. */
+.hero[data-technical-atmosphere="assembly"]::before {
+  content: '';
+  position: absolute;
+  inset: -15% -20%;
+  background: linear-gradient(114deg, transparent 33%, #60afff10 43%, #faf9f71a 46%, #f9009312 50%, transparent 62%);
+  transform: translateX(6%);
+}
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .hero[data-technical-atmosphere="assembly"]::before { animation: metalSheen 16s ease-in-out infinite alternate; }
+}
+@keyframes metalSheen {
+  from { transform: translateX(-14%); opacity: .48; }
+  to { transform: translateX(23%); opacity: 1; }
+}

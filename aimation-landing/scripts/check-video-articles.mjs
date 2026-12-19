@@ -7,6 +7,8 @@ async function get(path) {
 }
 const [overview, sitemap, llms] = await Promise.all(['/blog','/sitemap.xml','/llms.txt'].map(async p => (await get(p)).text()));
 const cases = [
+  {slug:'technische-zeichnung-ki-masse-pruefen', date:'2026-12-19', watches:['/ai2cad/technische-zeichnung'], source:'https://arxiv.org/abs/2612.18046'},
+  {slug:'cad-baugruppe-ki-montierbarkeit-pruefen', date:'2026-12-19', watches:['/ai2cad/zeichnung-zu-baugruppe'], source:'https://arxiv.org/abs/2612.24648'},
   {slug:'zeichnungsableitung-3d-modell-technische-zeichnung', date:'2026-11-23', steps:4, watches:['/ai2cad/technische-zeichnung'], source:'https://cad.onshape.com/help/Content/Drawing/projected_view.htm'},
   {slug:'cad-am-handy-workstation', steps:4, date:'2026-11-23', watches:['/ai2cad/handskizze-zu-cad'], source:'https://cad.onshape.com/help/Content/PartStudio/part_studios.htm'},
   {slug:'ki-cnc-drehprogramm-cad-cam', watches:['/ai2cad/cnc-drehprogramm'], source:'https://help.autodesk.com/view/fusion360/ENU/?contextId=MFG-POST-PROCESS-OPERATIONS'},
@@ -57,4 +59,4 @@ for (const {slug,watches,source,steps=3,date='2026-11-01'} of cases) {
   console.log(`OK ${path}: sources, SEO, share image, SSR, video chapter links and backlinks`);
 }
 assert(overview.indexOf('href="/blog/ki-cnc-drehprogramm-cad-cam"') < overview.indexOf('href="/blog/ki-schaltplan-erstellen-pruefen"'),'CAD/CAM first');
-console.log('PASS: four video articles discoverable, linked and technically complete.');
+console.log('PASS: all video articles discoverable, linked and technically complete.');

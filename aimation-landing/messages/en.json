@@ -18,13 +18,13 @@
     "ctaMobile": "Free initial consultation",
     "menuOpen": "Open menu",
     "dropdownFooter": "Free · 30 min · No obligation",
-    "dropdownCta": "Book a call →"
+    "dropdownCta": "Request a call →"
   },
   "hero": {
     "headlineStart": "Develop ",
     "headlineHighlight": "faster",
     "headlineEnd": " with AI.",
-    "subline": "We bring AI into the tools you already use for product engineering.",
+    "subline": "We connect AI to your product development tools. Your design rules define what gets checked. Your team approves the result.",
     "cta": "Free initial consultation"
   },
   "painPoints": {
@@ -292,7 +292,7 @@
     "scrollLeft": "Scroll left",
     "scrollRight": "Scroll right",
     "ctaText": "Do you have a similar use case in mind?",
-    "ctaButton": "Book a free initial consultation",
+    "ctaButton": "Request a free initial consultation",
     "detailsView": "View details",
     "comingSoon": "Planned",
     "status": {
@@ -382,7 +382,7 @@
     "filterAll": "All",
     "ctaHeadline": "Your use case is not listed?",
     "ctaText": "The list grows with every project. Let us talk about your process, no obligation, no cost.",
-    "ctaButton": "Book a free initial consultation"
+    "ctaButton": "Request a free initial consultation"
   },
   "pilot": {
     "headline": "The smallest sensible start:",
@@ -403,7 +403,7 @@
     "training": "Training is available at any stage or as a standalone service.",
     "trainingLink": "Explore training",
     "ctaText": "The initial consultation takes 30 minutes and nothing more.",
-    "ctaButton": "Book a free initial consultation",
+    "ctaButton": "Request a free initial consultation",
     "steps": {
       "erstgespraech": {
         "title": "Initial call",
@@ -515,7 +515,7 @@
     "introText": "You know the problem with consultants: some understand AI but not your development processes. Others know your world but bring someone else in for AI. With me you get both in one person.",
     "mainText": "For 20 years I worked in product development myself and led teams. I know where time is really lost in an engineering department, because I sat in exactly those places myself: in project reviews, in change loops, searching for that one report from three years ago. And AI has been my passion for years, not just since the hype. That combination is AImation: I translate between your engineering world and the AI world. You do not need an interpreter in between.",
     "differentiatorsLabel": "Who I am in 4 sentences",
-    "ctaPrimary": "Book a free initial consultation",
+    "ctaPrimary": "Request a free initial consultation",
     "ctaLinkedIn": "Follow on LinkedIn. 20,000 followers",
     "differentiators": [
       "I know your processes, not from books, but because I lived them myself for 20 years.",
@@ -627,11 +627,11 @@
       },
       {
         "question": "Does this work with our existing systems, such as Microsoft 365, SharePoint, or our ERP?",
-        "answer": "Usually yes. We connect to what you already have instead of building new island solutions. What is possible in each case, we clarify in the initial call. And if something is not possible, we tell you upfront."
+        "answer": "That depends on the interfaces and permissions in your systems. For the AI Landscape Map, we work with IT to check what data we can read and which results we can write back. We identify open issues before implementation."
       },
       {
         "question": "Does this replace our engineers?",
-        "answer": "No. It replaces the routine work that keeps your engineers from actually engineering: sorting, searching, writing things up. The expert judgement and the final sign-off always stay with the human. That is how we build every solution."
+        "answer": "Your engineers retain approval authority. In the shaft example, AI can read dimensions and flag discrepancies. Your team decides whether the design meets its functional requirements and what still needs to be tested on the part."
       },
       {
         "question": "How quickly do we see results?",
@@ -652,18 +652,18 @@
     "headlineHighlight": "engineering",
     "headlineEnd": "is losing time.",
     "subline": "30-minute conversation. You get a concrete first step, even if we never work together afterwards.",
-    "ctaPrimary": "Book a free initial consultation",
+    "ctaPrimary": "Request a free initial consultation",
     "ctaSecondary": "Or calculate it yourself first",
     "microcopy1": "Free, no obligation. Holger Peschke replies personally.",
     "microcopy2": "2 minutes, no prior knowledge needed"
   },
   "leadForm": {
     "optionalDetails": "Add company details or a callback number (optional)",
-    "ariaLabel": "Book a free initial consultation",
+    "ariaLabel": "Request a free initial consultation",
     "closeAriaLabel": "Close",
-    "headline": "Your path to a",
-    "headlineHighlight": "free AI consultation",
-    "subline": "Fill in a few fields, pick a time, done. Holger Peschke replies to you personally.",
+    "headline": "Your free",
+    "headlineHighlight": "initial consultation",
+    "subline": "Holger Peschke will email you personally to suggest a time.",
     "nameLabel": "Name *",
     "namePlaceholder": "John Smith",
     "emailLabel": "Email address *",
@@ -684,17 +684,21 @@
     "datenschutzLabel": "I have read the",
     "datenschutzLink": "privacy policy",
     "datenschutzEnd": "and agree to the processing of my data. *",
-    "submitButton": "Book appointment now →",
+    "submitButton": "Request a consultation →",
     "submitting": "Sending...",
-    "submitNote": "After submitting you will be redirected directly to our calendar.",
-    "errorGeneric": "An error occurred. Please try again.",
+    "submitNote": "The 30-minute call is free and carries no obligation.",
+    "errorGeneric": "We could not confirm receipt of your request. Please try again.",
     "validation": {
       "nameRequired": "Name is required",
       "emailInvalid": "Please enter a valid email address",
       "herausforderungMax": "Maximum 500 characters",
       "datenschutzRequired": "You must agree to the privacy policy"
     },
-    "errorContact": "You can also email us directly: "
+    "errorContact": "Or email us directly at ",
+    "successTitle": "Thank you for your request.",
+    "successText": "Holger Peschke will email you personally to suggest a time.",
+    "savedTitle": "We received your request.",
+    "savedText": "We could not confirm the email notification to Holger Peschke. For urgent requests, please email him directly."
   },
   "footer": {
     "tagline": "More time for what",
@@ -713,8 +717,8 @@
     "linkProzess": "Process",
     "linkFaq": "FAQ",
     "colKontakt": "Contact",
-    "linkErstgespraech": "Book a consultation",
-    "lastUpdated": "Last updated:",
+    "linkErstgespraech": "Request a consultation",
+    "lastUpdated": "Latest article published on",
     "copyright": "© {year} AImation. All rights reserved.",
     "impressum": "Legal notice",
     "datenschutz": "Privacy policy",

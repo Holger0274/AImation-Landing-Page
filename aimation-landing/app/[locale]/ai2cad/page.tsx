@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const en = locale === 'en';
   return pageMetadata(AI2CAD_PATH, locale,
-    en ? 'Agentic engineering system: AI2CAD | AImation' : 'Agentisches Entwicklungssystem: AI2CAD | AImation',
-    en ? 'Agentic engineering system: AI agents for concepts, detailed design, drawings, FEM and assembly instructions. Explore nine AImation demonstrations.' : 'Agentisches Entwicklungssystem: KI-Agenten für Konzepte, Detailkonstruktion, Zeichnungen, FEM und Montageanleitungen. Neun Demos von AImation ansehen.');
+    en ? 'Agentic engineering system: AI2CAD | AImation' : 'CAD mit KI automatisieren | 9 AI2CAD-Demos von AImation',
+    en ? 'Agentic engineering system: AI agents for concepts, detailed design, drawings, FEM and assembly instructions. Explore nine AImation demonstrations.' : 'Von der Handskizze zur STEP-Datei, Zeichnung und FEM-Berechnung. Neun Videos zeigen, wie KI im CAD arbeitet und welche Prüfungen beim Konstrukteur bleiben.');
 }
 
 export default async function AI2CADPage({ params }: { params: Promise<{ locale: string }> }) {

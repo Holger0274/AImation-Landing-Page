@@ -15,12 +15,12 @@ export const faqs = [
   {
     question: 'Funktioniert das mit unseren bestehenden Systemen, etwa Microsoft 365, SharePoint oder unserem ERP?',
     answer:
-      'In der Regel ja, über Standard-Schnittstellen. Wir docken an das an, was Sie haben, statt neue Insellösungen zu bauen. Genau das prüft der Realitäts-Check der KI-Landkarte, bevor Geld in die Umsetzung fließt. Und wenn etwas nicht geht, sagen wir Ihnen das vorher.',
+      'Das hängt von den Schnittstellen und Zugriffsrechten Ihrer Systeme ab. Für die KI-Landkarte prüfen wir mit Ihrer IT, welche Daten wir lesen und welche Ergebnisse wir zurückschreiben dürfen. Offene Punkte halten wir vor der Umsetzung fest.',
   },
   {
     question: 'Ersetzt das unsere Ingenieure?',
     answer:
-      'Nein. Human in the Loop ist nicht optional: Die letzte Freigabe bleibt immer beim Ingenieur. KI übernimmt die Fleißarbeit, die Ihre Ingenieure vom Entwickeln abhält: Sortieren, Suchen, Zusammenschreiben, nicht die Entscheidungen. Für Gespräche mit dem Betriebsrat stellen wir Unterlagen bereit.',
+      'Die Freigabe bleibt bei Ihren Ingenieuren. Bei der Welle kann die KI Maße auslesen und Abweichungen markieren. Ihr Team beurteilt, ob der Entwurf die Funktion erfüllt und welche Prüfungen am Bauteil noch fehlen.',
   },
   {
     question: 'Wie schnell sehen wir Ergebnisse?',

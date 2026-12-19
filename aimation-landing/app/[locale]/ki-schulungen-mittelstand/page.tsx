@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     url,
     type: 'website',
     locale: en ? 'en_GB' : 'de_DE',
-    images: [{ url: `${siteUrl}/images/og-image.png`, width: 1200, height: 630 }],
+    images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
   },
   robots: { index: true, follow: true },
   };

@@ -11,7 +11,6 @@ import FaqAccordion, { FAQ_ITEMS } from './FaqAccordion';
 import { BlogPostingSchema, FAQPageSchema } from '@/components/StructuredData';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
-const CALENDLY_URL = 'https://calendly.com/holgerpeschke-hp/erstgespraech';
 
 export const metadata: Metadata = {
   title: { absolute: 'KI-Prompts die wirklich funktionieren: 7 Muster für den Mittelstand | AImation' },
@@ -273,9 +272,7 @@ export default async function KiPromptsPage({
               In einem halben Tag zeigen wir Ihrem Team, wie sie KI wirklich produktiv einsetzen, mit konkreten Prompts für Ihre Aufgaben. 30 Minuten Erstgespräch. Kostenlos.
             </p>
             <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#kontakt"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-heading font-semibold text-[#071013] transition-all duration-200 hover:scale-105 active:scale-95"
               style={{
                 background: 'linear-gradient(135deg, #f90093, #ff4ecd)',
@@ -283,7 +280,7 @@ export default async function KiPromptsPage({
                 fontSize: 'clamp(0.9rem, 2.5vw, 1rem)',
               }}
             >
-              Erstgespräch buchen
+              Erstgespräch anfragen
               <ArrowRight className="w-5 h-5" />
             </a>
           </div>

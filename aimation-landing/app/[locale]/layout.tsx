@@ -64,12 +64,12 @@ export async function generateMetadata({
       siteName: 'AImation',
       images: [
         {
-          url: '/images/og-image.png',
+          url: '/images/aimation-engineering.png',
           width: 1200,
           height: 630,
           alt: isDE
-            ? 'AImation - KI-Beratung und Automatisierung für den Mittelstand'
-            : 'AImation - AI Consulting and Automation for SMEs',
+            ? 'AImation, KI für die technische Produktentwicklung'
+            : 'AImation, AI for engineering and product development',
           type: 'image/png',
         },
       ],
@@ -77,7 +77,7 @@ export async function generateMetadata({
 
     twitter: {
       card: 'summary_large_image',
-      images: ['/images/og-image.png'],
+      images: ['/images/aimation-engineering.png'],
     },
 
     icons: {
@@ -146,13 +146,6 @@ export default async function LocaleLayout({
       >
         {locale === 'de' ? 'Zum Hauptinhalt springen' : 'Skip to main content'}
       </a>
-      {/*
-        W7 FIX: Calendly-Scripts werden nicht global geladen.
-        Sie werden jetzt nur auf Seiten geladen, die sie benoetigen.
-        Globale externe Scripts verschlechtern die Core Web Vitals (TBT/INP)
-        auf Seiten wie Impressum und Datenschutz, die kein Calendly brauchen.
-        Die LeadFormModal und FinalCTA Komponenten laden Calendly bei Bedarf.
-      */}
       <NextIntlClientProvider locale={locale} messages={messages}>
         <LeadFormProvider>
           {children}

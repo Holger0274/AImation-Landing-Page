@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { trackEvent } from '@/lib/analytics';
+import { useLeadForm } from '@/components/LeadFormProvider';
 import {
   Dialog,
   DialogContent,
@@ -16,7 +16,6 @@ import { calculateROI, CalculatorInput, ROIResults } from "./calculations";
 interface ROICalculatorProps {
   isOpen: boolean;
   onClose: () => void;
-  calendlyUrl?: string;
   initialInput?: Pick<CalculatorInput, 'numEmployees' | 'weeklyHours'> & Partial<Pick<CalculatorInput, 'hourlyWage'>>;
 }
 
@@ -31,8 +30,8 @@ export default function ROICalculator({
   isOpen,
   onClose,
   initialInput,
-  calendlyUrl = "https://calendly.com" // Fallback URL
 }: ROICalculatorProps) {
+  const { openLeadForm } = useLeadForm();
   const [results, setResults] = useState<ROIResults | null>(null);
   const [inputData, setInputData] = useState<(CalculatorInput & { industry?: string }) | null>(null);
 
@@ -87,9 +86,8 @@ export default function ROICalculator({
   };
 
   const handleBookCall = () => {
-    // Open Calendly in new tab
-    void trackEvent('booking-click', { location: 'roi-calculator' });
-    window.open(calendlyUrl, '_blank');
+    handleClose();
+    openLeadForm();
   };
 
   const handleClose = () => {

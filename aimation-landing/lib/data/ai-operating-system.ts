@@ -78,7 +78,7 @@ export const AI_OS_COPY = {
     description: 'Connect SharePoint, file servers and company knowledge. AImation builds a shared data foundation for chatbots, AI agents, dashboards and engineering applications.',
     title: 'An AI operating system for your business.', accent: 'One shared data foundation.',
     intro: 'The specification is in SharePoint, the test report on a file server and the project status in a database. We connect the sources you need and prepare their content for chatbots, agents, dashboards and custom applications.',
-    cta: 'Book a free initial call',
+    cta: 'Request a free initial call',
     facts: ['For technical product development', 'Sources, versions and access rights', 'From data to applications'],
     diagram: { title: 'How the parts connect', sources: 'Your sources', sourceNames: ['SharePoint', 'File servers', 'Databases'], core: 'Shared data foundation', coreText: 'Map · prepare · keep up to date', controls: 'With source references and access rights', apps: 'Applications on top', appNames: ['Chatbots', 'AI agents', 'Dashboards', 'Custom apps'], caption: 'Conceptual diagram. Connections and functions are assessed for your project.' },
     definitionTitle: 'What is an AI operating system?',

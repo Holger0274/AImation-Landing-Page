@@ -19,7 +19,7 @@ test.describe('Smoke Tests', () => {
 
   test('landing page loads successfully', async ({ page }) => {
     // Check page title
-    await expect(page).toHaveTitle(/AI\.mation|Automatisierung/i);
+    await expect(page).toHaveTitle(/AImation/i);
 
     // Check no 404 or error status
     const response = await page.goto('/');
@@ -32,10 +32,10 @@ test.describe('Smoke Tests', () => {
 
     // Check all sections are present
     const sections = [
-      page.locator('header'),
-      page.locator('h1').filter({ hasText: /40%.*niemand vermissen/i }), // Hero
-      page.locator('text=/Schulungen|Beratung|Umsetzung/').first(), // Services
-      page.locator('text=/FAQ|Häufig.*Fragen/i').first(), // FAQ
+      page.locator('header').first(),
+      page.locator('h1#topic').filter({ hasText: /KI in der technischen Produktentwicklung/i }),
+      page.locator('#prozess'),
+      page.locator('#faq'),
       page.locator('footer'),
     ];
 
@@ -61,7 +61,7 @@ test.describe('Smoke Tests', () => {
 
   test('no broken images on page', async ({ page }) => {
     // Get all images
-    const images = page.locator('img');
+    const images = page.locator('img:visible');
     const imageCount = await images.count();
 
     // Should have some images
@@ -74,10 +74,8 @@ test.describe('Smoke Tests', () => {
       await expect(img).toBeVisible();
 
       // Check naturalWidth > 0 (image loaded successfully)
-      const naturalWidth = await img.evaluate(
-        (el: HTMLImageElement) => el.naturalWidth
-      );
-      expect(naturalWidth).toBeGreaterThan(0);
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
     }
   });
 
@@ -115,9 +113,8 @@ test.describe('Smoke Tests', () => {
 
   test('primary CTAs are visible and clickable', async ({ page }) => {
     // Hero primary CTA
-    const heroCTA = page.locator('button, a').filter({
-      hasText: /Erstgespräch.*vereinbaren/i,
-    }).first();
+    await expect(page.locator('#w01intro')).toHaveClass(/enhanced/);
+    const heroCTA = page.locator('#w01intro #talk');
 
     await expect(heroCTA).toBeVisible();
     await expect(heroCTA).toBeEnabled();
@@ -153,7 +150,7 @@ test.describe('Smoke Tests', () => {
     await page.goto('/');
 
     // Mobile menu button should be visible
-    const mobileMenuButton = page.locator('button[aria-label*="menu" i]');
+    const mobileMenuButton = page.locator('button[aria-controls="mobile-navigation"]');
     await expect(mobileMenuButton).toBeVisible();
 
     // Hero should still be visible
@@ -181,11 +178,11 @@ test.describe('Smoke Tests', () => {
     await page.waitForLoadState('networkidle');
 
     // Check if Space Grotesk is applied to headings
-    const headingFont = await page.locator('h1').evaluate((el) =>
+    const headingFont = await page.locator('#w01intro #title').evaluate((el) =>
       window.getComputedStyle(el).fontFamily
     );
 
-    expect(headingFont).toContain('Space Grotesk');
+    expect(headingFont).toMatch(/Space[ _]Grotesk/);
 
     // Check if Inter is applied to body text
     const bodyFont = await page.locator('p').first().evaluate((el) =>
@@ -197,9 +194,7 @@ test.describe('Smoke Tests', () => {
 
   test('brand colors are applied correctly', async ({ page }) => {
     // Check Magenta is used on primary CTA
-    const primaryCTA = page.locator('button').filter({
-      hasText: /Erstgespräch/i,
-    }).first();
+    const primaryCTA = page.locator('#w01intro #talk');
 
     const ctaBackground = await primaryCTA.evaluate((el) =>
       window.getComputedStyle(el).background

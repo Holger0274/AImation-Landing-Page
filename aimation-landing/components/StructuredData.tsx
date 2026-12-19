@@ -47,7 +47,7 @@ export function OrganizationSchema({ siteUrl = 'https://www.aimation.de' }: Orga
       "width": "185",
       "height": "61"
     },
-    "image": `${siteUrl}/images/og-image.png`,
+    "image": `${siteUrl}/images/aimation-engineering.png`,
     "description": COMPANY_FACTS.description,
     "slogan": "Mehr Zeit für das Wesentliche",
     "foundingDate": COMPANY_FACTS.foundingDate,
@@ -521,7 +521,7 @@ export function BlogPostingSchema({
     "datePublished": datePublished,
     "dateModified": dateModified || datePublished,
     "url": url.startsWith('http') ? url : `${siteUrl}${url}`,
-    "image": image || `${siteUrl}/images/og-image.png`,
+    "image": image || `${siteUrl}/images/aimation-engineering.png`,
     "inLanguage": "de-DE",
     "author": {
       "@id": `${siteUrl}/#holger-peschke`

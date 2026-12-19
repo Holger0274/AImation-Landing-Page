@@ -8,7 +8,6 @@ import AgentHumanLoop from '@/components/diagrams/AgentHumanLoop';
 import SharedFaqAccordion from '@/components/ui/FaqAccordion';
 import { FAQ_ITEMS } from '@/lib/data/faqs-ki-agenten';
 
-const CALENDLY_URL = 'https://calendly.com/holgerpeschke-hp/erstgespraech';
 
 function FaqAccordion() {
   return <SharedFaqAccordion items={FAQ_ITEMS} />;
@@ -74,12 +73,10 @@ export default function KiAgentenPage() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#kontakt"
               className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#f90093] to-[#ff4ecd] text-[#071013] font-heading font-semibold rounded-lg hover:shadow-lg transition-all duration-300"
             >
-              Erstgespräch buchen
+              Erstgespräch anfragen
               <ArrowRight className="w-4 h-4" />
             </a>
           </motion.div>
@@ -491,16 +488,14 @@ export default function KiAgentenPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#kontakt"
               className="px-8 py-4 font-heading font-semibold text-[#071013] rounded-xl transition-all duration-300"
               style={{
                 background: 'linear-gradient(135deg, #f90093, #ff4ecd)',
                 boxShadow: '0 0 30px rgba(249, 0, 147, 0.4)',
               }}
             >
-              Erstgespräch buchen
+              Erstgespräch anfragen
             </a>
             <Link
               href="/ki-beratung-kmu"

@@ -1,8 +1,9 @@
+import ShaftTrial from '@/components/sections/ShaftTrial';
 import HomeDiscovery from '@/components/discovery/HomeDiscovery';
 import LegacyHomeAnchors from '@/components/discovery/LegacyHomeAnchors';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import Hero from '@/components/sections/Hero';
+import EngineeringStory from '@/components/engineering/EngineeringStory';
 import FounderIntro from '@/components/sections/FounderIntro';
 import HomeTrust from '@/components/sections/HomeTrust';
 import ExperienceRoute from '@/components/sections/ExperienceRoute';
@@ -58,13 +59,14 @@ export default async function Home({
       <LegacyHomeAnchors en={locale === 'en'} />
       <Header />
       <main id="main-content" className="home-page">
-        <Hero />
+        <EngineeringStory en={locale === 'en'} />
         <FounderIntro />
         <ExperienceRoute en={locale === 'en'} />
+        <ShaftTrial en={locale === 'en'} />
         <HomeDiscovery en={locale === 'en'} />
         <HomeTrust en={locale === 'en'} />
         <FAQ items={faqs} />
-        <FinalCTA />
+        <FinalCTA engineering />
       </main>
       <Footer />
     </>

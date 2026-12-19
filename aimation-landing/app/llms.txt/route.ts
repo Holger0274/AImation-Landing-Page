@@ -18,12 +18,19 @@ export async function GET() {
 
 KI-Beratung, Schulung und Umsetzung für die technische Produktentwicklung im DACH-Mittelstand (Fertigung, Maschinenbau, Automotive, Luft- und Raumfahrt, 10 bis 1.000 Mitarbeiter). Gegründet von Holger Peschke, mehr als 20 Jahre Automobilentwicklung. Aus der Entwicklung, nicht aus der IT. DSGVO-first, mit Versprechen, die zuerst selbst gebaut wurden.
 
+## CAD und Prüfregeln
+
+- [KI in der technischen Produktentwicklung](${siteUrl}/#praxisbeispiele): W01 zeigt den Vergleich von Zeichnung und STEP-Modell. G01 ist eine Konzeptdarstellung mit zwei fiktiven Werksnormen und der Anforderung A17. Die gezeigten Verbindungen zwischen CAD, Schaltplan und Leiterplattenlayout sind ein Zielbild.
+
+- [Zeitvergleich an der Welle](${siteUrl}/#wellentest): Eigener Testlauf vom 29.11.2026 mit FreeCAD. 25 Minuten Laufzeit vor fachlicher Prüfung. Die sieben Stunden Handarbeit einschließlich Eigenprüfung sind geschätzt. Die Zeitersparnis bis zur Freigabe ist offen.
+- [Messwerte der separaten Prüfserie](${siteUrl}/belege/architektur/wellen-pruefserie.json): Vorläufige automatische Auswertung von 20 Läufen an vier Wellenfällen. Die Freigabe liegt beim Konstrukteur.
+
 ## Leistungen
 
 - [KI-Betriebssystem für Unternehmen](${siteUrl}/ki-betriebssystem): SharePoint, Dateiserver und Fachsysteme als gemeinsame Datenbasis für Chatbots, Agenten, Dashboards und eigene Apps. Datenmapping, Quellenbezug, Versionen und Berechtigungen werden projektspezifisch geprüft. Technologiepartnerschaft mit U-KNOW.AI.
 - ${PRICING.erstgespraech.label}: ${PRICING.erstgespraech.price}, ${PRICING.erstgespraech.duration}. [Termin vereinbaren](${siteUrl}/#kontakt)
 - [${PRICING.kiLandkarte.label}](${siteUrl}/ki-beratung-kmu): ${PRICING.kiLandkarte.description}, ${PRICING.kiLandkarte.priceLabel}, ${PRICING.kiLandkarte.duration}
-- ${PRICING.pilot.label}: ${PRICING.pilot.description}, ${PRICING.pilot.priceLabel}, ${PRICING.pilot.duration}
+- [${PRICING.pilot.label}](${siteUrl}/zusammenarbeit#pilot): ${PRICING.pilot.description}, ${PRICING.pilot.priceLabel}, ${PRICING.pilot.duration}
 - [${PRICING.umsetzung.label}](${siteUrl}/ki-automatisierung-mittelstand): ${PRICING.umsetzung.description}, ${PRICING.umsetzung.setupLabel} plus ${PRICING.umsetzung.monthlyLabel}, ${PRICING.umsetzung.duration}
 - ${PRICING.begleitung.label}: ${PRICING.begleitung.price}, ${PRICING.begleitung.duration}
 - [${PRICING.schulung.label}](${siteUrl}/ki-schulungen-mittelstand): ${PRICING.schulung.description}, ${PRICING.schulung.priceLabel}

@@ -1,3 +1,4 @@
+import { latestArticleDate } from '@/lib/data/latest-article';
 import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
 import { Linkedin, Mail } from 'lucide-react';
@@ -7,11 +8,12 @@ export default async function Footer() {
   const t = await getTranslations('footer');
   const locale = await getLocale();
   const currentYear = new Date().getFullYear();
-  const lastUpdatedDate = '2026-10-03'; // Update dieses Datum bei Content-Änderungen
+  const lastUpdatedDate = latestArticleDate;
   const lastUpdated = new Date(`${lastUpdatedDate}T12:00:00Z`);
   const formattedDate = lastUpdated.toLocaleDateString(locale === 'en' ? 'en-GB' : 'de-DE', {
     year: 'numeric',
     month: 'long',
+    day: 'numeric',
     timeZone: 'UTC',
   });
 
@@ -164,7 +166,7 @@ export default async function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-gray-800">
-          {/* Last Updated Signal (SEO Content Freshness) */}
+          {/* Publication date, independent of build or request time */}
           <p className="text-dim text-xs mb-3 text-center md:text-left">
             {t('lastUpdated')} <time dateTime={lastUpdatedDate}>{formattedDate}</time>
           </p>

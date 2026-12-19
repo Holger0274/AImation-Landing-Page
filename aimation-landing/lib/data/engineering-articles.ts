@@ -10,6 +10,10 @@ export interface EngineeringArticle {
 }
 export const ARTICLE_DATE = '2026-10-31';
 export const ARTICLE_SOURCES: Record<string, { label: string; url: string }> = {
+  'draftcad-bench': { label: 'Meng et al. (2026), DraftCAD-Bench, arXiv', url: 'https://arxiv.org/abs/2612.18046' },
+  'mate-cad': { label: 'Fan et al. (2026), MATE-CAD, arXiv', url: 'https://arxiv.org/abs/2612.24648' },
+  'watch-your-step': { label: 'Leutschafft und Dai (2026), WatchYourSTEP, arXiv', url: 'https://arxiv.org/abs/2612.26367' },
+  'aimation-assembly': { label: 'AImation, Zusammenbau und Prüfbericht ab 1:07', url: '/ai2cad/zeichnung-zu-baugruppe?t=67#video' },
   'nvidia-spark-lokal': { label: 'NVIDIA zum lokalen Modellbetrieb mit vLLM auf DGX Spark', url: 'https://build.nvidia.com/spark/vllm/over' },
   'openai-persoenliche-konten': { label: 'OpenAI zur Trainingsnutzung persönlicher Unterhaltungen', url: 'https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/' },
   'openai-firmenkonten': { label: 'OpenAI zum Umgang mit Geschäftsdaten', url: 'https://openai.com/enterprise-privacy/' },

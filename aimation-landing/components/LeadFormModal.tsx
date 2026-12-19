@@ -10,15 +10,13 @@ import { useTranslations } from 'next-intl';
 import { trackEvent } from '@/lib/analytics';
 
 const leadFormSchema = z.object({
-  name: z.string().min(1, 'Name ist erforderlich'),
-  email: z.string().email('Bitte geben Sie eine gültige E-Mail-Adresse ein'),
+  name: z.string().trim().min(1).max(200),
+  email: z.string().trim().email().max(254),
   firma: z.string().optional(),
   unternehmensgroesse: z.string().optional(),
   telefon: z.string().optional(),
-  herausforderung: z.string().max(500, 'Maximal 500 Zeichen').optional(),
-  datenschutz: z.boolean().refine((val) => val === true, {
-    message: 'Sie müssen der Datenschutzerklärung zustimmen',
-  }),
+  herausforderung: z.string().max(500).optional(),
+  datenschutz: z.boolean().refine((val) => val === true),
 });
 
 type LeadFormData = z.infer<typeof leadFormSchema>;
@@ -33,6 +31,7 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
   const t = useTranslations('leadForm');
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const [submitError, setSubmitError] = useState(false);
+  const [receipt, setReceipt] = useState<'sent' | 'saved' | null>(null);
 
   const {
     register,
@@ -48,7 +47,6 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
     setSubmitError(false);
 
     try {
-      // Send data to API route (which will forward to n8n webhook)
       const response = await fetch('/api/lead', {
         method: 'POST',
         headers: {
@@ -57,33 +55,16 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
         body: JSON.stringify(data),
       });
 
-      if (!response.ok) {
-        throw new Error('Fehler beim Senden der Daten');
+      const result = await response.json();
+      if (!response.ok || result.success !== true) {
+        setSubmitError(true);
+        return;
       }
 
-      // Only a successful API response counts; never send the form fields.
-      await trackEvent('contact-submit');
-
-      // Reset form
+      setReceipt(result.emailAccepted === true ? 'sent' : 'saved');
       reset();
-
-      // Close modal
-      onClose();
-
-      // Redirect to Calendly with pre-filled data
-      const calendlyUrl = new URL(
-        process.env.NEXT_PUBLIC_CALENDLY_URL || 'https://calendly.com/holgerpeschke-hp/erstgespraech'
-      );
-      calendlyUrl.searchParams.append('name', data.name);
-      calendlyUrl.searchParams.append('email', data.email);
-      if (data.telefon) {
-        calendlyUrl.searchParams.append('a1', data.telefon); // Custom field
-      }
-
-      // Open Calendly in same tab
-      window.location.href = calendlyUrl.toString();
-    } catch (error) {
-      console.error('Error submitting form:', error);
+      void trackEvent('contact-submit');
+    } catch {
       setSubmitError(true);
     } finally {
       setIsSubmitting(false);
@@ -118,17 +99,36 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
 
             {/* Form */}
             <div className="p-8 md:p-12">
-              <div className="mb-8">
-                <Dialog.Title className="text-3xl md:text-4xl font-bold text-ink font-heading mb-3 pr-6">
-                  {t('headline')}{' '}
-                  <span className="text-magenta-light">{t('headlineHighlight')}</span>
-                </Dialog.Title>
-                <Dialog.Description className="text-muted font-body">
-                  {t('subline')}
-                </Dialog.Description>
+              <div className="mb-8" role={receipt ? 'status' : undefined}>
+                {receipt ? (
+                  <>
+                    <Dialog.Title className="text-3xl font-bold text-ink font-heading mb-3 pr-6">
+                      {t(receipt === 'sent' ? 'successTitle' : 'savedTitle')}
+                    </Dialog.Title>
+                    <Dialog.Description className="text-muted font-body">
+                      {t(receipt === 'sent' ? 'successText' : 'savedText')}
+                    </Dialog.Description>
+                    {receipt === 'saved' && (
+                      <a className="inline-flex min-h-11 items-center text-ink underline underline-offset-4" href="mailto:info@aimation.de">info@aimation.de</a>
+                    )}
+                    <button type="button" className="engineering-button mt-6" autoFocus onClick={onClose}>
+                      {t('closeAriaLabel')}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Dialog.Title className="text-3xl md:text-4xl font-bold text-ink font-heading mb-3 pr-6">
+                      {t('headline')}{' '}
+                      <span className="text-magenta-light">{t('headlineHighlight')}</span>
+                    </Dialog.Title>
+                    <Dialog.Description className="text-muted font-body">
+                      {t('subline')}
+                    </Dialog.Description>
+                  </>
+                )}
               </div>
 
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              {!receipt && <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 {/* Name */}
                 <div>
                   <label
@@ -139,6 +139,9 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                   </label>
                   <input
                     id="name"
+                    aria-invalid={!!errors.name}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
+                  maxLength={200}
                     autoComplete="name"
                     type="text"
                     {...register('name')}
@@ -146,7 +149,7 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                     placeholder={t('namePlaceholder')}
                   />
                   {errors.name && (
-                    <p role="alert" className="mt-1 text-sm text-red-300">{errors.name.message}</p>
+                    <p id="name-error" role="alert" className="mt-1 text-sm text-red-300">{t('validation.nameRequired')}</p>
                   )}
                 </div>
 
@@ -160,6 +163,9 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                   </label>
                   <input
                     id="email"
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
+                  maxLength={254}
                     autoComplete="email"
                     type="email"
                     {...register('email')}
@@ -167,7 +173,7 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                     placeholder={t('emailPlaceholder')}
                   />
                   {errors.email && (
-                    <p role="alert" className="mt-1 text-sm text-red-300">{errors.email.message}</p>
+                    <p id="email-error" role="alert" className="mt-1 text-sm text-red-300">{t('validation.emailInvalid')}</p>
                   )}
                 </div>
 
@@ -181,14 +187,17 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                   </label>
                   <textarea
                     id="herausforderung"
+                    aria-invalid={!!errors.herausforderung}
+                    aria-describedby={errors.herausforderung ? 'herausforderung-error' : undefined}
+                  maxLength={500}
                     {...register('herausforderung')}
                     rows={3}
                     className="w-full px-4 py-3 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-[#f90093] focus:border-transparent transition-all resize-none text-ink bg-surface"
                     placeholder={t('herausforderungPlaceholder')}
                   />
                   {errors.herausforderung && (
-                    <p role="alert" className="mt-1 text-sm text-red-300">
-                      {errors.herausforderung.message}
+                    <p id="herausforderung-error" role="alert" className="mt-1 text-sm text-red-300">
+                      {t('validation.herausforderungMax')}
                     </p>
                   )}
                   <p className="mt-1 text-xs text-dim">
@@ -211,6 +220,7 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                   </label>
                   <input
                     id="firma"
+                    maxLength={200}
                     autoComplete="organization"
                     type="text"
                     {...register('firma')}
@@ -258,6 +268,7 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                     </label>
                     <input
                       id="telefon"
+                      maxLength={60}
                       autoComplete="tel"
                       type="tel"
                       {...register('telefon')}
@@ -274,6 +285,8 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                 <div className="flex items-start">
                   <input
                     id="datenschutz"
+                    aria-invalid={!!errors.datenschutz}
+                    aria-describedby={errors.datenschutz ? 'datenschutz-error' : undefined}
                     type="checkbox"
                     {...register('datenschutz')}
                     className="mt-1 h-5 w-5 border-line rounded text-magenta-light focus:ring-[#f90093]"
@@ -292,7 +305,7 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                   </label>
                 </div>
                 {errors.datenschutz && (
-                  <p role="alert" className="mt-1 text-sm text-red-300">{errors.datenschutz.message}</p>
+                  <p id="datenschutz-error" role="alert" className="mt-1 text-sm text-red-300">{t('validation.datenschutzRequired')}</p>
                 )}
 
                 {submitError && <div role="alert" className="text-sm text-red-300">
@@ -319,7 +332,7 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                 <p className="text-xs text-center text-dim">
                   {t('submitNote')}
                 </p>
-              </form>
+              </form>}
             </div>
         </Dialog.Content>
       </Dialog.Portal>

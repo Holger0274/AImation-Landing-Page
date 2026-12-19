@@ -24,7 +24,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const isEn = locale === 'en';
 
-  const title = isEn ? 'AImation UG: Grounding Page (English)' : 'AImation UG: Grounding Page';
+  const title = isEn ? 'AImation UG | Engineering AI in Bamberg, Germany' : 'AImation UG Bamberg | KI für Engineering und Produktentwicklung';
   const description = isEn
     ? 'AImation UG (haftungsbeschränkt) advises on AI training, AI consulting and AI automation for engineering departments in manufacturing SMEs.'
     : 'AImation UG (haftungsbeschränkt) berät zu KI-Schulung, KI-Beratung und KI-Automatisierung in Entwicklungsabteilungen des produzierenden Mittelstands.';
@@ -202,6 +202,10 @@ export default async function GroundingPage({
       <main id="main-content" className="bg-ground pt-32 pb-20">
         <div className="max-w-3xl mx-auto px-4">
 
+          <nav aria-label={isEn ? 'Engineering examples' : 'Engineering-Beispiele'} className="flex flex-wrap gap-x-6 gap-y-2 mb-6">
+            <Link href={isEn ? '/en/ai2cad' : '/ai2cad'} className="engineering-text-link">{isEn ? 'Explore CAD and FEM' : 'CAD und FEM in der Praxis'} ↗</Link>
+            <Link href={isEn ? '/en/zusammenarbeit#pilot' : '/zusammenarbeit#pilot'} className="engineering-text-link">{isEn ? 'Pilot and pricing' : 'Pilotprojekt und Preise'} ↗</Link>
+          </nav>
           <h1 className="font-heading font-bold text-ink mb-6" style={{ fontSize: 'clamp(2rem, 5vw, 3rem)' }}>
             AImation UG
           </h1>

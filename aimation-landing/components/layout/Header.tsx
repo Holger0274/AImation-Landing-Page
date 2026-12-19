@@ -246,9 +246,7 @@ export default function Header() {
                           {t('dropdownFooter')}
                         </span>
                         <a
-                          href="https://calendly.com/holgerpeschke-hp/erstgespraech"
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href="#kontakt"
                           onClick={() => setIsLeistungenOpen(false)}
                           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[12px] font-heading font-semibold text-[#071013] transition-all duration-150 hover:brightness-110 hover:scale-[1.03]"
                           style={{ background: 'linear-gradient(135deg, #f90093, #ff4ecd)' }}
