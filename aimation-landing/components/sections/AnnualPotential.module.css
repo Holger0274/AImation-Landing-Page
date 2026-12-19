@@ -3,6 +3,7 @@
 .layout {display:grid;grid-template-columns:1.24fr 1fr;gap:clamp(28px,6vw,92px);align-items:start}
 .layout > div,.row {min-width:0}
 .layout p {color:var(--muted);font-size:clamp(.94rem,1.1vw,1.1rem);line-height:1.55;max-width:68ch}
+.layout .hint {margin:12px 0;font-size:.94rem}
 .presets {display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 20px}
 .section button,.result a {background:transparent;color:var(--paper,#faf9f7);border:0;cursor:pointer;min-height:44px;font:500 1rem var(--font-heading);padding:0}
 .presets button {border-bottom:2px solid var(--line-strong);font-size:clamp(.85rem,1.2vw,1rem)}

@@ -1,4 +1,4 @@
-.section { padding-block: clamp(48px, 6vw, 80px); }
+.section { scroll-margin-top: 84px; padding-block: clamp(48px, 6vw, 80px); }
 .layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(32px, 6vw, 88px); }
 .portrait { width: 100%; max-width: 420px; margin: 0; }
 .image { position: relative; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #071013; }

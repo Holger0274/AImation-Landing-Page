@@ -107,13 +107,14 @@ export function enableIntro(hero, en, openLeadForm) {
   // Retain the last decoded frame when a connection cannot keep up with scrolling.
   // Each of the three tracks keeps at most two loads in flight. Drop superseded requests.
   let disposed = false;
-  function player(el, urls) {
+  function player(el, urls, onFrame) {
     let shown = 0, wanted = 0, direction = 1;
     const loaded = new Map(), pending = new Set(), unavailable = new Set();
     function display(index) {
       if (shown === index || disposed) return;
       el.setAttribute('href', urls[index]);
       shown = index;
+      onFrame?.(index);
     }
     function load(index) {
       if (pending.size >= 2 || !urls[index] || pending.has(index) || loaded.has(index) || unavailable.has(index)) return;
@@ -155,7 +156,10 @@ export function enableIntro(hero, en, openLeadForm) {
   }
   const turn = player(spin, frames),
     rotate = player($('#gehImage'), housing),
-    lift = player($('#pcbFrame'), pcbFrames);
+    lift = player($('#pcbFrame'), pcbFrames, index => {
+      boardFrame = index;
+      if (step === 11 || step === 12) inspectPart(p * 66);
+    });
   const nav = $('.flow'),
     stage = $('.stage'),
     copy = $('.copy');
@@ -167,6 +171,90 @@ export function enableIntro(hero, en, openLeadForm) {
       nav.scrollLeft += item.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - item.offsetWidth) / 2;
     }
   };
+  // Drive the decorative surface from the same clock as the assembly. It only
+  // loads near chapter 08, and its three independent planes never obscure a part.
+  const studio = $('#electronicsStudio');
+  function lightAssembly(secs) {
+    if (secs < 32) {
+      if (!studio.hidden) studio.hidden = true;
+      return;
+    }
+    studio.hidden = false;
+    const enter = phase(33.8, 35.8, secs);
+    const open = phase(36, 42, secs) * (1 - phase(59, 64, secs));
+    const lifted = phase(48, 53, secs) * (1 - phase(56.6, 60.6, secs));
+    const sweep = 1 - enter - open * .6 + lifted;
+    studio.style.opacity = String(enter * .91);
+    $('.laminate').style.transform = `translate3d(${-2*sweep}%,0,-10cqw) rotateY(${3*sweep}deg)`;
+    $('.metalTracks').style.transform = `translate3d(${-10*sweep}%,${-6*open}%,${2+5*lifted}cqw) rotateX(${9*sweep}deg)`;
+    $('.lightTracks').style.transform = `translate3d(${7*sweep}%,${7*open}%,${6+7*lifted}cqw) rotateY(${-8*sweep}deg)`;
+  }
+
+  // Magnify a live SVG reference. The trace and its callout must follow the
+  // last decoded image even when a slower connection skips an animation frame.
+  let boardFrame = 0;
+  function inspectPart(secs) {
+    const boss = step === 9 && secs >= 44.48;
+    const board = step === 11 || step === 12;
+    const lens = $('#lens');
+    if (!boss && !board) {
+      show(lens, 0);
+      if (step === 10) {
+        attr($('#boardView'), 'transform', 'scale(1)');
+        show($('#pcbMark'), 0);
+        show($('#pcbTrace'), 0);
+        $('#pcbLabel').textContent = en ? 'A17 · Flap closed' : 'A17 · Klappe geschlossen';
+      }
+      return;
+    }
+
+    const level = boss
+      ? phase(44.48, 45, secs) * (1 - phase(47.94, 48.6, secs))
+      : phase(52.6, 53.55, secs) * (1 - phase(59.8, 60.6, secs));
+    const scale = 1 - .22 * level;
+    const left = 5 * level, top = 151 * level;
+    const view = boss ? $('#bossView') : $('#boardView');
+    attr(view, 'transform', `translate(${left} ${top}) scale(${scale})`);
+    let x, y, fx, fy, zoom;
+    if (boss) {
+      [x,y] = rule.point;
+      fx = x;
+      fy = y;
+      zoom = 2.64;
+    } else {
+      const pin = step === 12;
+      const pts = pcbPoints[boardFrame];
+      x = pts[pin ? 6 : 4];
+      y = pts[pin ? 7 : 5];
+      const dy = pts[5] - pcbPoints[pcbPoints.length - 1][5];
+      const along = phase(55.84, 57.96, secs);
+      fx = 610 + 49 * along;
+      fy = 255 + dy + 77 * along;
+      zoom = 2.48 - .46 * along;
+      show($('#pcbMark'), level);
+      show($('#pcbTrace'), level);
+      attr($('#pcbTrace'), 'transform', `translate(0 ${dy})`);
+      attr($('#sensorNet'), 'stroke-dashoffset', String(1 - phase(53.3, 54.45, secs)));
+      attr($('#connectorNet'), 'stroke-dashoffset', String(1 - phase(56.12, 58.42, secs)));
+      attr($('#pcbLead'), 'd', `M${x-26} ${y+26} L275 754 H52`);
+      attr($('#pcbTarget'), 'cx', x);
+      attr($('#pcbTarget'), 'cy', y);
+      const label = pin ? (en ? 'X1 · Signal to connector' : 'X1 · Signal zum Stecker') : 'U1 · Sensor';
+      if ($('#pcbLabel').textContent !== label) $('#pcbLabel').textContent = label;
+    }
+
+    show(lens, level);
+    show($('#bossDetail'), boss ? 1 : 0);
+    show($('#pcbDetail'), board ? 1 : 0);
+    const cx = 953 + 130 * (1 - level), cy = 224 - 62 * (1 - level);
+    const ax = left + x * scale, ay = top + y * scale;
+    const margin = (boss ? 46 : 37) * scale / Math.hypot(cx - ax, cy - ay);
+    attr($('#lensLink'), 'd', `M${ax+(cx-ax)*margin} ${ay+(cy-ay)*margin} L${cx} ${cy}`);
+    attr($('#lensMount'), 'transform', `translate(${cx} ${cy}) scale(${.55+.45*level})`);
+    attr($('#lensArc'), 'transform', `rotate(${-150 + 85*level + (board ? 84*phase(55.84,57.96,secs) : 0)})`);
+    attr($('#inspection'), 'transform', `scale(${zoom}) translate(${-fx} ${-fy})`);
+  }
+
   let imagesLinked = false;
   function draw(n) {
     const previous = p;
@@ -250,19 +338,13 @@ export function enableIntro(hero, en, openLeadForm) {
     show($('#pcb'), mech ? 1 : 0);
     if (mech) {
       const n = Math.round(30 * clamp((secs - 49.04) / 3.4) * clamp((60.04 - secs) / 3.2));
-      if (n !== pcbLast) lift(n);
-      if (n !== pcbLast || step !== priorStep) {
+      if (n !== pcbLast) {
+        lift(n);
         pcbLast = n;
-        const idx = step === 12 ? 6 : 4,
-          x = pcbPoints[n][idx],
-          y = pcbPoints[n][idx + 1];
-        show($('#pcbMark'), step === 10 ? 0 : 1);
-        $('#pcbLead').setAttribute('d', 'M' + (x - 26) + ' ' + (y + 26) + ' L330 705 H52');
-        $('#pcbTarget').setAttribute('cx', x);
-        $('#pcbTarget').setAttribute('cy', y);
-        $('#pcbLabel').textContent = [en ? "A17 · Flap closed" : 'A17 · Klappe geschlossen', 'Sensor', en ? "Signal to connector" : 'Signal zum Stecker'][step - 10];
       }
     }
+    lightAssembly(secs);
+    if (secs >= 42 || previous * 66 >= 42) inspectPart(secs);
     // Once the housing is visible the shaft layers are static. A jump across
     // the boundary still paints their final state, also on reverse scroll.
     if (secs <= 34 || previous * 66 <= 34) drawShaft(t, secs);
@@ -342,6 +424,14 @@ export function enableIntro(hero, en, openLeadForm) {
     show(trial, 1 - phase(.054, .09, t));
     show($('#opening'), 1 - phase(.026, .09, t));
     show(sketch, story);
+    // Keep every stroke and dimension on the same datum when the sketch settles.
+    if (story > 0) {
+      const offset = (1 - sketchIn) - build;
+      $('#sketchBase').style.transform = `perspective(1800px) translateZ(${-135*offset}px) rotateX(${32*offset}deg)`;
+      $('#sketchInk').style.transform = `perspective(1800px) translate3d(0,${-69*offset}px,${92*offset}px) rotateX(${21*offset}deg)`;
+      $('#sketchDimensions').style.transform = `perspective(1800px) translate3d(0,${-118*offset}px,${241*offset}px) rotateX(${17*offset}deg)`;
+      show($('#sketchDimensions'), phase(.082, .133, t) * (1 - phase(.175, .22, t)));
+    }
     attr(sketch, 'transform', 'translate(600 ' + (460 - 30 * sketchIn - 70 * build) + ') rotate(' + (-12 + 8 * sketchIn + 4 * build) + ') scale(' + (.79 + .145 * sketchIn + .026 * build) + ') translate(-600 -430)');
     show(part, (1 - sheet) * (1 - phase(.047, .112, t) + phase(.191, .265, t)));
     const angle = -24 + 20 * sketchIn - 22 * build + 26 * lay;
@@ -550,6 +640,7 @@ export function enableIntro(hero, en, openLeadForm) {
     val('wgTol', '±' + mm(rule.tol));
     val('wgThread', rule.thread + (en ? " · Boss Ø " : ' · Dom Ø ') + mm(rule.diam));
     $('#domRing').setAttribute('transform', 'translate(' + rule.point.join(' ') + ')');
+    if (step === 9) inspectPart(p * 66);
     val('wgResult', rule.mat.split(' · ')[0] + (en ? " · Boss axis " : ' · Domachse ') + mm(centre) + (en ? " from centre" : ' ab Mitte'));
     val('wgMeasure', mm(nominal) + (en ? " nominal gap" : ' Nennabstand'));
     val('wgExplain', en ? 'In the worst case each edge shifts towards the other by ' + mm(rule.tol) + '. Add ' + mm(2 * rule.tol) + ' to the required ' + mm(rule.min) + '. Subtract the nominal gap of ' + mm(nominal) + ' and boss radius of ' + mm(rule.diam / 2) + ' from the 36.40 mm groove position to get ' + mm(centre) + '.' : 'Im ungünstigsten Fall verschiebt sich jede der beiden Kanten um ' + mm(rule.tol) + ' zur anderen hin. Zum Mindestabstand von ' + mm(rule.min) + ' kommen daher ' + mm(2 * rule.tol) + ' hinzu. Die Nutkante liegt 36,40 mm von der Mitte entfernt. Abzüglich ' + mm(nominal) + ' und ' + mm(rule.diam / 2) + ' Domradius ergibt sich das Achsmaß von ' + mm(centre) + '.');
@@ -559,7 +650,7 @@ export function enableIntro(hero, en, openLeadForm) {
   profiles.forEach((v, i) => listen($('#regel' + v.key), 'click', () => {
     halt();
     touched = true;
-    if (step === 9 && p < 44.6 / 66) place(44.6 / 66);
+    if (step === 9 && (p < 45 / 66 || p > 47.94 / 66)) place(chapters[9][0]);
     setProfile(i);
   }));
   listen($('#wgShift'), 'input', shiftModel);

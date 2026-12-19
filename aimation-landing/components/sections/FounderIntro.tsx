@@ -11,7 +11,7 @@ export default function FounderIntro() {
   const en = useLocale() === 'en';
 
   return (
-    <section className={styles.section} aria-labelledby="founder-heading">
+    <section id="holger-peschke" className={styles.section} aria-labelledby="founder-heading">
       <div className={`engineering-wrap ${styles.layout}`}>
         <figure className={styles.portrait}>
           <div className={styles.image}>

@@ -4,6 +4,7 @@ import LegacyHomeAnchors from '@/components/discovery/LegacyHomeAnchors';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import EngineeringStory from '@/components/engineering/EngineeringStory';
+import PracticeExamples from '@/components/engineering/PracticeExamples';
 import FounderIntro from '@/components/sections/FounderIntro';
 import HomeTrust from '@/components/sections/HomeTrust';
 import ExperienceRoute from '@/components/sections/ExperienceRoute';
@@ -60,8 +61,9 @@ export default async function Home({
       <Header />
       <main id="main-content" className="home-page">
         <EngineeringStory en={locale === 'en'} />
-        <ShaftTrial en={locale === 'en'} />
         <FounderIntro />
+        <PracticeExamples en={locale === 'en'} />
+        <ShaftTrial en={locale === 'en'} />
         <ExperienceRoute en={locale === 'en'} />
         <HomeDiscovery en={locale === 'en'} />
         <HomeTrust en={locale === 'en'} />

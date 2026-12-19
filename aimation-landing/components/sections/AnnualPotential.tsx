@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { annualPotential, categories, initialRate, initialRows } from '@/lib/data/annual-potential';
-import { exampleVariants, runtime, reviewEstimate, estimate } from '@/lib/data/shaft-trial';
+import { exampleVariants, runtime, reviewEstimate, estimate, exampleMinutes, manualHours, assistedHours } from '@/lib/data/shaft-trial';
 import s from './AnnualPotential.module.css';
 
 export default function AnnualPotential({ en }: { en: boolean }) {
@@ -26,13 +26,16 @@ export default function AnnualPotential({ en }: { en: boolean }) {
   return <section id="jahrespotenzial" className={s.section} aria-labelledby="annual-title" data-nosnippet="">
     <div className="engineering-wrap">
       <p className="technical-label">{en ? 'Annual potential · Worked example' : 'Einsparpotenzial pro Jahr · Rechenbeispiel'}</p>
-      <h2 id="annual-title">{en ? 'What could your team do with ' : 'Was würde Ihr Team mit '}
-        <span className="highlight">{en ? 'more time' : 'mehr Zeit'}</span>{en ? '?' : ' entwickeln?'}</h2>
+      <h2 id="annual-title">
+        {en ? <>{exampleVariants} variants in <span className="highlight">{assistedHours} hours</span> instead of {manualHours}?</>
+          : <>{exampleVariants} Varianten in <span className="highlight">{assistedHours} statt {manualHours}</span> Stunden?</>}
+      </h2>
       <div className={s.layout}>
         <div>
           <p>{en
-            ? `Start with ${exampleVariants} comparable shaft designs per year. Count design variants, not units produced. Include review and rework in both times per variant.`
-            : `Das Beispiel rechnet mit ${exampleVariants} vergleichbaren Wellenvarianten pro Jahr. Wie viele Varianten konstruiert Ihr Team? Zählen Sie jede Konstruktion einmal, unabhängig von der Stückzahl. Rechnen Sie Prüfung und Nacharbeit jeweils mit ein.`}</p>
+            ? `For a shaft like this one, we estimate ${estimate / 60} hours by hand. With AI, our example allows ${exampleMinutes} minutes including review and rework. Try your own times for housings, circuit boards or gears.`
+            : `Für eine Welle wie diese schätzen wir den Aufwand von Hand auf ${estimate / 60} Stunden. Mit KI rechnen wir einschließlich Prüfung und Nacharbeit mit ${exampleMinutes} Minuten. Tragen Sie für Gehäuse, Leiterplatten oder Zahnräder Ihre eigenen Zeiten ein.`}</p>
+          <p className={s.hint}>{en ? 'Count each design variant once, regardless of production volume. Include review and rework in both times.' : 'Zählen Sie jede Variante einmal, unabhängig von der Stückzahl. Rechnen Sie Prüfung und Nacharbeit bei beiden Zeiten mit ein.'}</p>
           <div className={s.presets} role="group" aria-label={en ? 'Shaft variants per year' : 'Wellenvarianten pro Jahr'}>
             {[10, 50, exampleVariants].map(n => <button key={n} type="button" aria-pressed={rows[0].count === String(n)}
               onClick={() => change(0, 'count', String(n))}>{n} {en ? 'variants' : 'Varianten'}</button>)}

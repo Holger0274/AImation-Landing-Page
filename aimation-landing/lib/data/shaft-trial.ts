@@ -14,7 +14,9 @@ export const exampleRate = 100;
 export const exampleMinutes = runtime + reviewEstimate;
 export const timeValue = (estimate - exampleMinutes) * exampleRate / 60;
 export const exampleVariants = 100;
-export const exampleHours = (estimate - exampleMinutes) * exampleVariants / 60;
+export const manualHours = estimate * exampleVariants / 60;
+export const assistedHours = exampleMinutes * exampleVariants / 60;
+export const exampleHours = manualHours - assistedHours;
 export const exampleAnnualValue = exampleVariants * timeValue;
 
 // Only round the headline. All comparisons use the original minutes.

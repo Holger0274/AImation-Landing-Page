@@ -468,3 +468,20 @@ body:has(#w01intro)[data-scroll-locked],body:has(#w01intro dialog[open]){overflo
 #w01intro .a2-print img{display:block;width:100%;height:auto;max-width:none;filter:brightness(0)}
 #w01intro .a2-print.zoomed img{width:2180px}
 #w01intro .a2-print:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+
+/* The studio's three transparent planes move behind the engineering renders. */
+#w01intro #electronicsStudio {
+  position:absolute; inset:0; pointer-events:none; z-index:-1;
+  container-type:size; overflow:clip;
+  -webkit-mask-image:radial-gradient(ellipse,#071013 45%,transparent 73%);
+  mask-image:radial-gradient(ellipse,#071013 45%,transparent 73%);
+}
+#w01intro #electronicsStudio[hidden] {display:none}
+#w01intro .depthStage {position:absolute;inset:0;perspective:140cqw}
+#w01intro .depthStage > div {position:absolute;inset:0;background:center/100% 100% no-repeat}
+#w01intro .depthStage .laminate {inset:-12%;background-image:url('/images/a17/graphite.webp')}
+#w01intro .depthStage .metalTracks {background-image:url('/images/a17/silver.webp')}
+#w01intro .depthStage .lightTracks {background-image:url('/images/a17/magenta.webp')}
+#w01intro #sketchBase,#w01intro #sketchInk,#w01intro #sketchDimensions {
+  transform-origin:600px 430px; transform-box:view-box;
+}

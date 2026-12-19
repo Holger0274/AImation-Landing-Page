@@ -15,6 +15,15 @@ for (const en of [false, true]) {
       await expect(page.locator('h1')).toHaveText(en ? 'AI in product engineering' : 'KI in der technischen Produktentwicklung');
     });
 
+    test('Nach der Story kommt das Gründerporträt vor den Praxisbeispielen', async ({ page }) => {
+      const firstSection = page.locator('#main-content > div:has(> #w01intro) + #holger-peschke');
+      await expect(firstSection.locator('figure img')).toHaveAttribute('alt', /Holger Peschke/);
+      await expect(page.locator('#holger-peschke + #praxisbeispiele')).toHaveCount(1);
+      await expect(page.locator('#annual-title')).toHaveText(en
+        ? '100 variants in 75 hours instead of 700?'
+        : '100 Varianten in 75 statt 700 Stunden?');
+    });
+
     test('14 Kapitel, Gehäuse, Werksnorm und A17', async ({ page }) => {
       const steps = page.locator('#w01intro .flow button');
       await expect(steps).toHaveCount(14);
@@ -78,12 +87,24 @@ for (const en of [false, true]) {
           await page.keyboard.press('Escape');
         }
         if (i === 9) {
+          await expect(page.locator('#electronicsStudio')).toBeVisible();
+          await expect(page.locator('#lens')).toHaveAttribute('opacity', '1.000');
+          await expect(page.locator('#bossDetail')).toHaveAttribute('opacity', '1.000');
           await page.locator('#regelB').click();
+          await expect(page.locator('#inspection')).toHaveAttribute('transform', /translate\(-541 -496\)/);
           await expect(page.locator('#modellB')).toHaveAttribute('opacity', '1');
           await page.locator('#regelA').click();
+          await expect(page.locator('#inspection')).toHaveAttribute('transform', /translate\(-537 -502\)/);
           await expect(page.locator('#modellA')).toHaveAttribute('opacity', '1');
         }
+        if (i === 11 || i === 12) {
+          await expect(page.locator('#lens')).toHaveAttribute('opacity', '1.000');
+          await expect(page.locator('#pcbDetail')).toHaveAttribute('opacity', '1.000');
+          await expect(page.locator('#pcbLabel')).toContainText(i === 11 ? 'U1' : 'X1');
+          await expect(page.locator(i === 11 ? '#sensorNet' : '#connectorNet')).toHaveAttribute('stroke-dashoffset', '0');
+        }
         if (i === 10) {
+          await expect(page.locator('#lens')).toHaveAttribute('opacity', '0.000');
           await page.locator('#talk').click();
           await page.locator('#v1').click();
           await expect(page.locator('#reqLine')).toContainText(en ? 'opens' : 'öffnet');
