@@ -28,17 +28,18 @@ export function enableIntro(hero, en, openLeadForm) {
   const still = matchMedia('(prefers-reduced-motion: reduce)'),
     wide = matchMedia('(min-width:901px) and (min-height:621px)');
   const modelMinutes = $('#caption').getAttribute('data-model-minutes');
+  const drawingMinutes = $('#caption').getAttribute('data-drawing-minutes');
   const chapters = [
     [0, en ? 'Timed trial' : 'Zeitversuch', $('#title').innerHTML, $('#summary').textContent, $('#caption').textContent],
     [.145, ...(en
-      ? ["Protecting your data", "Who can see your <span>sketch?</span>", "Before the first file is shared, we agree with your IT team where AI runs and which files it can read.", "Data access · Your IT team sets the limits"]
-      : ["Schutz Ihrer Entwicklungsdaten", "Wer darf die <span>Skizze</span> sehen?", "Bevor Sie die erste Datei freigeben, klären wir mit Ihrer IT, wo die KI läuft und auf welche Daten sie zugreifen darf.", "Datenzugriff vor dem ersten Entwurf"])],
+      ? ["In-house trial · Shaft W01", "From sketch to <span>part.</span>", `The dimensions are already on paper. In our trial, AI turned this sketch into an editable CAD model of the shaft in ${modelMinutes} minutes.`, "Your IT team decides where AI runs and who has access."]
+      : ["Eigener Testlauf · Welle W01", "Von der Skizze zum <span>Bauteil.</span>", `Die Maße stehen schon auf dem Papier. Im Test hat die KI aus dieser Skizze in ${modelMinutes} Minuten ein bearbeitbares CAD-Modell der Welle erstellt.`, "Ihre IT legt fest, wo die KI läuft und wer Zugriff hat."])],
     [.304, ...(en
-      ? ["In-house trial · Shaft", `CAD in <span>${modelMinutes} minutes.</span>`, "AI turned the sketch into a parametric model of the shaft. For the next variant, your engineers can change the dimensions directly in the CAD system.", "Trial · Assumed groove root diameter of 48 mm"]
-      : ["Eigener Testlauf · Welle", `CAD in <span>${modelMinutes} Minuten.</span>`, "Aus der Skizze hat die KI ein parametrisches Modell der Welle erstellt. Für die nächste Variante ändern Sie die Maße direkt im CAD-System.", "Im Entwurf angenommen · Ø 48 mm am Einstichgrund"])],
+      ? ["Parametric model · Shaft W01", `CAD in <span>${modelMinutes} minutes.</span>`, "For the next variant, change the length or diameter directly in your CAD system. You can reuse the same parametric model.", "Trial · Assumed groove root diameter of 48 mm"]
+      : ["Parametrisches Modell · Welle W01", `CAD in <span>${modelMinutes} Minuten.</span>`, "Für die nächste Variante ändern Sie Länge oder Durchmesser direkt im CAD-System. So sparen Sie sich den erneuten Aufbau der Welle.", "Im Entwurf angenommen · Ø 48 mm am Einstichgrund"])],
     [.466, ...(en
-      ? ["Drawing · Your standards", "Which <span>tolerance</span> applies?", "You select the DIN and ISO standards. Where your own rules set a tighter tolerance, AI uses it in the drawing.", "In-house trial · 21 minutes for the A2 drawing"]
-      : ["Zeichnung nach Ihren Werksnormen", "Welche <span>Toleranz</span> gilt hier?", "Sie legen die DIN- und ISO-Normen fest. Schreibt Ihre Werksnorm am Lagersitz eine engere Toleranz vor, übernimmt die KI sie in die Zeichnung.", "Eigener Testlauf · 21 Minuten für die A2-Zeichnung"])],
+      ? ["In-house trial · Shaft W01", `Drawing in <span>${drawingMinutes} minutes.</span>`, "AI creates the full A2 drawing with all views, five sections and four detail views. You select the DIN, ISO and company standards for dimensions and tolerances.", "Drawing excerpt · Main view of the shaft"]
+      : ["Eigener Testlauf · Welle W01", `Zeichnung in <span>${drawingMinutes} Minuten.</span>`, "Die KI erstellt die vollständige A2-Zeichnung mit allen Ansichten, fünf Schnitten und vier Detailansichten. Für Maße und Toleranzen wählen Sie die DIN-, ISO- und Werksnormen.", "Zeichnungsauszug · Hauptansicht der Welle"])],
     [.682, ...(en
       ? ["Dimensional check before release", "Before the <span>first cut.</span>", "The overall length is right. Two errors cancel each other out. Checking each section reveals that the groove is in the wrong place.", "Separate test · Drawing compared with the STEP model"]
       : ["Maßprüfung vor der Freigabe", "Noch ist kein <span>Span</span> gefallen.", "Die Gesamtlänge stimmt. Zwei Maßfehler heben sich auf. Erst der Vergleich der einzelnen Absätze zeigt, dass der Einstich falsch sitzt.", "Separater Prüflauf · Zeichnung und STEP-Modell im Vergleich"])],
@@ -203,7 +204,7 @@ export function enableIntro(hero, en, openLeadForm) {
       $('#next').setAttribute('aria-label', step === 13 ? en ? "Restart" : 'Von vorn beginnen' : en ? "Next step" : 'Nächster Schritt');
       $('#next svg').style.transform = step === 13 ? 'rotate(180deg)' : '';
       dots.forEach((b, k) => k === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
-      $('#announce').textContent = step + 1 + (en ? " of 14. " : ' von 14. ') + label + '. ' + title.textContent + ' ' + summary.textContent + (step === 6 ? ' ' + $('#time-note').textContent : '');
+      $('#announce').textContent = step + 1 + (en ? " of 14. " : ' von 14. ') + label + '. ' + title.textContent + ' ' + summary.textContent + (step === 1 || step === 3 ? ' ' + capt : '') + (step === 6 ? ' ' + $('#time-note').textContent : '');
       if (entered) focusChapter(step);
       if (!still.matches && !animating && copy.animate && entered && p > 0) copy.animate([{
         opacity: .55,
@@ -276,8 +277,9 @@ export function enableIntro(hero, en, openLeadForm) {
       build = phase(.175, .274, t),
       lay = phase(.314, .427, t),
       sheet = phase(.4, .443, t);
-    const zoom = phase(.501, .606, t),
-      compare = phase(.595, .622, t),
+    // Hold the dimensioned view before moving into the groove comparison.
+    const zoom = phase(.545, .64, t),
+      compare = phase(.63, .657, t),
       inspect = phase(.728, .8, t),
       win = phase(.865, .933, t);
     const story = sketchIn * (1 - build);
@@ -311,14 +313,14 @@ export function enableIntro(hero, en, openLeadForm) {
     show(paper, sheet * (1 - compare));
     const z = 1 + 4 * zoom;
     attr(paper, 'transform', 'translate(600 ' + (430 - 140 * zoom) + ') scale(' + z + ') translate(' + (-600 - 96 * zoom) + ' ' + (-430 + 98 * zoom) + ')');
-    show($('#marks'), 1 - phase(.487, .54, t));
+    show($('#marks'), 1 - phase(.545, .584, t));
     show($('#projection'), .37 + .63 * zoom);
-    show($('#range'), phase(.462, .491, t) * (1 - phase(.535, .582, t)));
+    show($('#range'), phase(.505, .54, t) * (1 - phase(.573, .618, t)));
     show(comparison, compare * (1 - phase(.722, .766, t)));
-    const found = phase(.618, .653, t);
+    const found = phase(.648, .673, t);
     show($('#row1'), found);
     attr($('#row1'), 'transform', 'translate(0 ' + (508 + 52 * (1 - found)) + ')');
-    show($('#offset'), phase(.646, .664, t));
+    show($('#offset'), phase(.662, .68, t));
     show($('#reviewLayer'), phase(.75, .791, t) * (1 - phase(.864, .903, t)));
     attr($('#bearing'), 'transform', 'translate(0 ' + (42 * (1 - inspect) - 24 * win) + ')');
     show($('#winLayer'), phase(.888, .931, t) * (1 - phase(33.45, 34, secs)));
@@ -355,7 +357,7 @@ export function enableIntro(hero, en, openLeadForm) {
     draw(n);
   }
   // Chapter boundaries on the playback clock. Scrolling still uses the original artwork timeline.
-  const playbackEnds = [5, 10.5, 16, 23, 28.5, 34, 41, 47, 52, 58, 63, 68, 74, 80];
+  const playbackEnds = [5, 10.5, 16, 25, 30.5, 36, 43, 49, 54, 60, 65, 70, 76, 82];
   function mapTime(value, source, target) {
     const i = source.findIndex(end => value <= end);
     if (i < 0) return target[target.length - 1];

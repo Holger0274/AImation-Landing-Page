@@ -20,8 +20,8 @@ export default function ShaftTrial({ en }: { en: boolean }) {
       <div className={s.grid}>
         <div>
           <p>{en
-            ? `We timed a stepped shaft. After ${trial.model} minutes we had a parametric model. The A2 drawing took another ${trial.drawing} minutes, including five sections and four detail views. We stopped the clock before engineering review.`
-            : `Nach ${trial.model} Minuten lag das CAD-Modell der Welle vor. Die A2-Zeichnung mit fünf Schnitten und vier Detailansichten dauerte weitere ${trial.drawing} Minuten. Hier endete die Zeitmessung. Für die Freigabe kommt die fachliche Prüfung hinzu.`}</p>
+            ? `AI turned the dimensioned sketch into an editable CAD model of the shaft in ${trial.model} minutes. It took another ${trial.drawing} minutes to produce the complete A2 drawing. It includes all views, five sections and four detail views, with dimensions and tolerances. We stopped the clock before engineering review and release.`
+            : `In ${trial.model} Minuten hat die KI aus der bemaßten Skizze ein bearbeitbares CAD-Modell der Welle erstellt. Weitere ${trial.drawing} Minuten brauchte sie für die vollständige A2-Zeichnung. Das Blatt enthält alle Ansichten, fünf Schnitte und vier Detailansichten samt Maßen und Toleranzen. Die Zeitmessung endete vor der fachlichen Prüfung und Freigabe.`}</p>
           <dl className={s.times}>
             <div><dt>{en ? 'Measured run' : 'Gemessene Laufzeit'}</dt><dd>{runtime} min</dd><dd>{en ? 'Model and drawing, before review' : 'Modell und Zeichnung vor der Prüfung'}</dd></div>
             <div><dt>{en ? 'Without AI · estimate' : 'Ohne KI · geschätzt'}</dt><dd>≈ {estimate / 60} h</dd><dd>{en ? 'Including standards research and self-check' : 'Mit Normenrecherche und Eigenprüfung'}</dd></div>

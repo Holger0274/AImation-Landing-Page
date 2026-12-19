@@ -24,10 +24,26 @@ for (const en of [false, true]) {
         await expect(page.locator('#title')).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
         await expect(page.locator('#trialOverlay')).toHaveAttribute('opacity', i === 0 ? '1.000' : '0.000');
+        if (i === 1) {
+          await expect(page.locator('#title')).toHaveText(en ? 'From sketch to part.' : 'Von der Skizze zum Bauteil.');
+          await expect(page.locator('#summary')).toContainText(en ? '4 minutes' : '4 Minuten');
+          await expect(page.locator('#summary')).toContainText(en ? 'editable CAD model' : 'bearbeitbares CAD-Modell');
+          await expect(page.locator('#caption')).toContainText(en ? 'who has access' : 'wer Zugriff hat');
+        }
         if (i === 2) {
           await expect(page.locator('#title')).toHaveText(en ? 'CAD in 4 minutes.' : 'CAD in 4 Minuten.');
           await expect(page.locator('#summary')).toContainText(en ? 'CAD system' : 'CAD-System');
           await expect(page.locator('#summary')).not.toContainText(/FreeCAD/i);
+        }
+        if (i === 3) {
+          await expect(page.locator('#title')).toHaveText(en ? 'Drawing in 21 minutes.' : 'Zeichnung in 21 Minuten.');
+          await expect(page.locator('#summary')).toContainText(en ? 'all views, five sections and four detail views' : 'allen Ansichten, fünf Schnitten und vier Detailansichten');
+          await expect(page.locator('#summary')).toContainText(en ? 'dimensions and tolerances' : 'Maße und Toleranzen');
+          await expect(page.locator('#caption')).toContainText(en ? 'Drawing excerpt' : 'Zeichnungsauszug');
+          await expect(page.locator('#marks')).toHaveAttribute('opacity', '1.000');
+          await page.locator('.jump .open').click();
+          await expect(page.locator('#drawing')).toContainText(en ? 'complete A2 drawing' : 'vollständige A2-Zeichnung');
+          await page.keyboard.press('Escape');
         }
         if (i === 4) await expect(page.locator('#title')).toContainText(en ? 'first cut' : 'Span');
         if (i === 6) {
