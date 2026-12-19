@@ -54,17 +54,17 @@ export function enableIntro(hero, en, openLeadForm) {
       ? ["Plastic housing · Design experience", "“We’ve seen this <span>before.</span>”", "A screw boss was too close to the seal groove on a previous housing. Your team turns that lesson into a minimum clearance for future designs.", "Example · Design for injection moulding"]
       : ["Kunststoffgehäuse · Erfahrungswissen", "„Das hatten wir <span>schon mal.</span>“", "Beim letzten Gehäuse saß ein Schraubdom zu nah an der Dichtnut. Ihr Team hält den Mindestabstand als Regel für neue Entwürfe fest.", "Beispiel aus dem Spritzguss"])],
     [42 / 66, ...(en
-      ? ["Applying your design standard", "One rule for <span>six</span> bosses.", "Your standard specifies M4 inserts and the clearance to the seal groove. AI applies both rules when placing all six bosses.", "Illustrative standard A · M4 inserts"]
-      : ["Konstruktion nach Werksnorm", "Eine Regel für <span>sechs</span> Schraubdome.", "Im Beispiel legt Ihre Werksnorm M4 und den Abstand zur Dichtnut fest. Die KI berücksichtigt beides schon beim Konstruieren.", "Beispiel für eine Werksnorm · M4-Einsätze"])],
+      ? ["Your design standard", "One rule for <span>six</span> bosses.", "Each screw forms its own thread in the plastic. AI sizes the bosses to your standard and connects each one to the wall with a single rib.", "Direct fastening · EJOT DELTA PT® 30"]
+      : ["Konstruktion nach Werksnorm", "Eine Regel für <span>sechs</span> Schraubdome.", "Die Schrauben formen ihr Gewinde direkt im Kunststoff. Die KI legt die Dome nach Ihrer Werksnorm aus und bindet jeden mit einem Steg an die Gehäusewand an.", "Direktverschraubung · EJOT DELTA PT® 30"])],
     [45.05 / 66, ...(en
-      ? ["Release for tooling", "Before you order the <span>mould.</span>", "Would M5 still leave enough room for the seal? Check the clearance in CAD now to avoid a costly change to the mould.", "Compare M4 and M5 · Two illustrative standards"]
-      : ["Freigabe für den Werkzeugbau", "Noch ist kein <span>Werkzeug</span> bestellt.", "Bleibt bei M5 genug Platz für die Dichtung? Das lässt sich jetzt im CAD klären. Nach der Bestellung kann ein Werkzeugumbau nötig werden.", "M4 und M5 im Vergleich · Zwei beispielhafte Werksnormen"])],
+      ? ["Release for tooling", "Before you order the <span>mould.</span>", "The screw diameter goes from 3 to 4 mm. The larger boss leaves too little room for the seal groove. Catching this in CAD can save a costly tool change.", "EJOT DELTA PT® 30 and 40 · Illustrative clearance rule"]
+      : ["Freigabe für den Werkzeugbau", "Noch ist kein <span>Werkzeug</span> bestellt.", "Für den Deckel sind jetzt 4 statt 3 mm Schraubendurchmesser vorgesehen. Der größere Dom kommt der Dichtnut zu nahe. Im CAD lässt sich das noch günstig ändern.", "EJOT DELTA PT® 30 und 40 · Beispiel einer Werksnorm"])],
     [51 / 66, ...(en
       ? ["Flap actuator · Change to requirement A17", "The customer changes <span>one line.</span>", "The actuator must now report when the flap is closed. Which designs need to change before the next release?", "Concept · Requirements management"]
       : ["Klappenantrieb · Anforderung A17", "Der Kunde ändert <span>einen Satz.</span>", "Der Antrieb soll jetzt melden, wenn die Klappe geschlossen ist. Was müssen Mechanik und Elektronik bis zur nächsten Freigabe ändern?", "Konzept · Anforderungsmanagement"])],
     [54.5 / 66, ...(en
-      ? ["Systems engineering · Interfaces", "Is there room for a <span>sensor?</span>", "The signal must reach the controller. Check the sensor position on the board, the connector pin and the space in the housing together.", "Concept · Systems engineering"]
-      : ["Systems Engineering · Schnittstellen", "Passt der <span>Sensor</span> noch ins Gehäuse?", "Das Signal muss zur Steuerung. Dafür prüfen Mechanik und Elektronik gemeinsam den Platz auf der Platine, den Stecker und den Einbau im Gehäuse.", "Konzept · Vom Sensor bis zur Steuerung"])],
+      ? ["Systems engineering · Interfaces", "When does the sensor report <span>“closed”?</span>", "A magnet rotates with the output shaft. At the closed stop it sits below a Hall switch on the PCB. Your team checks the switching point against the actual flap position.", "Concept · Magnet and Hall switch"]
+      : ["Systems Engineering · Schnittstellen", "Wann meldet der Sensor <span>„geschlossen“?</span>", "Ein Magnet dreht sich mit der Abtriebswelle. In der Endlage steht er unter dem Hall-Schalter auf der Platine. Ihr Team prüft den Schaltpunkt an der Klappe.", "Konzept · Magnet und Hall-Schalter"])],
     [58.6 / 66, ...(en
       ? ["Release the PCB layout for ordering", "Is it the right <span>pin?</span>", "In this concept, AI drafts the schematic and PCB layout. Your team checks the signal path and approves the revision before ordering.", "Concept · Schematic and PCB layout"]
       : ["Layout zur Bestellung freigeben", "Kommt das Signal am <span>richtigen Pin</span> an?", "In diesem Konzept entwirft die KI Schaltplan und Leiterplattenlayout. Ihr Team prüft den Signalweg und gibt den Stand vor der Bestellung frei.", "Konzept · Schaltplan und Leiterplattenlayout"])],
@@ -197,6 +197,14 @@ export function enableIntro(hero, en, openLeadForm) {
     const boss = step === 9 && secs >= 44.48;
     const board = step === 11 || step === 12;
     const lens = $('#lens');
+    // Both endpoints come from the same camera as the last decoded board.
+    const pose = pcbPoints[boardFrame];
+    const visible = step === 11 && pose[11] - pose[5] > 139;
+    show($('#magnetGuide'), visible ? phase(52.6, 53.55, secs) * (1 - phase(55.84, 56.75, secs)) : 0);
+    if (visible) {
+      attr($('#magnetAxis'), 'd', `M${pose[4]} ${pose[5]+38} L${pose[10]} ${pose[11]-20}`);
+      attr($('#magnetSpot'), 'transform', `translate(${pose[10]} ${pose[11]})`);
+    }
     if (!boss && !board) {
       show(lens, 0);
       if (step === 10) {
@@ -217,10 +225,10 @@ export function enableIntro(hero, en, openLeadForm) {
     attr(view, 'transform', `translate(${left} ${top}) scale(${scale})`);
     let x, y, fx, fy, zoom;
     if (boss) {
-      [x,y] = rule.point;
+      [x,y] = bossPoint;
       fx = x;
       fy = y;
-      zoom = 2.64;
+      zoom = 3.55;
     } else {
       const pin = step === 12;
       const pts = pcbPoints[boardFrame];
@@ -236,19 +244,20 @@ export function enableIntro(hero, en, openLeadForm) {
       attr($('#pcbTrace'), 'transform', `translate(0 ${dy})`);
       attr($('#sensorNet'), 'stroke-dashoffset', String(1 - phase(53.3, 54.45, secs)));
       attr($('#connectorNet'), 'stroke-dashoffset', String(1 - phase(56.12, 58.42, secs)));
-      attr($('#pcbLead'), 'd', `M${x-26} ${y+26} L275 754 H52`);
+      attr($('#pcbLead'), 'd', pin ? `M${x-26} ${y+26} L275 754 H52` : `M${x-32} ${y+19} L148 ${y+135} L70 754 H52`);
       attr($('#pcbTarget'), 'cx', x);
       attr($('#pcbTarget'), 'cy', y);
-      const label = pin ? (en ? 'X1 · Signal to connector' : 'X1 · Signal zum Stecker') : 'U1 · Sensor';
+      const label = pin ? (en ? 'X1 · Signal contact' : 'X1 · Signalkontakt') : (en ? 'U1 · Hall switch' : 'U1 · Hall-Schalter');
       if ($('#pcbLabel').textContent !== label) $('#pcbLabel').textContent = label;
     }
 
     show(lens, level);
     show($('#bossDetail'), boss ? 1 : 0);
+    show($('#macroView'), boss ? 1 : 0);
     show($('#pcbDetail'), board ? 1 : 0);
     const cx = 953 + 130 * (1 - level), cy = 224 - 62 * (1 - level);
     const ax = left + x * scale, ay = top + y * scale;
-    const margin = (boss ? 46 : 37) * scale / Math.hypot(cx - ax, cy - ay);
+    const margin = 37 * scale / Math.hypot(cx - ax, cy - ay);
     attr($('#lensLink'), 'd', `M${ax+(cx-ax)*margin} ${ay+(cy-ay)*margin} L${cx} ${cy}`);
     attr($('#lensMount'), 'transform', `translate(${cx} ${cy}) scale(${.55+.45*level})`);
     attr($('#lensArc'), 'transform', `rotate(${-150 + 85*level + (board ? 84*phase(55.84,57.96,secs) : 0)})`);
@@ -271,7 +280,7 @@ export function enableIntro(hero, en, openLeadForm) {
       $('#statusTag').hidden = step === 0;
       $('#statusTag').textContent = step === 0 ? '' : label;
       title.classList.toggle('tight', step >= 2);
-      $('#talk').firstChild.textContent = step === 6 ? en ? "Discuss savings " : 'Ersparnis besprechen ' : step === 7 || step === 8 ? en ? "Compare M4 and M5 " : 'M4 und M5 vergleichen ' : step === 9 ? en ? "Check clearance " : 'Abstand zur Dichtnut ' : step >= 10 && step <= 12 ? en ? "Trace change " : 'Änderung verfolgen ' : step === 13 ? en ? "Request a call " : 'Erstgespräch anfragen ' : en ? "Free consultation " : 'Erstgespräch ';
+      $('#talk').firstChild.textContent = step === 6 ? en ? "Discuss savings " : 'Ersparnis besprechen ' : step === 7 || step === 8 ? en ? "Compare sizes " : 'Schrauben vergleichen ' : step === 9 ? en ? "Check clearance " : 'Abstand zur Dichtnut ' : step >= 10 && step <= 12 ? en ? "Trace change " : 'Änderung verfolgen ' : step === 13 ? en ? "Request a call " : 'Erstgespräch anfragen ' : en ? "Free consultation " : 'Erstgespräch ';
       $('#talk').setAttribute('aria-haspopup', step === 7 || step === 8 ? 'false' : 'dialog');
       $('#toWerk').hidden = step >= 10;
       $('#to-costs').hidden = step !== 6;
@@ -321,7 +330,7 @@ export function enableIntro(hero, en, openLeadForm) {
     }
     const preview = step === 9 && cursor >= 262;
     if (!imagesLinked && (step === 8 || step === 9)) {
-      for (const el of $$('#werkBild image[data-src]')) {
+      for (const el of $$('#werkBild image[data-src], #macroView image[data-src]')) {
         el.setAttribute('href', el.getAttribute('data-src'));
         el.removeAttribute('data-src');
       }
@@ -330,7 +339,7 @@ export function enableIntro(hero, en, openLeadForm) {
     show($('#geh'), mech || preview ? 0 : phase(33.88, 34.35, secs));
     show($('#werkBild'), preview ? 1 : 0);
     if (step === 9 && !touched) {
-      const index = cursor >= 294 ? 1 : 0;
+      const index = cursor >= 294 && cursor < 351 ? 1 : 0;
       if (rule !== profiles[index]) setProfile(index);
     }
     show($('#pcb'), mech ? 1 : 0);
@@ -590,58 +599,61 @@ export function enableIntro(hero, en, openLeadForm) {
     draw(0);
     halt();
   }
-  const profiles = [{
-    key: 'A',
-    mat: en ? "PA66-GF30 · Anthracite" : 'PA66-GF30 · Anthrazit',
-    thread: 'M4',
-    diam: 1220,
-    min: 50,
-    tol: 10,
-    point: [537, 502]
-  }, {
-    key: 'B',
-    mat: en ? "PBT-GF30 · Grey" : 'PBT-GF30 · Grau',
-    thread: 'M5',
-    diam: 1400,
-    min: 80,
-    tol: 15,
-    point: [541, 496]
-  }];
+  // Dimensions in hundredths of a millimetre. The clearance is an illustrative
+  // customer requirement, independent of the fastener manufacturer's guidance.
+  const groove = 3640, axis = 2750, required = 500, tolerance = 10;
+  const bossPoint = pcbPoints[0].slice(8, 10);
+  const profiles = [30, 40].map((size, index) => {
+    const diam = size * 20;
+    return {
+      key: index ? 'B' : 'A', size, diam,
+      pilot: size * 8,
+      nominal: groove - axis - diam / 2
+    };
+  });
   let rule = profiles[0];
   const mm = x => (x / 100).toFixed(2).replace('.', en ? '.' : ',') + ' mm';
   const val = (id, text) => $('#' + id).textContent = text;
   function shiftModel() {
     const offset = Number($('#wgShift').value),
-      nom = rule.min + rule.tol * 2 - offset,
-      near = nom - rule.tol * 2,
-      x = 440 - nom * 145;
+      nom = rule.nominal - offset,
+      near = nom - tolerance * 2,
+      x = 440 - nom * .60;
     const state = offset === 0 ? en ? "Initial position" : 'Ausgangslage' : (offset > 0 ? '+' : '−') + mm(Math.abs(offset));
     $('#wgShift').setAttribute('aria-valuetext', state);
     val('wgOffset', state);
     $('#wgMove').setAttribute('transform', 'translate(' + x + ' 0)');
     $('#wgDistance').setAttribute('d', 'M' + x + ' 184H440');
-    val('wgNominal', nom >= 0 ? (en ? "Nominal gap " : 'Nennabstand ') + mm(nom) : (en ? "Overlap " : 'Überdeckung ') + mm(-nom));
-    val('wgFeedback', near < 0 ? (en ? "Worst-case overlap of " : 'Im ungünstigsten Fall überlappen sich die Konturen um ') + mm(-near) + '.' : near === 0 ? en ? "In the worst case the edges touch." : 'Im ungünstigsten Fall berühren sich die Konturen.' : (en ? "Minimum gap " : 'Kleinster Abstand ') + mm(near) + '. ' + (near < rule.min ? (en ? "Short by " : 'Es fehlen ') + mm(rule.min - near) + (en ? " against the requirement." : ' bis zur Vorgabe.') : en ? "The design meets the rule." : 'Die Vorgabe ist eingehalten.'));
+    val('wgNominal', (en ? 'Nominal gap ' : 'Nennabstand ') + mm(nom));
+    const delta = near - required;
+    val('wgFeedback', (en ? 'Minimum gap ' : 'Kleinster Abstand ') + mm(near) + '. ' +
+      (delta < 0 ? (en ? 'Short by ' : 'Zur Vorgabe fehlen ') + mm(-delta) + '.' :
+       en ? 'The design meets the rule.' : 'Die Vorgabe ist eingehalten.'));
   }
   function setProfile(index) {
     rule = profiles[index];
-    let nominal = rule.min + 2 * rule.tol;
-    const centre = 3640 - rule.diam / 2 - nominal;
+    const near = rule.nominal - 2 * tolerance;
     profiles.forEach((v, i) => {
       $('#regel' + v.key).setAttribute('aria-pressed', String(i === index));
       $('#modell' + v.key).setAttribute('opacity', i === index ? '1' : '0');
+      $('#macro' + v.key).setAttribute('opacity', i === index ? '1' : '0');
     });
-    val('wgMat', rule.mat);
-    val('wgBolt', '6 × ' + rule.thread);
+    val('wgBolt', '6 × DELTA PT® ' + rule.size + ' · Ø ' + rule.size / 10 + ' mm');
     val('wgDia', mm(rule.diam));
-    val('wgMin', mm(rule.min));
-    val('wgTol', '±' + mm(rule.tol));
-    val('wgThread', rule.thread + (en ? " · Boss Ø " : ' · Dom Ø ') + mm(rule.diam));
-    $('#domRing').setAttribute('transform', 'translate(' + rule.point.join(' ') + ')');
+    val('wgPilot', mm(rule.pilot));
+    val('wgMin', mm(required));
+    val('wgTol', '±' + mm(tolerance));
+    val('wgThread', 'PT ' + rule.size + (en ? ' · Boss Ø ' : ' · Dom Ø ') + rule.diam / 100 + ' mm');
+    $('#domRing').setAttribute('transform', 'translate(' + bossPoint.join(' ') + ')');
     if (step === 9) inspectPart(p * 66);
-    val('wgResult', rule.mat.split(' · ')[0] + (en ? " · Boss axis " : ' · Domachse ') + mm(centre) + (en ? " from centre" : ' ab Mitte'));
-    val('wgMeasure', mm(nominal) + (en ? " nominal gap" : ' Nennabstand'));
-    val('wgExplain', en ? 'In the worst case each edge shifts towards the other by ' + mm(rule.tol) + '. Add ' + mm(2 * rule.tol) + ' to the required ' + mm(rule.min) + '. Subtract the nominal gap of ' + mm(nominal) + ' and boss radius of ' + mm(rule.diam / 2) + ' from the 36.40 mm groove position to get ' + mm(centre) + '.' : 'Im ungünstigsten Fall verschiebt sich jede der beiden Kanten um ' + mm(rule.tol) + ' zur anderen hin. Zum Mindestabstand von ' + mm(rule.min) + ' kommen daher ' + mm(2 * rule.tol) + ' hinzu. Die Nutkante liegt 36,40 mm von der Mitte entfernt. Abzüglich ' + mm(nominal) + ' und ' + mm(rule.diam / 2) + ' Domradius ergibt sich das Achsmaß von ' + mm(centre) + '.');
+    val('wgResult', mm(near) + (near < required
+      ? (en ? ' · Short by ' : ' · Es fehlen ') + mm(required - near)
+      : (en ? ' · Clearance OK' : ' · Abstand passt')));
+    val('wgMeasure', mm(rule.nominal) + (en ? ' nominal gap' : ' Nennabstand'));
+    const formula = mm(groove - axis) + ' − ' + mm(rule.diam / 2) + ' = ' + mm(rule.nominal);
+    val('wgExplain', en
+      ? 'From the screw axis to the groove edge, less the boss radius. ' + formula + '. Allow ' + mm(2 * tolerance) + ' for both edge tolerances.'
+      : 'Vom Abstand zwischen Schraubachse und Nutkante ziehen wir den Domradius ab. ' + formula + '. Im Grenzfall kommen sich die Kanten um weitere ' + mm(2 * tolerance) + ' näher.');
     $('#wgShift').value = '0';
     shiftModel();
   }
@@ -745,7 +757,21 @@ export function enableIntro(hero, en, openLeadForm) {
   listen(still, 'change', resize);
   listen(wide, 'change', resize);
   listen(window, 'pageshow', resize);
+  // Share the two technical details without changing the normal home page
+  // or interfering with the page's section links and scroll navigation.
+  function openDetailLink() {
+    const hash = window.location?.hash;
+    const target = hash === '#schraubdom' ? 9 : hash === '#hall-sensor' ? 11 : -1;
+    if (target < 0) return;
+    halt();
+    touched = false;
+    if (!desktop()) window.scrollTo(0, 0);
+    place(chapters[target][0]);
+    focusChapter(target);
+  }
+  listen(window, 'hashchange', openDetailLink);
   resize();
+  openDetailLink();
   return () => {
     disposed = true;
     halt();

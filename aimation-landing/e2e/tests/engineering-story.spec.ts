@@ -23,6 +23,16 @@ for (const en of [false, true]) {
       await expect(page.locator('#to-costs')).toBeHidden();
     });
 
+    test('Direktlinks zeigen Schraubdom und Hall-Schalter', async ({ page }) => {
+      const base = en ? '/en' : '/';
+      await page.goto(base + '#schraubdom');
+      await expect(page.locator('#regelA')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#macroView')).toHaveAttribute('opacity', '1.000');
+      await page.goto(base + '#hall-sensor');
+      await expect(page.locator('#pcbLabel')).toContainText('Hall');
+      await expect(page.locator('#magnetGuide')).toHaveAttribute('opacity', '1.000');
+    });
+
     test('14 Kapitel, Gehäuse, Werksnorm und A17', async ({ page }) => {
       const steps = page.locator('#w01intro .flow button');
       await expect(steps).toHaveCount(14);
@@ -93,11 +103,28 @@ for (const en of [false, true]) {
           await expect(page.locator('#lens')).toHaveAttribute('opacity', '1.000');
           await expect(page.locator('#bossDetail')).toHaveAttribute('opacity', '1.000');
           await page.locator('#regelB').click();
-          await expect(page.locator('#inspection')).toHaveAttribute('transform', /translate\(-541 -496\)/);
+          await expect(page.locator('#inspection')).toHaveAttribute('transform', /translate\(-555\.58 -495\.71\)/);
           await expect(page.locator('#modellB')).toHaveAttribute('opacity', '1');
+          await expect(page.locator('#macroB')).toHaveAttribute('opacity', '1');
+          await expect(page.locator('#macroB')).toHaveAttribute('href', /engineering.*webp/);
+          await expect(page.locator('#wgResult')).toContainText(en ? 'Short by 0.30 mm' : 'Es fehlen 0,30 mm');
+          await page.locator('#talk').click();
+          await expect(page.locator('#wgBolt')).toContainText('DELTA PT® 40');
+          await expect(page.locator('#wgPilot')).toHaveText(en ? '3.20 mm' : '3,20 mm');
+          await expect(page.locator('#wgDia')).toHaveText(en ? '8.00 mm' : '8,00 mm');
+          await expect(page.locator('#wgMeasure')).toContainText(en ? '4.90 mm' : '4,90 mm');
+          for (let k = 0; k < 6; k++) await page.locator('#wgShift').press('ArrowLeft');
+          await expect(page.locator('#wgFeedback')).toContainText(en ? 'meets the rule' : 'Vorgabe ist eingehalten');
+          await page.locator('#wgDefault').click();
+          await expect(page.locator('#wgFeedback')).toContainText(en ? 'Short by 0.30 mm' : 'fehlen 0,30 mm');
+          await page.keyboard.press('Escape');
           await page.locator('#regelA').click();
-          await expect(page.locator('#inspection')).toHaveAttribute('transform', /translate\(-537 -502\)/);
+          await expect(page.locator('#wgResult')).toContainText(en ? '5.70 mm' : '5,70 mm');
+          await expect(page.locator('#wgBolt')).toContainText('DELTA PT® 30');
+          await expect(page.locator('#wgPilot')).toHaveText(en ? '2.40 mm' : '2,40 mm');
+          await expect(page.locator('#inspection')).toHaveAttribute('transform', /translate\(-555\.58 -495\.71\)/);
           await expect(page.locator('#modellA')).toHaveAttribute('opacity', '1');
+          await expect(page.locator('#macroA')).toHaveAttribute('opacity', '1');
         }
         if (i === 11 || i === 12) {
           await expect(page.locator('#lens')).toHaveAttribute('opacity', '1.000');
@@ -112,6 +139,9 @@ for (const en of [false, true]) {
           await expect(page.locator('#reqLine')).toContainText(en ? 'opens' : 'öffnet');
           await page.locator('#v2').click();
           await expect(page.locator('#reqLine')).toContainText(en ? 'report' : 'meldet');
+          await expect(page.locator('#aSys')).toContainText(en ? 'output shaft' : 'Abtriebswelle');
+          await expect(page.locator('#signal')).toContainText(en ? 'Hall switch' : 'Hall-Schalter');
+          await expect(page.locator('#aTest')).toContainText(en ? 'flap angle' : 'Klappenwinkel');
           await page.keyboard.press('Escape');
         }
       }
