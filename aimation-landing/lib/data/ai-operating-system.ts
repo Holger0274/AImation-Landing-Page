@@ -4,8 +4,8 @@ export const AI_OS_PATH = '/ki-betriebssystem';
 export const AI_OS_COPY = {
   de: {
     label: 'KI-Betriebssystem',
-    metaTitle: 'KI-Betriebssystem für Unternehmen: Daten, Agenten & Apps | AImation',
-    description: 'SharePoint, Dateiserver und Unternehmenswissen verbinden. AImation baut die Datenbasis für Chatbots, KI-Agenten, Dashboards und eigene Anwendungen im Mittelstand.',
+    metaTitle: 'KI-Betriebssystem für Unternehmen | Beispiel | AImation',
+    description: 'Was ist ein KI-Betriebssystem? Am Beispiel einer Bauteiländerung sehen Sie, wie sich Lastenheft, Prüfbericht und Änderungsauftrag zuordnen lassen.',
     title: 'KI-Betriebssystem für Ihr Unternehmen.', accent: 'Eine gemeinsame Datenbasis.',
     intro: 'Das Lastenheft liegt in SharePoint, der Prüfbericht auf dem Dateiserver, der Projektstatus in einer Datenbank. Wir verbinden die benötigten Quellen und bereiten ihre Inhalte für Chatbots, Agenten, Dashboards und eigene Anwendungen auf.',
     cta: 'Kostenloses Erstgespräch vereinbaren',
@@ -74,8 +74,8 @@ export const AI_OS_COPY = {
   },
   en: {
     label: 'AI operating system',
-    metaTitle: 'AI operating system for business: data, agents & apps | AImation',
-    description: 'Connect SharePoint, file servers and company knowledge. AImation builds a shared data foundation for chatbots, AI agents, dashboards and engineering applications.',
+    metaTitle: 'AI operating system for business | Example | AImation',
+    description: 'What is an AI operating system? A design change shows how to link a specification in SharePoint to a test report and a change request.',
     title: 'An AI operating system for your business.', accent: 'One shared data foundation.',
     intro: 'The specification is in SharePoint, the test report on a file server and the project status in a database. We connect the sources you need and prepare their content for chatbots, agents, dashboards and custom applications.',
     cta: 'Request a free initial call',

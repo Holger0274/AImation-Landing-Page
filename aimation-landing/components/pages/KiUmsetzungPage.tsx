@@ -84,7 +84,7 @@ export default function KiUmsetzungPage() {
             <span className="text-ink font-medium">KI-Automatisierung für den Mittelstand</span>
           </nav>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#f90093] text-magenta-light text-xs font-heading font-semibold mb-6">
-            Säule 3: Umsetzung
+            Anwendungsbeispiele aus der Entwicklung
           </div>
           <motion.h1
             initial={false}
@@ -93,8 +93,7 @@ export default function KiUmsetzungPage() {
             className="font-heading font-bold text-ink mb-6 leading-tight"
             style={{ fontSize: 'clamp(1.75rem, 5vw, 3rem)' }}
           >
-            KI-Automatisierung für den Mittelstand:{' '}
-            <span className="text-magenta-light">Lösungen, die morgen funktionieren</span>
+            KI-Automatisierung für den <span className="text-magenta-light">Mittelstand</span>
           </motion.h1>
           <motion.p
             initial={false}
@@ -103,8 +102,9 @@ export default function KiUmsetzungPage() {
             className="text-muted font-inter leading-relaxed mb-8"
             style={{ fontSize: 'clamp(1rem, 2.5vw, 1.125rem)' }}
           >
-            Von einfachen Workflows bis zu KI-Agenten, die eigenständig recherchieren, entscheiden und handeln.
-            Wir bauen Lösungen, die in Ihrer IT-Umgebung laufen – nicht nur auf Demo-Slides.
+            Im Projektreview fällt eine Entscheidung. Wer übernimmt die Aufgabe und bis wann?
+            Ein KI-Agent kann den Beschluss im Transkript finden und eine Aufgabe vorbereiten.
+            Fehlt der Termin, bleibt das Feld offen. Die Projektleitung prüft den Entwurf vor der Übergabe.
           </motion.p>
           <motion.div
             initial={false}
@@ -126,6 +126,20 @@ export default function KiUmsetzungPage() {
               Use Cases ansehen
             </Link>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="px-4 pb-12">
+        <div className="max-w-4xl mx-auto border-t border-line pt-8">
+          <h2 className="text-2xl mb-4">Welche Schritte lassen sich automatisieren?</h2>
+          <p className="text-muted leading-relaxed">
+            Im <Link href="/use-cases/meeting-transkript-analyse" className="underline underline-offset-4">Meeting-Protokoll</Link>{' '}
+            braucht jede Aufgabe eine Fundstelle. Bei der{' '}
+            <Link href="/blog/prozessdokumentation-ki-transkript" className="underline underline-offset-4">Prozessdokumentation aus einem Gespräch</Link>{' '}
+            zählen zusätzlich die Ausnahmen im Ablauf. Beim{' '}
+            <Link href="/use-cases/technologie-scouting" className="underline underline-offset-4">Technologie-Scouting</Link>{' '}
+            legt Ihr Team fest, welche Quellen der Agent auswerten darf.
+          </p>
         </div>
       </section>
 

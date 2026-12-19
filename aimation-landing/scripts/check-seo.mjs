@@ -22,6 +22,8 @@ const sitemap = await get('/sitemap.xml');
 assert.equal(sitemap.response.status, 200, 'sitemap status');
 const entries = [...sitemap.html.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({
   loc: m[1].match(/<loc>(.*?)<\/loc>/)?.[1],
+  lastmod: m[1].match(/<lastmod>(.*?)<\/lastmod>/)?.[1],
+  images: [...m[1].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map((match) => match[1]),
   alternates: [...m[1].matchAll(/<xhtml:link\b[^>]*>/g)].map((m) => attrs(m[0])),
 }));
 const paths = entries.map((e) => normalize(e.loc));
@@ -40,6 +42,12 @@ for (const entry of entries) {
   assert(!/buzzword[-\s]*bingo/i.test(documentHtml), `${pathname}: removed footer slogan returned`);
   const titles = [...documentHtml.matchAll(/<title>([\s\S]*?)<\/title>/g)];
   assert.equal(titles.length, 1, `${pathname}: document title count`);
+  const markup = html.replace(/<script\b[\s\S]*?<\/script>/g, '');
+  assert.equal([...markup.matchAll(/<h1\b/g)].length, 1, `${pathname}: primary heading count`);
+  for (const src of entry.images) {
+    const original = new URL(src).pathname;
+    assert(markup.includes(original) || markup.includes(encodeURIComponent(original)), `${pathname}: missing sitemap image ${src}`);
+  }
   const links = [...html.matchAll(/<link\b[^>]*>/g)].map((m) => attrs(m[0]));
   const canonical = links.filter((link) => link.rel === 'canonical');
   assert.equal(canonical.length, 1, `${pathname}: canonical count`);
@@ -51,25 +59,87 @@ for (const entry of entries) {
   const meta = [...html.matchAll(/<meta\b[^>]*>/g)].map((m) => attrs(m[0]));
   assert(meta.some((m) => m.name === 'description' && m.content?.length > 30), `${pathname}: description`);
   assert(!meta.some((m) => ['robots', 'googlebot'].includes(m.name) && /noindex/.test(m.content)), `${pathname}: noindex`);
+  assert(meta.some(m => m.name === 'googlebot' && m.content.includes('max-image-preview:large')), `${pathname}: large image previews`);
+  const ogImage = meta.find(m => m.property === 'og:image')?.content;
+  assert(ogImage?.startsWith('https://'), `${pathname}: missing absolute OG image`);
+  assert.equal(meta.find(m => m.name === 'twitter:image')?.content, ogImage, `${pathname}: inconsistent link previews`);
   const hreflangs = links.filter((l) => l.rel === 'alternate' && l.hrefLang || l.rel === 'alternate' && l.hreflang);
   for (const link of hreflangs) assert(paths.includes(normalize(link.href)), `${pathname}: unavailable alternate ${link.href}`);
-  if (!entry.alternates.length) assert.equal(hreflangs.length, 0, `${pathname}: inherited false alternate`);
+  assert.equal(hreflangs.length, entry.alternates.length, `${pathname}: alternate count`);
   for (const alternate of entry.alternates) {
     assert(paths.includes(normalize(alternate.href)), `${pathname}: sitemap alternate absent`);
-    assert(hreflangs.some((h) => normalize(h.href) === normalize(alternate.href)), `${pathname}: HTML/sitemap alternate mismatch`);
+    assert(hreflangs.some(h => (h.hrefLang || h.hreflang) === alternate.hreflang && new URL(h.href).href === new URL(alternate.href).href), `${pathname}: HTML/sitemap alternate mismatch`);
+    const target = entries.find(e => e.loc === alternate.href);
+    assert(target?.alternates.some(a => a.href === entry.loc && a.hreflang === lang), `${pathname}: missing return link from ${alternate.href}`);
   }
   const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   for (const schema of schemas) {
+    if (schema['@type'] === 'Dataset') {
+      const distribution = schema.distribution;
+      assert.equal(distribution.encodingFormat, 'application/json');
+      assert(markup.includes(`href="${new URL(distribution.contentUrl).pathname}"`), `${pathname}: missing dataset download`);
+    }
     if (schema['@type'] === 'Organization' && schema.foundingDate) assert.equal(schema.foundingDate, '2026-02', `${pathname}: inconsistent founding date`);
     if (schema['@type'] === 'Person') assert(!schema.award?.includes('LinkedIn'), 'followers are not an award');
     if (schema['@type'] === 'Organization' || (Array.isArray(schema['@type']) && schema['@type'].includes('LocalBusiness'))) {
       assert(!schema.sameAs?.some(url => url.includes('/in/holgerpeschke')), `${pathname}: company must not be equated with its founder`);
     }
   }
-  rendered.set(pathname, { html, links, meta, schemas, title: titles[0][1] });
+  if (entry.lastmod) {
+    assert.match(entry.lastmod, /^\d{4}-\d{2}-\d{2}$/, `${pathname}: lastmod format`);
+    assert.equal(new Date(entry.lastmod).toISOString().slice(0, 10), entry.lastmod, `${pathname}: invalid calendar date`);
+    const article = schemas.find(s => s['@type'] === 'BlogPosting');
+    if (article) {
+      assert.equal(article.dateModified, entry.lastmod, `${pathname}: schema and sitemap disagree`);
+      assert(article.datePublished <= entry.lastmod, `${pathname}: revision before publication`);
+      assert.equal(meta.find(m => m.property === 'article:modified_time')?.content, entry.lastmod, `${pathname}: incorrect social date`);
+      assert(markup.includes(`dateTime="${entry.lastmod}"`) || markup.includes(`datetime="${entry.lastmod}"`), `${pathname}: missing visible date`);
+    }
+  }
+  // Only follow actual links in the initial document. Script data and hreflang are not navigation.
+  const destinations = new Set();
+  for (const [tag] of markup.matchAll(/<a\b[^>]*>/gi)) {
+    const { href, rel } = attrs(tag);
+    if (!href || /\bnofollow\b/i.test(rel || '')) continue;
+    const target = new URL(href, entry.loc);
+    if (target.origin === new URL(entry.loc).origin) destinations.add(target.pathname);
+  }
+  rendered.set(pathname, { html, links, meta, schemas, destinations, title: titles[0][1] });
   console.log(`OK ${pathname}`);
 }
+const distances = new Map([['/', 0]]);
+for (const [from, distance] of distances) {
+  for (const target of rendered.get(from).destinations) {
+    if (rendered.has(target) && !distances.has(target)) distances.set(target, distance + 1);
+  }
+}
+assert.deepEqual(paths.filter(route => !distances.has(route)), [], 'sitemap pages unreachable from home');
+const priorityPages = [
+  '/ki-anwendungsfaelle', '/entwicklungswerkstatt', '/ki-elektrik', '/ai2cad/zeichnung-zu-baugruppe',
+  '/blog/ki-cnc-drehprogramm-cad-cam', '/blog/cad-baugruppe-ki-montierbarkeit-pruefen',
+  '/blog/technische-zeichnung-ki-masse-pruefen', '/blog/ki-projekte-priorisierung-rice',
+  '/blog/bewertungsmethoden-ki-projekte',
+];
+for (const target of priorityPages) assert(distances.get(target) <= 2, `${target}: more than two links from home`);
+for (const target of ['/checklisten/zeichnungspruefung', '/en/checklisten/zeichnungspruefung',
+  '/blog/ki-projekte-priorisierung-rice', '/blog/bewertungsmethoden-ki-projekte', '/blog/ki-schaltplan-erstellen-pruefen']) {
+  assert(entries.find(e => normalize(e.loc) === target)?.lastmod, `${target}: missing editorial date`);
+}
+console.log(`Reachable: ${distances.size}/${paths.length}. Max. depth: ${Math.max(...distances.values())}. Priority pages: ${priorityPages.length} within two links.`);
+assert.equal(new Set([...rendered.values()].map(p => p.title)).size, paths.length, 'duplicate document title');
+assert.equal(new Set([...rendered.values()].map(p => p.meta.find(m => m.name === 'description').content)).size, paths.length, 'duplicate description');
+for (const slug of ['ki-cad-modell-zeichnung-deterministisch-pruefen', 'ki-schaltplan-regelwerk-projektpruefung']) {
+  assert(rendered.get('/blog/' + slug)?.schemas.some(s => s['@type'] === 'Dataset'), `${slug}: missing dataset`);
+}
 for (const locale of ['', '/en']) {
+  const review = locale + '/checklisten/zeichnungspruefung';
+  const sheet = rendered.get(review).html;
+  const fields = [...sheet.matchAll(/<select\b[^>]*id="(review-\d+)"/g)].map(m => m[1]);
+  assert.equal(new Set(fields).size, 12, `${review}: review fields`);
+  for (const id of fields) assert(sheet.includes(`for="${id}"`), `${review}: missing label for ${id}`);
+  for (const route of [locale || '/', locale + '/ai2cad/technische-zeichnung']) {
+    assert(rendered.get(route).html.includes(`href="${review}"`), `${route}: missing link to drawing review`);
+  }
   const company = rendered.get(`${locale}/facts/aimation`);
   const founder = rendered.get(`${locale}/facts/holger-peschke`);
   assert(company.schemas.some(schema => schema['@type'] === 'AboutPage' && schema.mainEntity?.['@id']?.endsWith('/#organization')), 'company facts: missing entity-page relationship');
@@ -175,6 +245,12 @@ assert.match(meetingsVisible, /menschlichen Freigabe/, 'meetings page: human app
 assert(!/80% davon gehen verloren|bevor der Raum leer ist|Zeitersparnis gegenüber/.test(meetingsVisible), 'meetings page: unsupported guarantee');
 for (const [from, targets] of [
   ['/', ['/ki-produktentwicklung', '/use-cases/projektsteuerung-entwicklung']],
+  ['/ki-agenten-unternehmen', ['/ai2cad/fem-nachweis#ai2cae', '/ai2cad/zeichnung-zu-baugruppe#video', '/wirtschaftlichkeit#zeitpotenzial']],
+  ['/ki-beratung-kmu', ['/blog/bewertungsmethoden-ki-projekte', '/blog/ki-projekte-priorisierung-rice']],
+  ['/blog/ki-projekte-priorisierung-rice', ['/blog/bewertungsmethoden-ki-projekte#archivprobe']],
+  ['/blog/bewertungsmethoden-ki-projekte', ['/blog/ki-projekte-priorisierung-rice#zeichnungsarchiv', '/checklisten/zeichnungspruefung']],
+  ['/blog/ki-schaltplan-erstellen-pruefen', ['/ki-elektrik/schaltplan-motorabgang?t=70#video']],
+  ['/ai2cad/fem-nachweis', ['/zusammenarbeit#pilot']],
   ['/ki-schulungen-mittelstand', ['/schulungen/microsoft-365-copilot']],
   ['/use-cases', ['/use-cases/variantenmanagement', '/use-cases/skillmatrix-entwicklung', '/use-cases/projektsteuerung-entwicklung', '/use-cases/technologie-scouting', '/use-cases/meeting-transkript-analyse']],
 ]) for (const target of targets) assert(rendered.get(from).html.includes(`href="${target}"`), `${from}: missing contextual link to ${target}`);

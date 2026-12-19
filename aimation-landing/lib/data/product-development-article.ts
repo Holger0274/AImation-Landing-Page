@@ -11,7 +11,7 @@ export const PRODUCT_DEVELOPMENT_ARTICLE: JourneyArticle = {
   title: 'KI in der Produktentwicklung: Was sich zwischen Lastenheft, CAD und Fertigung verändert',
   shortTitle: 'KI zwischen Lastenheft, CAD und Fertigung',
   tag: 'Engineering-Perspektive',
-  description: 'Wo hilft KI in der technischen Produktentwicklung? Holger Peschke ordnet Lastenheft, Entwicklungswissen, CAD, CNC und Elektrik ein. Mit Videos und Entwicklungskette.',
+  description: 'Vom Lastenheft zur Fertigung. Holger Peschke zeigt in Videos, wo KI bei CAD, CNC und Elektroplanung hilft und wie die Entwicklungsschritte zusammenhängen.',
   lead: 'Ein Lastenheft beschreibt den Auftrag. Die Konstruktion braucht dazu belastbare Vorgaben, die Fertigung einen nachvollziehbaren Stand. Dazwischen liegen Rückfragen, Zeichnungen und Entscheidungen. Genau diese Übergaben interessieren mich beim Einsatz von KI. Nach 20 Jahren Automobilentwicklung und der Führung von Teams schaue ich auf die Arbeit, die am Ende tatsächlich erledigt werden muss.',
   answer: 'KI kann in der technischen Produktentwicklung dabei helfen, Anforderungen zu strukturieren, Wissen aus Quellen aufzubereiten und Arbeitsschritte in CAD, CAM oder der Schaltplanerstellung vorzubereiten. Ihr Nutzen hängt davon ab, ob das Team mit den Ergebnissen weiterarbeiten kann und wie viel Prüfung und Nacharbeit erforderlich sind. Technische Entscheidungen und Freigaben bleiben fachliche Aufgaben.',
   visualTitle: 'Folgen Sie einer Aufgabe durch die Entwicklung',

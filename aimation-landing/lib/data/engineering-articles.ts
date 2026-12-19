@@ -376,7 +376,7 @@ export const ENGINEERING_ARTICLES: EngineeringArticle[] = [
     "title": "KI im Änderungsmanagement: Welche Folgen hat diese Bauteiländerung?",
     "shortTitle": "Folgen technischer Änderungen prüfen",
     "tag": "Änderungsmanagement",
-    "description": "KI im technischen Änderungsmanagement: Beziehungen zwischen Zeichnung, Stückliste und Prüfbericht nachvollziehen. Mit interaktiver Auswirkungsanalyse als Beispiel.",
+    "description": "KI im Änderungsmanagement. Prüfen Sie im interaktiven Beispiel, welche Folgen eine Änderung für Zeichnung, Stückliste und Prüfbericht hat.",
     "lead": "Der Bohrungsabstand einer Halterung soll geändert werden. Im CAD ist das schnell eingetragen. Ob die Gegenplatte noch passt, die Prüflehre angepasst werden muss und der vorhandene Nachweis noch gilt, steht in anderen Unterlagen.",
     "answer": "KI kann Änderungsanträge strukturieren, relevante Unterlagen suchen und mögliche Auswirkungen als Prüfliste vorbereiten. Verlässliche Beziehungen und Versionsstände müssen aus den vorhandenen Systemen kommen. Die Fachbereiche bewerten die Folgen und geben die Änderung frei.",
     "visualTitle": "Eine Änderung und ihre möglichen Auswirkungen",

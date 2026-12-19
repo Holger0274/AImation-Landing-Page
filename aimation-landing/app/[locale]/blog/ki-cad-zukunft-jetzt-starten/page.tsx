@@ -1,5 +1,6 @@
 import BlogAuthor from '@/components/BlogAuthor';
-import type { Metadata } from 'next';
+import { blogMetadata } from '@/lib/seo/metadata';
+import { editorialImage } from '@/lib/seo/editorial-images';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ChevronRight } from 'lucide-react';
@@ -14,20 +15,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = {
-  title: { absolute: 'KI kennt keinen Halt: Warum CAD-Teams jetzt starten müssen | AImation' },
-  description: 'Claude Opus 4.7 verdreifacht die Bildauflösung, ein Kategoriesprung für Konstruktionsabteilungen. Warum Abwarten für CAD-Teams die teuerste Strategie ist.',
-  alternates: { canonical: `${siteUrl}/blog/ki-cad-zukunft-jetzt-starten` },
-  openGraph: {
-    title: 'KI kennt keinen Halt: Warum CAD-Teams jetzt starten müssen',
-    description: 'Claude Opus 4.7 verdreifacht die Bildauflösung. Ein Kategoriesprung für Konstruktionsabteilungen. Warum Abwarten die teuerste Strategie ist.',
-    url: `${siteUrl}/blog/ki-cad-zukunft-jetzt-starten`,
-    type: 'article',
-    locale: 'de_DE',
-    images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
-  },
-  robots: { index: true, follow: true },
-};
+const preview = `${siteUrl}${editorialImage('ki-cad-zukunft-jetzt-starten')}`;
+const published = '2026-04-19';
+export const metadata = blogMetadata(
+  'ki-cad-zukunft-jetzt-starten', 'KI im CAD testen | Einstieg für Konstruktionsteams | AImation',
+  'Wie Konstrukteure KI an technischen Zeichnungen testen können, wo die Bilderkennung an Grenzen stößt und welche Aufgaben beim CAD-Team bleiben.',
+  published, preview, 'KI unterstützt Entwurf und Recherche am Bauteil. Ein Ingenieur prüft und verantwortet das Ergebnis.',
+);
 
 export default async function KiCadZukunftPage({
   params,
@@ -46,7 +40,8 @@ export default async function KiCadZukunftPage({
       <BlogPostingSchema
         headline="KI kennt keinen Halt: warum wir bei CAD jetzt starten müssen, auch wenn es noch nicht ausgereift ist"
         description={metadata.description as string}
-        datePublished="2026-04-19"
+        datePublished={published}
+        image={preview}
         url="/blog/ki-cad-zukunft-jetzt-starten"
       />
       <FAQPageSchema faqs={FAQ_ITEMS} />

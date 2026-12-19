@@ -31,7 +31,11 @@ export function analyticsUrl(value: string, referrer = false): string {
     const campaign = new URLSearchParams();
     for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
       const label = url.searchParams.get(key);
-      if (label && /^[a-zA-Z0-9_-]{1,100}$/.test(label)) campaign.set(key, label);
+      // A dot is normally rejected. Keep known search sources without allowing
+      // arbitrary domains, emails or full URLs in campaign fields.
+      if (key === 'utm_source' && label && ['chatgpt.com', 'perplexity.ai', 'claude.ai', 'copilot.microsoft.com', 'gemini.google.com'].includes(label.toLowerCase())) {
+        campaign.set(key, label.toLowerCase());
+      } else if (label && /^[a-zA-Z0-9_-]{1,100}$/.test(label)) campaign.set(key, label);
     }
     return url.pathname + (campaign.size ? `?${campaign}` : '');
   } catch { return ''; }

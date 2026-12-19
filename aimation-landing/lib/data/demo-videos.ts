@@ -52,7 +52,7 @@ export const APPLICATION_DEMOS = [
     de: {
       topic: 'Wissen & Teams', status: 'Demo mit Beispieldaten',
       headline: 'Wissen sichtbar machen, bevor es fehlt.',
-      description: 'Welche Kompetenzen trägt das Team, und wo hängt Wissen an einzelnen Personen? Die Skillmatrix verbindet Teamübersicht, Wissensrisiken und den Abgleich mit künftigen Anforderungen.',
+      description: 'Welche Aufgaben hängen an einer einzigen Person? Das Video zeigt, wie die Skillmatrix vorhandene Kompetenzen mit künftigen Anforderungen abgleicht.',
       features: ['Kompetenzen nach Team und Standort überblicken', 'Wissenslücken und einzelne Wissensträger erkennen', 'Wissenstransfer und Schulung gezielt planen'],
       note: 'Mit KI entwickelt. Gezeigt wird das fiktive Unternehmen Musterwerk Mechatronik. Die Auswertungen unterstützen die Kompetenzplanung und sind keine Leistungsbewertung von Personen.',
       poster: 'Skillmatrix: Verteilung von Entwicklungskapazitäten zwischen Standorten und Produktlinien',
@@ -76,7 +76,7 @@ export const PLANT_VIDEO = {
     topic: 'Vom R&I-Schema zur Anlagenaufstellung in 3D', status: 'Planungsbeispiel',
     teaser: 'Sie sehen, wie sich die Aufstellung mit dem Platz in der Halle und der Lage der Anschlüsse ändert.',
     headline: 'Wo stehen die Pumpen in Ihrer Halle?',
-    description: 'Das R&I-Schema zeigt, wie Behälter, Pumpen und Leitungen verbunden sind. Im Film wird daraus ein schematisches 3D-Modell. Sie sehen eine mögliche Aufstellung, die Montagefolge und die Aufstellungszeichnung.',
+    description: 'Vom R&I-Schema zum 3D-Modell. Der Film zeigt eine mögliche Aufstellung von Behältern, Pumpen und Leitungen samt Montagefolge und Aufstellungszeichnung.',
     features: ['Aus dem Rohrleitungs- und Instrumentenfließschema entsteht ein Modell mit 73 Bauteilen. Die Stückliste gehört zum schematischen Aufbau.', 'Für die Beispielhalle stehen die Behälter erhöht. Die beiden Pumpen stehen nebeneinander, der Kühlwasseranschluss liegt an der Hallenwand.', 'Sechs Bauabschnitte zeigen die Montagefolge. In der Aufstellungszeichnung finden Sie Ansichten, Maße und Koordinaten.'],
     note: 'Die Hallenmaße im Film sind angenommen. Für Ihre Anlage geben Sie vor, wo Anschlüsse liegen, welche Wege für Bedienung und Wartung frei bleiben müssen und welche Planungsregeln bei Ihnen gelten. Ich baue diese Regeln in das CAD-System ein. So können Sie den Entwurf an den Bedingungen Ihres Standorts prüfen.',
     poster: 'Vom R&I-Schema zur beispielhaften Aufstellung der Anlage',
@@ -94,7 +94,7 @@ export const PLANT_VIDEO = {
     topic: 'From a P&ID to a 3D plant layout', status: 'Planning example',
     teaser: 'See how floor space and connection points shape the plant layout.',
     headline: 'Where would the pumps stand in your plant?',
-    description: 'A piping and instrumentation diagram (P&ID) shows how tanks, pumps and pipes connect. The film turns it into a schematic 3D model, then shows one possible layout, its assembly sequence and the layout drawing.',
+    description: 'From a piping and instrumentation diagram (P&ID) to a 3D model. See how tanks, pumps and pipes connect. Review the assembly sequence and layout drawing.',
     features: ['The schematic model contains 73 components. The bill of materials reflects this initial arrangement.', 'In the example layout, the tanks are elevated, the two pumps stand side by side and the cooling water connection is on the wall.', 'Six stages show the assembly sequence. The layout drawing gives views, dimensions and coordinates.'],
     note: 'The hall dimensions in the film are assumed. For your site, you specify the connection points, the access needed for operation and maintenance, and the design rules your team follows. I build those rules into the CAD system so you can check the layout against your site conditions.',
     poster: 'From a piping and instrumentation diagram to an example plant layout',
@@ -116,6 +116,7 @@ export const DEMO_VIDEOS = [
   ...APPLICATION_DEMOS.map(demo => ({
     ...demo, path: `/videos/${demo.id}`, related: DEMO_PATHS[demo.id],
     seconds: 90, duration: '1:30', width: 1920, height: 1080,
+    posterSize: { width: 1600, height: 900 },
     uploadDate: '2026-09-27',
   })),
   {
@@ -126,7 +127,7 @@ export const DEMO_VIDEOS = [
     de: {
       topic: 'KI-Anwendungsfälle in der Produktentwicklung', status: 'Katalog mit Anwendungsideen',
       headline: 'Den passenden Einstieg für Ihre Entwicklung finden.',
-      description: `Das Video führt durch ${LANDSCAPE_SNAPSHOT.cases} Anwendungsideen in ${LANDSCAPE_SNAPSHOT.areas} Bereichen der Produktentwicklung und angrenzender Aufgaben. Sie sehen den Katalog, eigene Werkzeuge und die Bewertung von Ideen.`,
+      description: `Das Video zeigt ${LANDSCAPE_SNAPSHOT.cases} Ideen in ${LANDSCAPE_SNAPSHOT.areas} Bereichen. Sehen Sie, wie Sie einen KI-Anwendungsfall für Ihre Entwicklung auswählen und bewerten.`,
       features: ['Anwendungsfälle entlang der Entwicklungsphasen erkunden', 'Eigene Werkzeuge aus der Entwicklung ansehen', 'Ideen für den eigenen Arbeitsablauf einordnen'],
       note: `Der Katalog enthält Anwendungsideen, keine ${LANDSCAPE_SNAPSHOT.cases} umgesetzten Kundenprojekte. Welche Aufgabe zu Ihrem Unternehmen passt, hängt von Ihren Daten, Abläufen und nötigen Prüfschritten ab.`,
       poster: `Development Landscape: ${LANDSCAPE_SNAPSHOT.cases} Anwendungsideen entlang der Entwicklungsphasen`,

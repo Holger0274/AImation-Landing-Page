@@ -1,9 +1,16 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import LeadFormModal from '@/components/LeadFormModal';
+import dynamic from 'next/dynamic';
 import { MotionConfig } from 'framer-motion';
 import { trackEvent } from '@/lib/analytics';
+
+// The dialog, validation and form library are only needed after a contact request.
+const LeadFormModal = dynamic(() => import('@/components/LeadFormModal'), {
+  loading: () => <div role="status" className="fixed inset-0 z-[100] grid place-items-center bg-ground/80" aria-busy="true">
+    <span className="motion-safe:animate-spin w-8 h-8 rounded-full border-2 border-line border-t-magenta" />
+  </div>,
+});
 
 interface LeadFormContextValue {
   openLeadForm: () => void;

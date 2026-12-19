@@ -25,5 +25,5 @@ export const COMPANY_FACTS = {
   foundingDate: '2026-02',
   foundingLabel: { de: 'Februar 2026', en: 'February 2026' },
   employeeRange: { de: '10 bis 1.000', en: '10 to 1,000' },
-  description: 'KI-Beratung, Schulung und Umsetzung für die technische Produktentwicklung im DACH-Mittelstand. Wissen sichern, Anfragen bearbeiten und Berichte vorbereiten.',
+  description: 'AImation aus Bamberg berät und schult Entwicklungsteams im Mittelstand. Holger Peschke zeigt an eigenen Versuchen, wie KI CAD-Modelle erstellt und Zeichnungen prüft.',
 } as const;

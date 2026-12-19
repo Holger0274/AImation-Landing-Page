@@ -1,5 +1,6 @@
 import { latestArticleDate } from '@/lib/data/latest-article';
 import { Link } from '@/i18n/navigation';
+import DirectLink from 'next/link';
 import Image from 'next/image';
 import { Linkedin, Mail } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -69,28 +70,28 @@ export default async function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <DirectLink
                   href="/ki-beratung-kmu"
                   className="text-gray-400 hover:text-white transition-colors text-sm"
                 >
                   {t('linkBeratung')}
-                </Link>
+                </DirectLink>
               </li>
               <li>
-                <Link
+                <DirectLink
                   href="/ki-automatisierung-mittelstand"
                   className="text-gray-400 hover:text-white transition-colors text-sm"
                 >
                   {t('linkUmsetzung')}
-                </Link>
+                </DirectLink>
               </li>
               <li>
-                <Link
+                <DirectLink
                   href="/ki-agenten-unternehmen"
                   className="text-gray-400 hover:text-white transition-colors text-sm"
                 >
                   {t('linkAgenten')}
-                </Link>
+                </DirectLink>
               </li>
             </ul>
           </div>

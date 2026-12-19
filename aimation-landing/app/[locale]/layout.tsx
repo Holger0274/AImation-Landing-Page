@@ -1,3 +1,5 @@
+import { ENGLISH_PATHS } from '@/lib/seo/locales';
+import TranslatedPaths from '@/components/ui/TranslatedPaths';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -81,9 +83,12 @@ export async function generateMetadata({
     },
 
     icons: {
-      icon: '/favicon.svg',
-      shortcut: '/favicon.svg',
-      apple: '/apple-touch-icon.png',
+      icon: [
+        { url: '/images/aimation-icon-192.png', sizes: '192x192', type: 'image/png' },
+        { url: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
+      ],
+      shortcut: '/images/aimation-icon-192.png',
+      apple: '/images/aimation-icon-192.png',
     },
 
     robots: {
@@ -147,9 +152,9 @@ export default async function LocaleLayout({
         {locale === 'de' ? 'Zum Hauptinhalt springen' : 'Skip to main content'}
       </a>
       <NextIntlClientProvider locale={locale} messages={messages}>
-        <LeadFormProvider>
-          {children}
-        </LeadFormProvider>
+        <TranslatedPaths paths={[...ENGLISH_PATHS]}>
+          <LeadFormProvider>{children}</LeadFormProvider>
+        </TranslatedPaths>
       </NextIntlClientProvider>
     </>
   );

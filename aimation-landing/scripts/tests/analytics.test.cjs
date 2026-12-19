@@ -52,3 +52,11 @@ test('production events are sent once by the helper', async () => {
   assert.equal(calls.length, 1);
   assert.equal(calls[0][0], 'contact-open');
 });
+
+test('known AI search source tags survive without admitting arbitrary domains', () => {
+  const { api } = setup();
+  assert.equal(api.analyticsUrl('/ai2cad?utm_source=chatgpt.com&utm_medium=referral&t=42#video'), '/ai2cad?utm_source=chatgpt.com&utm_medium=referral');
+  assert.equal(api.analyticsUrl('/?utm_source=chatgpt.com.example&utm_campaign=first.last'), '/');
+  assert.equal(api.analyticsUrl('/?utm_source=first.last%40example.com'), '/');
+  assert.equal(api.analyticsUrl('/?utm_source=Claude.AI'), '/?utm_source=claude.ai');
+});

@@ -33,19 +33,18 @@ export default function KiAgentenPage() {
 
           {/* H1 */}
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="font-heading font-bold text-ink mb-6 leading-tight"
             style={{ fontSize: 'clamp(1.75rem, 5vw, 3rem)' }}
           >
-            KI-Agenten für Unternehmen: Was sie können, was sie kosten,{' '}
-            <span className="text-magenta-light">ob Sie sie brauchen</span>
+            KI-Agenten für <span className="text-magenta-light">Unternehmen</span>
           </motion.h1>
 
           {/* Intro */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-muted font-inter leading-relaxed mb-8"
@@ -55,7 +54,7 @@ export default function KiAgentenPage() {
             Sobald die Konstruktion die Stückliste bestätigt, setzt er die 31 vorbereiteten Teile im CAD zusammen.
           </motion.p>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
             className="text-muted font-inter leading-relaxed mb-10"
@@ -68,7 +67,7 @@ export default function KiAgentenPage() {
 
           {/* CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
@@ -146,8 +145,7 @@ export default function KiAgentenPage() {
             <span className="text-magenta-light">KI-Nutzung</span>
           </h2>
           <p className="text-muted font-inter leading-relaxed mb-10" style={{ fontSize: 'clamp(0.9rem, 2.2vw, 1rem)' }}>
-            Nicht jedes Unternehmen braucht sofort KI-Agenten. Die meisten starten sinnvollerweise
-            auf einer niedrigeren Stufe und arbeiten sich hoch. Hier ist der Weg:
+            Für die Auswahl zählt, welche Entscheidungen Sie abgeben möchten. Eine Stückliste auslesen und eine Änderung im CAD ausführen sind zwei verschiedene Aufträge.
           </p>
 
           <div className="space-y-4">
@@ -249,76 +247,70 @@ export default function KiAgentenPage() {
       <section className="py-16 md:py-20 px-4 border-t border-line">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-heading font-bold text-ink mb-4" style={{ fontSize: 'clamp(1.375rem, 4vw, 2rem)' }}>
-            KI-Agenten im Engineering: Use Cases, die kein generischer Berater{' '}
-            <span className="text-magenta-light">kennt</span>
+            Fünf Aufgaben für KI-Agenten in der <span className="text-magenta-light">Entwicklung</span>
           </h2>
           <p className="text-muted font-inter leading-relaxed mb-10" style={{ fontSize: 'clamp(0.9rem, 2.2vw, 1rem)' }}>
-            Diese Use Cases kommen aus 20 Jahren Erfahrung in der Industrie. Nicht aus
-            KI-Marketing-Präsentationen.
+            Ein Agent braucht einen klaren Auftrag. Bei einer Zeichnung lässt sich prüfen, ob er das richtige Maß gefunden hat.
+            Bei einem Prüfbericht muss auch der Änderungsstand stimmen. Hier sehen Sie, wo der Agent auf Rückmeldung angewiesen ist.
           </p>
 
           <div className="space-y-6">
             {[
               {
-                title: 'Der Lessons-Learned-Agent',
-                status: 'PoC in Entwicklung',
-                statusColor: '#60AFFF',
-                problem: 'Ihr Unternehmen hat in den letzten 15 Jahren hunderte Projekte durchgeführt. Die Fehler und Lösungen stecken in Protokollen, E-Mails und in den Köpfen von Mitarbeitern, die teilweise nicht mehr da sind. Bei neuen Projekten werden dieselben Fehler wieder gemacht, weil niemand weiß, dass das Problem schon mal gelöst wurde.',
-                solution: 'Ein KI-Agent, der auf die gesamte Projekthistorie zugreift. Wenn ein neues Retrofit-Projekt startet, warnt er automatisch: "Bei Projekt X 2019 wurde die Demontagezeit um Faktor 3 unterschätzt, weil die Verkabelung hinter der Verkleidung nicht dokumentiert war." Nicht weil jemand danach gefragt hat, sondern weil der Agent den Kontext erkennt.',
-                link: null,
+                title: 'Eine Baugruppe aus der Zeichnung aufbauen',
+                status: 'Video',
+                problem: 'Die Stückliste enthält 15 Positionen. Einige Teile kommen mehrfach vor. Welche der 31 Komponenten gehört an welche Stelle?',
+                solution: 'Der Agent schlägt die Stückliste vor. Nach der Bestätigung ordnet er die vorbereiteten Einzelteile im CAD an. Die Konstruktion prüft anschließend, ob die Teile auch montierbar sind.',
+                link: { href: '/blog/cad-baugruppe-ki-montierbarkeit-pruefen', label: 'Montageweg und Werkzeugzugang prüfen' },
               },
               {
-                title: 'Der Qualitätssicherungs-Agent',
-                status: 'Konzeptphase',
-                statusColor: '#9ca3af',
-                problem: 'Ihr QS-Leiter hat 28 Jahre Erfahrung. Er hört am Klang einer CNC-Maschine, ob ein Teil innerhalb der Toleranz liegt. Wenn er in Rente geht, geht dieses Wissen mit ihm. Kein Handbuch fängt das auf.',
-                solution: 'Ein Agent, der Maschinendaten (Vibrationen, Sounds, Stromaufnahme) in Echtzeit analysiert und Anomalien erkennt. Nicht als Ersatz für den QS-Leiter, sondern als System, das sein Erfahrungswissen digitalisiert und für alle verfügbar macht.',
-                link: null,
+                title: 'Frühere Entwicklungsentscheidungen finden',
+                status: 'Interner Prototyp',
+                problem: 'Beim nächsten Änderungsantrag fragt der Kunde, warum ein Bauteil in Revision C geändert wurde. Prüfbericht und Besprechungsprotokoll liegen in verschiedenen Ablagen.',
+                solution: 'Die Suche ordnet die Fundstellen der Bauteilnummer und der Revision zu. Der Agent bereitet eine Antwort mit Quellen vor. Das Projektteam klärt widersprüchliche Angaben.',
+                link: { href: '/ki-betriebssystem#datenbasis', label: 'Beispiel mit Bauteil B-217 und Revision C' },
               },
               {
-                title: 'Der Patent-Recherche-Agent',
-                status: 'Live-Demo im Erstgespräch verfügbar',
-                statusColor: '#16a34a',
-                problem: 'Patentrecherchen dauern Wochen und kosten zwischen 5.000 und 15.000 Euro pro Recherche. Trotzdem werden relevante Patente übersehen, weil die Datenmengen zu groß sind.',
-                solution: 'Ein Agent, der automatisiert Patentdatenbanken durchsucht, relevante Prior Art identifiziert, Wettbewerber-Patente erkennt und strukturierte Übersichten erstellt. Der Mensch prüft und bewertet, aber aus tagelanger Recherche werden Stunden.',
-                link: { href: '/use-cases/patentrecherche-ki', label: 'Use Case im Detail ansehen' },
+                title: 'Eine Patentrecherche vorbereiten',
+                status: 'Interner Prototyp',
+                problem: 'Eine Funktion kann in verschiedenen Patentschriften ganz unterschiedlich heißen. Wer nur nach der internen Bauteilbezeichnung sucht, übersieht leicht einen Treffer.',
+                solution: 'Der Agent schlägt Suchbegriffe vor und ordnet die gefundenen Passagen den technischen Merkmalen zu. Fachleute prüfen die Originaldokumente und bewerten die Treffer.',
+                link: { href: '/use-cases/patentrecherche-ki', label: 'Ablauf der Vorrecherche ansehen' },
               },
               {
-                title: 'Das Multi-Agenten-Debattiersystem',
-                status: 'PoC in Entwicklung',
-                statusColor: '#60AFFF',
-                problem: 'Innovationsentscheidungen werden oft von der lautesten Stimme im Raum getrieben. Kritische Perspektiven werden als "Bedenkenträgerei" abgetan. Oder umgekehrt: Gute Ideen sterben im Risiko-Komitee.',
-                solution: 'Drei KI-Agenten bewerten eine Idee aus verschiedenen Perspektiven: einer argumentiert für die Idee, einer dagegen, einer moderiert neutral und fasst zusammen. Erweiterbar mit der 6-Hüte-Methode von De Bono. Das Ergebnis ersetzt keine menschliche Entscheidung. Es stellt sicher, dass alle Perspektiven gehört werden.',
-                link: null,
+                title: 'Eine FEM-Rechnung vorbereiten',
+                status: 'Video',
+                problem: 'Die Lagerkräfte einer Welle passen zur Handrechnung. Am Freistich weicht die lokale Spannung ab. Welche Annahmen muss der Berechner prüfen?',
+                solution: 'Das Sprachmodell steuert den Rechenablauf im CAE-System. Der Berechner vergleicht drei Netzfeinheiten und beurteilt Lagerung und lokale Spannungen.',
+                link: { href: '/ai2cad/fem-nachweis#ai2cae', label: 'FEM und Handrechnung bei 1.500 N vergleichen' },
               },
               {
-                title: 'Technische Zeichnungen als Datenquelle',
-                status: 'Konzeptphase',
-                statusColor: '#9ca3af',
-                problem: 'In Ihrem Archiv liegen tausende technische Zeichnungen. Wenn ein Kunde nach einem ähnlichen Bauteil fragt, suchen Ihre Ingenieure manuell, ob es schon mal etwas Vergleichbares gab. Stunden später haben sie vielleicht drei Treffer.',
-                solution: 'Multimodale KI analysiert technische Zeichnungen: nicht nur den Text (Maße, Materialangaben, Stücklisten), sondern die visuelle Geometrie. "Zeig mir alle Bauteile mit ähnlicher Form, die wir in den letzten 5 Jahren aus Aluminium gefertigt haben." In Sekunden statt Stunden.',
-                link: null,
+                title: 'Maße einer Zeichnung zuordnen',
+                status: 'Prüfbeispiel',
+                problem: 'In einer Zeichnung steht Ø20 k6. Erst der Maßpfeil zeigt, zu welchem Lagersitz die Angabe gehört.',
+                solution: 'Der Agent soll Maß, Toleranzklasse und Fundstelle zusammen ausgeben. Bleibt die Zuordnung offen, erhält die Konstruktion den betreffenden Ausschnitt zur Klärung.',
+                link: { href: '/blog/technische-zeichnung-ki-masse-pruefen', label: 'Maße und Fundstellen an der Zeichnung prüfen' },
               },
             ].map((uc, i) => (
               <div key={i} className="bg-surface rounded-xl border border-line p-6 md:p-8">
-                <div className="flex items-start justify-between gap-4 mb-4">
+                <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                   <h3 className="font-heading font-semibold text-ink" style={{ fontSize: 'clamp(1rem, 2.5vw, 1.125rem)' }}>
                     {uc.title}
                   </h3>
                   <span
                     className="flex-shrink-0 text-xs font-heading font-semibold px-2.5 py-1 rounded-full border"
-                    style={{ color: uc.statusColor, borderColor: uc.statusColor }}
+                    style={{ color: 'var(--muted)', borderColor: 'var(--line-strong)' }}
                   >
                     {uc.status}
                   </span>
                 </div>
                 <div className="space-y-3">
                   <div>
-                    <p className="text-xs font-heading font-semibold text-gray-400 uppercase tracking-wide mb-1">Das Problem</p>
+                    <p className="text-xs font-heading font-semibold text-gray-400 uppercase tracking-wide mb-1">Ausgangslage</p>
                     <p className="text-muted font-inter text-sm leading-relaxed">{uc.problem}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-heading font-semibold text-gray-400 uppercase tracking-wide mb-1">Die Lösung</p>
+                    <p className="text-xs font-heading font-semibold text-gray-400 uppercase tracking-wide mb-1">Aufgabe und Prüfung</p>
                     <p className="text-muted font-inter text-sm leading-relaxed">{uc.solution}</p>
                   </div>
                   {uc.link && (
@@ -341,15 +333,15 @@ export default function KiAgentenPage() {
             <span className="text-magenta-light">(vereinfacht)</span>
           </h2>
           <p className="text-muted font-inter leading-relaxed mb-8" style={{ fontSize: 'clamp(0.9rem, 2.2vw, 1rem)' }}>
-            Sie müssen kein Entwickler sein, um das Prinzip zu verstehen:
+            Bei der Zeichnungsprüfung lesen die Werkzeuge die Geometrie aus. Das Sprachmodell ordnet die Aufgabe ein. Die Konstruktion entscheidet über die Freigabe.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
-              { title: 'Sprachmodell (LLM)', role: 'Das "Gehirn"', text: 'Versteht Text, trifft Entscheidungen, generiert Antworten. Beispiele: Claude, GPT-4, Gemini, oder lokale Modelle für maximale Datenkontrolle.' },
-              { title: 'Vektordatenbank', role: 'Das "Langzeitgedächtnis"', text: 'Speichert Ihre Unternehmensdokumente so, dass die KI sie semantisch durchsuchen kann.' },
-              { title: 'Tool-Integration', role: 'Die "Hände"', text: 'Schnittstellen zu E-Mail, ERP, CRM, Dateisystemen, externen APIs. Damit der Agent nicht nur denken, sondern auch handeln kann.' },
-              { title: 'Orchestrierung', role: 'Der "Projektmanager"', text: 'Steuert, welcher Agent wann was tut. Teilt komplexe Aufgaben in Teilschritte auf. Sorgt dafür, dass Agenten zusammenarbeiten.' },
-              { title: 'Menschliche Kontrolle', role: 'Der "Auftraggeber"', text: 'Jeder Agent arbeitet in einem definierten Rahmen. Entscheidungen ab einer bestimmten Tragweite landen beim Menschen.' },
+              { title: 'Sprachmodell', role: 'Auftrag klären', text: 'Das Modell liest die Anfrage und fragt zum Beispiel nach der fehlenden Revision einer Zeichnung.' },
+              { title: 'Dokumentensuche', role: 'Quelle finden', text: 'Die Suche filtert nach Bauteilnummer und Revision. Eine Vektorsuche kann zusätzlich ähnlich formulierte Anforderungen finden.' },
+              { title: 'Schnittstelle zum CAD-System', role: 'Maße auslesen', text: 'Über eine freigegebene Funktion liest der Agent die Absatzlängen direkt aus der Geometrie aus.' },
+              { title: 'Prüfregeln', role: 'Abweichung feststellen', text: 'Eine feste Rechenregel vergleicht die Istwerte mit der Vorgabe. Ein fehlendes Sollmaß bleibt als offener Punkt im Protokoll.' },
+              { title: 'Fachliche Freigabe', role: 'Entscheidung treffen', text: 'Die Konstruktion klärt Abweichungen anhand der Originalunterlagen und dokumentiert ihre Entscheidung.' },
             ].map((item, i) => (
               <div key={i} className={`bg-surface rounded-xl border border-line p-5 ${i === 4 ? 'sm:col-span-2' : ''}`}>
                 <p className="text-xs font-heading font-semibold text-magenta-light mb-1">{item.role}</p>
@@ -374,7 +366,7 @@ export default function KiAgentenPage() {
                 <tr className="bg-[#071013] text-white">
                   <th className="text-left px-4 py-3 font-heading font-semibold rounded-tl-xl">Agenten-Typ</th>
                   <th className="text-left px-4 py-3 font-heading font-semibold">Investition (Richtwert)</th>
-                  <th className="text-left px-4 py-3 font-heading font-semibold rounded-tr-xl">Timeline</th>
+                  <th className="text-left px-4 py-3 font-heading font-semibold rounded-tr-xl">Zeitrahmen</th>
                 </tr>
               </thead>
               <tbody>
@@ -393,9 +385,12 @@ export default function KiAgentenPage() {
           </div>
           <div className="p-4 bg-ground rounded-xl border border-line">
             <p className="text-muted font-inter text-sm leading-relaxed">
-              <strong className="text-ink">Faustregel:</strong> Ein KI-Agent rechnet sich, wenn er mindestens 20 Stunden manuelle Routinearbeit pro Woche ersetzt oder ab 1.000 wiederkehrende Vorgänge pro Monat automatisiert. Darunter ist eine einfachere Automatisierung oft die bessere Wahl.{' '}
-              <Link href="/ki-automatisierung-mittelstand" className="text-magenta-light hover:underline">
-                Mehr zu Workflow-Automatisierung
+              <strong className="text-ink">Was bleibt nach der Prüfung übrig?</strong>{' '}
+              Ziehen Sie von der bisher benötigten Arbeitszeit die Zeit für Eingabe, Kontrolle und Nacharbeit ab.
+              Multiplizieren Sie die Differenz mit der Zahl der Vorgänge und Ihrem Stundensatz.
+              Diesem Betrag stehen die Kosten für Einrichtung, Betrieb und Pflege im selben Zeitraum gegenüber.{' '}
+              <Link href="/wirtschaftlichkeit#zeitpotenzial" className="text-magenta-light hover:underline">
+                Mit eigenen Werten rechnen
               </Link>
             </p>
           </div>
@@ -412,13 +407,13 @@ export default function KiAgentenPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-surface rounded-xl border border-line p-6">
               <h3 className="font-heading font-semibold text-ink mb-4 flex items-center gap-2">
-                <span className="text-magenta-light">✓</span> Ein KI-Agent macht Sinn, wenn:
+                <span className="text-magenta-light">✓</span> Wann sich ein Agent lohnen kann
               </h3>
               <ul className="space-y-2">
                 {[
                   'Der Prozess mehrere Schritte umfasst und auf verschiedene Systeme zugreift',
                   'Entscheidungen getroffen werden müssen, die Kontextverständnis erfordern',
-                  'Das Volumen hoch genug ist (1.000+ Vorgänge/Monat oder 20+ Stunden/Woche)',
+                  'Die Zeitersparnis den Aufwand für Prüfung, Betrieb und Pflege übersteigt',
                   'Wissen aus verschiedenen Quellen zusammengeführt werden muss',
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-2 text-muted font-inter text-sm">
@@ -430,12 +425,12 @@ export default function KiAgentenPage() {
             </div>
             <div className="bg-ground rounded-xl border border-line p-6">
               <h3 className="font-heading font-semibold text-ink mb-4 flex items-center gap-2">
-                <span className="text-gray-400">✗</span> Ein KI-Agent ist überdimensioniert, wenn:
+                <span className="text-gray-400">✗</span> Wann eine einfache Lösung reicht
               </h3>
               <ul className="space-y-2">
                 {[
                   'Der Prozess einfach regelbasiert ist ("Wenn X, dann Y")',
-                  'Das Volumen niedrig ist (unter 500 Vorgänge/Monat)',
+                  'Die Einrichtung mehr Zeit kostet als der Ablauf im betrachteten Zeitraum',
                   'Ein Standard-Tool das Problem bereits löst',
                   'Die Datenqualität grundsätzlich nicht stimmt (erst aufräumen, dann automatisieren)',
                 ].map((item, i) => (

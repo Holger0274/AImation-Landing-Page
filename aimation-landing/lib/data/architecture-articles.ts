@@ -50,7 +50,7 @@ export const cadArchitecture: VideoArticle = {
   ],
   sourceNote: 'Der Datenauszug gibt die interne Prüfserie zur Welle mit Freistich aus dem Entwicklungsstand 4.1 wieder. Die verlinkte Zeichnungsdemo zeigt einen eigenen Versuch. Ihr Lagersitz illustriert die Prüfung am Blatt.',
   sources: ['wellen-pruefserie','aimation-drawing'],
-  related: [{ label: 'Wie ich dasselbe Prinzip am Schaltplan einsetze', href: '/blog/ki-schaltplan-regelwerk-projektpruefung' }, { label: 'Die Welle vom Modell bis zum Zeichnungsblatt', href: '/blog/zeichnungsableitung-3d-modell-technische-zeichnung' }],
+  related: [{ label: 'Checkliste zur Zeichnungsprüfung ausfüllen', href: '/checklisten/zeichnungspruefung' }, { label: 'Wie ich dasselbe Prinzip am Schaltplan einsetze', href: '/blog/ki-schaltplan-regelwerk-projektpruefung' }, { label: 'Die Welle vom Modell bis zum Zeichnungsblatt', href: '/blog/zeichnungsableitung-3d-modell-technische-zeichnung' }],
 };
 
 export const electricalArchitecture: VideoArticle = {

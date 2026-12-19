@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { ArrowUpRight, ArrowRight, UserCheck, Check } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import DirectLink from 'next/link';
 import { useLeadForm } from '@/components/LeadFormProvider';
 import { LANDSCAPE_PHASES, LANDSCAPE_SNAPSHOT } from '@/lib/data/engineering-landscape';
 import { PHASE_PATHS, QKT_CASES } from '@/lib/data/application-paths';
@@ -69,8 +70,11 @@ export default function DevelopmentLandscape() {
         </div>
         <p className="landscape-catalogue-note">{en ? '12 selected examples from the catalogue, as of September 2026. These are application ideas, not 639 delivered projects. Feasibility depends on your data and process.' : '12 ausgewählte Beispiele aus dem Katalog, Stand September 2026. Das sind Anwendungsideen, keine 639 umgesetzten Projekte. Die Machbarkeit hängt von Ihren Daten und Abläufen ab.'}</p>
       </div>
-      <div className="section-footnote"><p>{en ? 'The KI-Landkarte workshop selects and prioritises suitable cases for your business.' : 'Im Workshop KI-Landkarte wählen und priorisieren wir passende Fälle für Ihr Unternehmen.'}</p><Link href="/use-cases" className="engineering-text-link">{en ? 'More detailed use cases' : 'Weitere Use Cases im Detail'}<ArrowUpRight size={17} aria-hidden="true" /></Link></div>
-      <Link href="/ki-produktentwicklung" className="engineering-text-link mt-5">{en ? 'AI in product development: tasks, tools and your starting point' : 'KI in der Produktentwicklung: Aufgaben, Werkzeuge und Ihr Einstieg'}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+      <div className="section-footnote"><p>{en ? 'The KI-Landkarte workshop selects and prioritises suitable cases for your business.' : 'Im Workshop KI-Landkarte wählen und priorisieren wir passende Fälle für Ihr Unternehmen.'}</p><DirectLink href="/use-cases" className="engineering-text-link">{en ? 'More detailed use cases' : 'Weitere Use Cases im Detail'}<ArrowUpRight size={17} aria-hidden="true" /></DirectLink></div>
+      <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+        <Link href="/ki-betriebssystem" className="engineering-text-link">{en ? 'Connecting SharePoint and file servers for AI applications' : 'SharePoint und Dateiserver für KI-Anwendungen verbinden'}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+        <Link href="/ki-produktentwicklung" className="engineering-text-link">{en ? 'AI in product development: tasks, tools and your starting point' : 'KI in der Produktentwicklung: Aufgaben, Werkzeuge und Ihr Einstieg'}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+      </div>
     </div>
   </section>;
 }

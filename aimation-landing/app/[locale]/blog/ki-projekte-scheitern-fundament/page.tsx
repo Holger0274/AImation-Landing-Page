@@ -1,5 +1,6 @@
 import BlogAuthor from '@/components/BlogAuthor';
-import type { Metadata } from 'next';
+import { blogMetadata } from '@/lib/seo/metadata';
+import { editorialImage } from '@/lib/seo/editorial-images';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ChevronRight } from 'lucide-react';
@@ -14,20 +15,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = {
-  title: { absolute: 'KI-Projekte scheitern am Fundament: Daten, Compliance, Menschen | AImation' },
-  description: 'Warum KI-Einführungen im Mittelstand im Sand verlaufen: schmutzige Daten, Compliance-Wände, Faktor Mensch. Ein kleiner PoC liefert mehr als jede Strategie.',
-  alternates: { canonical: `${siteUrl}/blog/ki-projekte-scheitern-fundament` },
-  openGraph: {
-    title: 'KI-Projekte scheitern am Fundament: Daten, Compliance, Menschen',
-    description: 'Warum KI-Einführungen im Mittelstand still im Sand verlaufen. Und wie ein Proof of Concept mehr liefert als jede Strategie.',
-    url: `${siteUrl}/blog/ki-projekte-scheitern-fundament`,
-    type: 'article',
-    locale: 'de_DE',
-    images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
-  },
-  robots: { index: true, follow: true },
-};
+const preview = `${siteUrl}${editorialImage('ki-projekte-scheitern-fundament')}`;
+const published = '2026-04-20';
+export const metadata = blogMetadata(
+  'ki-projekte-scheitern-fundament', 'Warum KI-Projekte im Mittelstand scheitern | AImation',
+  'Welche Daten und Zugriffsrechte fehlen für den ersten KI-Pilot? Drei typische Ursachen für gescheiterte KI-Projekte und was Ihr Team vorab prüfen kann.',
+  published, preview, 'Eine KI-Anwendung steht auf Prozessen, Verantwortung, Datenqualität und Zugriffsrechten.',
+);
 
 export default async function KiProjekteScheiternPage({
   params,
@@ -46,7 +40,8 @@ export default async function KiProjekteScheiternPage({
       <BlogPostingSchema
         headline="KI-Projekte scheitern nicht am Modell. Sie scheitern an dem, was darunter liegt."
         description={metadata.description as string}
-        datePublished="2026-04-20"
+        datePublished={published}
+        image={preview}
         url="/blog/ki-projekte-scheitern-fundament"
       />
       <FAQPageSchema faqs={FAQ_ITEMS} />
@@ -308,6 +303,7 @@ export default async function KiProjekteScheiternPage({
                   { label: 'KI-Beratung für den Mittelstand', href: '/ki-beratung-kmu' },
                   { label: 'KI-Umsetzung & Automatisierung', href: '/ki-automatisierung-mittelstand' },
                   { label: 'KI-Schulungen für Teams', href: '/ki-schulungen-mittelstand' },
+                  { label: 'Eine KI-Roadmap im Maschinenbau anpassen', href: '/blog/ki-roadmap-illusion-mittelstand' },
                   { label: 'Wo steht Ihr Unternehmen bei KI?', href: '/blog/6-stufen-ki-nutzung' },
                   { label: 'Patentrecherche mit KI', href: '/use-cases/patentrecherche-ki' },
                 ].map((link) => (

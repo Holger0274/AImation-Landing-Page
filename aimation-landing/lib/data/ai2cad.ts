@@ -14,8 +14,9 @@ export const AI2CAD_CHAPTERS = [
   {
     id: 'prompt', slug: 'prompt-zu-cad', number: '01', duration: '1:30', seconds: 90, kind: 'AI2CAD', uploadDate: '2026-10-08',
     de: {
+      searchTitle: 'Text zu CAD | 3D-Modell mit KI erstellen',
       title: 'CAD-Modell aus Text erstellen', short: 'Text → Modell',
-      metaDescription: 'CAD-Modell aus Text: Ein LLM erstellt eine parametrische Montageplatte mit Bohrungen und Taschen. Video der AImation-Demo, mit editierbaren Maßen.',
+      metaDescription: 'Aus Text entsteht ein CAD-Modell mit editierbaren Maßen. Das Video zeigt in 90 Sekunden, wie die KI eine Montageplatte mit Bohrungen und Taschen anlegt.',
       description: 'Eine Montageplatte, beschrieben mit Maßen und Bauabschnitten. Das KI-Sprachmodell bedient das angebundene CAD-System und baut die Geometrie Schritt für Schritt auf. Die Maße bleiben anschließend editierbar.',
       features: ['Grundplatte 180 × 120 × 12 mm mit sieben Modellierschritten', 'Bohrungen, Senkungen, Taschen und Außenradien', 'Maße und Volumen aus der erzeugten Geometrie zurücklesen'],
       check: 'Die Modellprüfung gleicht die Geometrie mit der Vorgabe ab. Belastbarkeit und Eignung für den Einsatz müssen gesondert bewertet werden.',
@@ -87,8 +88,9 @@ export const AI2CAD_CHAPTERS = [
   {
     id: 'zeichnung', slug: 'technische-zeichnung', number: '04', duration: '2:20', seconds: 140, kind: 'AI2CAD', uploadDate: '2026-10-08',
     de: {
+      searchTitle: 'Technische Zeichnung mit KI erstellen | FreeCAD-Video',
       title: 'Technische Zeichnung erstellen', short: 'Modell → Zeichnung',
-      metaDescription: 'Technische Zeichnung mit KI erstellen: Ansichten, Bemaßung und Toleranzen aus einem CAD-Modell. AImation zeigt den Ablauf und offene Prüfaufgaben im Video.',
+      metaDescription: 'In 2:20 Minuten sehen Sie die automatisierte Zeichnungsableitung in FreeCAD. Vom 3D-Modell einer Welle zum A3-Blatt mit Lagersitz, Bezügen und Freistichen.',
       description: 'Auf einem A3-Blatt entstehen Ansichten, Bemaßungen, Toleranzrahmen und Oberflächenangaben. Die KI betrachtet die Zeichnung als Bild, korrigiert Überlagerungen und hält die verbleibenden Prüfaufgaben fest.',
       features: ['Hauptansichten 2:1, Einzelheiten 5:1 und Isometrie', 'Passungen, Bezüge und technische Hinweise eintragen', 'Sichtprüfung wiederholen und Export zur Freigabe vorschlagen'],
       check: 'Offen bleiben in der Demo eine zu niedrige Lagerschulter und der Abgleich einzelner Freistichmaße mit dem Normblatt. Eine Fertigungsfreigabe ist damit nicht belegt.',
@@ -102,8 +104,9 @@ export const AI2CAD_CHAPTERS = [
       ],
     },
     en: {
+      searchTitle: 'Create a technical drawing with AI | FreeCAD video',
       title: 'Create a technical drawing', short: 'Model → drawing',
-      metaDescription: 'Create a technical drawing with AI: views, dimensions and tolerances from a CAD model. Watch the AImation demonstration and see the remaining review tasks.',
+      metaDescription: 'Watch a 2:20 FreeCAD video on automated drawing generation. Follow a 3D shaft model to an A3 sheet with a dimensioned bearing seat, datums and reliefs.',
       description: 'Views, dimensions, tolerance frames and surface specifications take shape on an A3 sheet. AI examines the drawing as an image, corrects overlapping elements and records the remaining review tasks.',
       features: ['Main views at 2:1, details at 5:1 and an isometric view', 'Add fits, datums and technical notes', 'Repeat visual checks and propose export for approval'],
       check: 'The demo leaves a bearing shoulder with insufficient height and individual relief dimensions to check against the standard. Manufacturing approval has not been demonstrated.',
@@ -122,7 +125,7 @@ export const AI2CAD_CHAPTERS = [
     kind: 'AI2CAE', uploadDate: '2026-10-10',
     de: {
       title: 'FEM-Berechnung einer Welle', short: 'Modell → FEM',
-      metaDescription: 'FEM-Berechnung mit KI: Ein LLM steuert die Analyse einer Welle unter 1.500 N. Drei Netzfeinheiten und eine Handrechnung im Vergleich. AI2CAE-Demo von AImation.',
+      metaDescription: 'FEM-Berechnung mit KI an einer Welle unter 1.500 N. Vergleichen Sie Lagerkräfte und Durchbiegung mit der Handrechnung und prüfen Sie die drei Netze.',
       description: 'Auf die Nabe der Welle wirken 1.500 N. Das Large Language Model steuert den Berechnungsablauf im angebundenen CAE-System: Lagerung und Last anlegen, drei Netze berechnen und die Ergebnisse mit einer Handrechnung vergleichen.',
       features: ['Fest- und Loslager, Werkstoff und Lastfall im Rechenmodell abbilden', 'Netzfeinheiten r/5, r/10 und r/20 vergleichen', 'Lagerkräfte, Verformung und Kerbspannungen auswerten und dokumentieren'],
       check: 'Gezeigt wird eine linear-elastische, statische Demonstrationsrechnung. Lageridealisierung, lokale Spannungen und Netzkonvergenz brauchen eine fachliche Bewertung. Ermüdung, reale Lagerkontakte und eine Bauteilfreigabe sind damit nicht nachgewiesen.',

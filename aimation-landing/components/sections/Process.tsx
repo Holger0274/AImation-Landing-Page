@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useTranslations, useLocale } from 'next-intl';
 import { PRICING } from '@/lib/data/pricing';
 import { Link } from '@/i18n/navigation';
+import DirectLink from 'next/link';
 
 const stages = ['erstgespraech', 'analyse', 'konzept', 'umsetzung', 'begleitung'] as const;
 
@@ -75,12 +76,12 @@ export default function Process() {
           <details id="ki-landkarte">
             <summary>{en ? 'What you receive with the KI-Landkarte' : 'Was Sie mit der KI-Landkarte erhalten'}<span aria-hidden="true">+</span></summary>
             <p>{en ? 'In a workshop with your team, we review your workflows, data and systems. You receive two to three prioritised use cases with an ROI estimate and a written report within three to five days.' : 'In einem Workshop mit Ihrem Team prüfen wir Abläufe, Daten und Systeme. Sie erhalten zwei bis drei priorisierte Anwendungsfälle mit ROI-Schätzung und einen schriftlichen Bericht nach drei bis fünf Tagen.'}</p>
-            <Link href="/ki-beratung-kmu" className="engineering-text-link">{en ? 'More about the workshop' : 'Mehr zum Workshop'}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+            <DirectLink href="/ki-beratung-kmu" className="engineering-text-link">{en ? 'More about the workshop' : 'Mehr zum Workshop'}<ArrowUpRight size={16} aria-hidden="true" /></DirectLink>
           </details>
           <details>
             <summary>{en ? 'When you can start directly with a pilot' : 'Wann Sie direkt mit einem Pilot starten können'}<span aria-hidden="true">+</span></summary>
             <p>{en ? 'If the first workflow is already clear, you can start with the four-week pilot. We agree the scope, test with your data and compare time spent and result quality. You then decide whether to proceed.' : 'Wenn der erste Ablauf bereits feststeht, können Sie mit dem vierwöchigen Pilot starten. Wir vereinbaren den Umfang, testen mit Ihren Daten und vergleichen Zeitaufwand und Ergebnisqualität. Danach entscheiden Sie über die Fortsetzung.'}</p>
-            <Link href="/ki-automatisierung-mittelstand" className="engineering-text-link">{en ? 'More about implementation' : 'Mehr zur Umsetzung'}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+            <DirectLink href="/ki-automatisierung-mittelstand" className="engineering-text-link">{en ? 'More about implementation' : 'Mehr zur Umsetzung'}<ArrowUpRight size={16} aria-hidden="true" /></DirectLink>
           </details>
         </div>
         <div className="section-footnote">

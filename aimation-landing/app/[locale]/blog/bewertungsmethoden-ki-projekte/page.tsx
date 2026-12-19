@@ -1,5 +1,7 @@
+import { contentDate, germanDate } from '@/lib/seo/content-dates';
 import BlogAuthor from '@/components/BlogAuthor';
-import type { Metadata } from 'next';
+import { blogMetadata } from '@/lib/seo/metadata';
+import { editorialImage } from '@/lib/seo/editorial-images';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ChevronRight } from 'lucide-react';
@@ -13,20 +15,14 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Wenn RICE nicht reicht: Vier Methoden zur Bewertung von KI-Projekten | AImation' },
-  description: 'Die RICE-Formel hat blinde Flecken. Vier ergänzende Methoden zur Bewertung von KI-Projekten, erklärt an denselben Engineering-Beispielen wie Teil 1.',
-  alternates: { canonical: `${siteUrl}/blog/bewertungsmethoden-ki-projekte` },
-  openGraph: {
-    title: 'Wenn RICE nicht reicht: Vier Methoden zur Bewertung von KI-Projekten',
-    description: 'Impact-Effort-Matrix, WSJF, AI-Feasibility und Weighted Scoring im direkten Vergleich, mit denselben fünf Projekten aus dem Maschinenbau.',
-    url: `${siteUrl}/blog/bewertungsmethoden-ki-projekte`,
-    type: 'article',
-    locale: 'de_DE',
-    images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
-  },
-  robots: { index: true, follow: true },
-};
+const preview = `${siteUrl}${editorialImage('bewertungsmethoden-ki-projekte')}`;
+const published = '2026-05-02';
+const updated = contentDate('/blog/bewertungsmethoden-ki-projekte');
+export const metadata = blogMetadata(
+  'bewertungsmethoden-ki-projekte', 'KI-Projekte bewerten | Vier Methoden im Vergleich | AImation',
+  'Welche KI-Projekte sind machbar, welche dringend? Vier Methoden im Vergleich und ein Test mit zehn Zeichnungen für Ihr Archiv.',
+  published, preview, 'Vier Bewertungsmethoden und ihre Fragestellungen: Impact-Effort, WSJF, AI-Feasibility und Weighted Scoring.',
+);
 
 const METHODS = [
   {
@@ -80,7 +76,9 @@ export default async function BewertungsmethodenPage({
       <BlogPostingSchema
         headline="Wenn RICE nicht reicht: Vier Methoden zur Bewertung von KI-Projekten"
         description={metadata.description as string}
-        datePublished="2026-05-02"
+        datePublished={published}
+        dateModified={updated}
+        image={preview}
         url="/blog/bewertungsmethoden-ki-projekte"
       />
       <Header />
@@ -101,7 +99,8 @@ export default async function BewertungsmethodenPage({
               <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-[#f90093] text-magenta-light text-xs font-heading font-semibold">
                 KI-Strategie
               </span>
-              <span className="text-xs text-gray-400 font-inter">2. Mai 2026</span>
+              <time className="text-xs text-gray-400 font-inter" dateTime={published}>{germanDate(published)}</time>
+              {updated && <time className="text-xs text-dim font-inter" dateTime={updated}>Aktualisiert am {germanDate(updated)}</time>}
               <span className="text-xs text-gray-400 font-inter">·</span>
               <span className="text-xs text-gray-400 font-inter">10 Min. Lesezeit</span>
               <span className="text-xs text-gray-400 font-inter">·</span>
@@ -289,14 +288,14 @@ export default async function BewertungsmethodenPage({
                 Der entscheidende Unterschied zu RICE: Zeitliche Dringlichkeit ist eine eigene Dimension. Ein Projekt mit Deadline wird anders bewertet als eines ohne.
               </p>
               <p className="mb-5">
-                Beim Norm-Checker wirkt sich das sofort aus. Der{' '}
-                <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=OJ%3AL_202401689" target="_blank" rel="noopener" className="text-magenta-light underline underline-offset-2 hover:no-underline">
-                  EU AI Act
-                </a>{' '}
-                gilt seit August 2024, die Pflichten für Hochrisiko-Anwendungen wie Norm-Checks wurden durch den EU-Digital-Omnibus zwar auf Dezember 2027 verschoben, die Vorarbeit lohnt sich trotzdem schon jetzt. Ein KI-gestützter Norm-Checker, der Konstruktionen gegen DIN-, ISO- und VDI-Normen prüft, fällt potenziell in diesen Bereich. Das erzeugt echten, messbaren Zeitdruck. User-Business Value 5, Time Criticality 9, Risk Reduction/Opportunity Enablement 9, Job Size 8, WSJF-Score: 2,88. Bei RICE lag dasselbe Projekt auf Platz 4. In der WSJF-Bewertung rückt es in die obere Hälfte.
+                Angenommen, Ihr Kunde erwartet in sechs Wochen einen dokumentierten Abgleich von 80 Zeichnungen
+                mit seiner Werksnorm. Für den Norm-Checker setzt das Team den Geschäftswert mit 5 an, die Dringlichkeit
+                mit 9, die Risikominderung mit 9 und den Aufwand mit 8. Das ergibt (5 + 9 + 9) ÷ 8 = 2,875.
+                Fällt die Dringlichkeit nach der Abgabe auf 2, sinkt der Wert auf 2,0. Die übrigen Annahmen bleiben gleich.
               </p>
               <p className="mb-5">
-                Beim Multi-Agent-System ist der Effekt geringer. User-Business Value 9, Time Criticality 5 (kein akuter Zeitdruck, aber mittelfristig strategisch wichtig), Risk Reduction/Opportunity Enablement 8, Job Size 8, WSJF-Score: 2,75. Besser als bei RICE, aber nicht dramatisch anders, weil die akute Dringlichkeit fehlt.
+                Das Multi-Agent-System kommt mit (9 + 5 + 8) ÷ 8 auf 2,75. Vor dem Kundentermin hat der Norm-Checker
+                in diesem Beispiel Vorrang. Nach der Abgabe kehrt sich die Reihenfolge um.
               </p>
 
               <div className="bg-[#071013] rounded-xl p-5 my-6 text-white">
@@ -452,7 +451,7 @@ export default async function BewertungsmethodenPage({
                   <p className="font-heading font-semibold text-ink mb-2 text-sm">MoSCoW</p>
                   <p className="text-xs text-magenta-light font-inter mb-3">Must · Should · Could · Won't</p>
                   <p className="text-sm text-muted leading-relaxed">
-                    Entwickelt 1994 von Dai Clegg bei Oracle, heute fester Bestandteil agiler Methoden. Für die Priorisierung zwischen strategischen Projekten zu grob, aber hervorragend geeignet, um im ersten Schritt Muss-Projekte von Kann-Projekten zu trennen. Ein Norm-Checker mit EU-AI-Act-Deadline ist ein klares „Must have". Er wandert gar nicht erst in RICE.
+                    Entwickelt 1994 von Dai Clegg bei Oracle, heute fester Bestandteil agiler Methoden. Für die Priorisierung zwischen strategischen Projekten zu grob, aber hervorragend geeignet, um im ersten Schritt Muss-Projekte von Kann-Projekten zu trennen. Beim Kundenauftrag ist der dokumentierte Abgleich Pflicht. Ob Ihr Team dafür den Norm-Checker braucht, entscheiden Sie getrennt.
                   </p>
                 </div>
                 <div className="bg-surface border border-line rounded-xl p-5">
@@ -509,36 +508,27 @@ export default async function BewertungsmethodenPage({
               <hr className="border-line my-8" />
 
               {/* ── KOMBINATION ── */}
-              <h2 className="font-heading font-bold text-ink mt-10 mb-5" style={{ fontSize: 'clamp(1.25rem, 3.5vw, 1.75rem)' }}>
-                Die beste Praxis: Zwei bis drei kombinieren
+              <h2 id="archivprobe" className="scroll-mt-28 font-heading font-bold text-ink mt-10 mb-5" style={{ fontSize: 'clamp(1.25rem, 3.5vw, 1.75rem)' }}>
+                Wie gut findet die KI den richtigen Zeichnungsstand?
               </h2>
               <p className="mb-5">
-                Impact-Effort-Matrix zur visuellen Filterung, danach RICE oder AI-Feasibility-Matrix für die Top-Kandidaten, ergänzt durch WSJF bei Compliance-Themen, und die 70/30-Regel aus dem ersten Artikel für strategische Lerninvestitionen.
+                Die <Link href="/blog/ki-projekte-priorisierung-rice#zeichnungsarchiv" className="text-magenta-light underline underline-offset-2">RICE-Rechnung für das Zeichnungsarchiv</Link>{' '}
+                hängt an der Zahl der Suchvorgänge. Für die technische Machbarkeit würde ich mit zehn freigegebenen
+                Zeichnungen anfangen. Wählen Sie fünf Teile mit je zwei Änderungsständen. Beide Versionen bleiben im Testarchiv.
               </p>
-
-              <div className="bg-[#071013] rounded-xl p-6 my-8 text-white">
-                <p className="font-heading font-semibold mb-4 text-sm uppercase tracking-widest" style={{ color: '#f90093' }}>Der Sweet Spot</p>
-                <div className="space-y-3 text-sm leading-relaxed text-gray-200">
-                  <p className="flex items-start gap-2">
-                    <span className="text-magenta-light mt-1 flex-shrink-0">→</span>
-                    Wer nur eine Methode wählt, wird unvollständig priorisieren.
-                  </p>
-                  <p className="flex items-start gap-2">
-                    <span className="text-magenta-light mt-1 flex-shrink-0">→</span>
-                    Wer alle gleichzeitig einsetzt, diskutiert nur noch Methoden statt Projekte.
-                  </p>
-                  <p className="flex items-start gap-2">
-                    <span className="text-magenta-light mt-1 flex-shrink-0">→</span>
-                    Der Sweet Spot liegt bei zwei bis drei passenden Werkzeugen, bewusst kombiniert auf Basis der eigenen Entscheidungssituation.
-                  </p>
-                </div>
-              </div>
-
+              <ol className="list-decimal pl-6 space-y-3 mb-5">
+                <li>Legen Sie für jeden Suchauftrag vorab Teilenummer, gesuchte Revision und ein geändertes Maß fest.
+                  Halten Sie das Soll getrennt von den Suchdaten.</li>
+                <li>Lassen Sie einen Kollegen die zehn Suchaufträge mit der bisherigen Suche und mit der KI bearbeiten.
+                  Wechseln Sie nach fünf Aufgaben die Reihenfolge. Erfassen Sie jeweils die Zeit bis zur geprüften Fundstelle.</li>
+                <li>Zählen Sie richtige Treffer, falsche Revisionen und fehlende Ergebnisse getrennt.
+                  Prüfen Sie mit der <Link href="/checklisten/zeichnungspruefung" className="text-magenta-light underline underline-offset-2">Checkliste für technische Zeichnungen</Link>,
+                  ob das gefundene Maß zur richtigen Stelle am Bauteil gehört.</li>
+              </ol>
               <p className="mb-5">
-                Das ist keine Methodendiskussion um ihrer selbst willen. Es ist die Antwort auf die Frage, die in jedem Priorisierungs-Meeting unausgesprochen bleibt: Messen wir hier eigentlich dasselbe?
-              </p>
-              <p className="mb-5">
-                Meistens nicht. Und sobald das klar ist, wird die Diskussion produktiver.
+                Bei einer falschen Revision würde ich zuerst klären, wie die Suche die Freigabestände unterscheidet.
+                Zehn Zeichnungen reichen für eine erste Fehlersuche. Für den Einsatz in der Entwicklung würde ich
+                anschließend weitere Bauteilfamilien und schlecht lesbare Scans prüfen.
               </p>
 
             </div>

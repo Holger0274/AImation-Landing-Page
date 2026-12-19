@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 
 const PATH = '/use-cases/email-klassifizierung';
 export const dynamic = 'force-static';
-export const metadata: Metadata = pageMetadata(PATH, 'de', 'Technische Anfragen mit KI bearbeiten | AImation', 'Technische Kundenanfragen und Änderungsanträge vorsortieren, Kontext zusammenführen und Antwortentwürfe fachlich prüfen. Interner Prototyp für KI und Workflow-Automatisierung.');
+export const metadata: Metadata = pageMetadata(PATH, 'de', 'Technische Anfragen mit KI bearbeiten | AImation', 'Ein interner Prototyp sortiert technische Kundenanfragen und Änderungsanträge vor. Sehen Sie, wie Ihr Team den Antwortentwurf der KI prüft.');
 
 const faqs = [
   { question: 'Sendet die KI Antworten automatisch an Kunden?', answer: 'Im beschriebenen Ablauf nicht. Die KI bereitet einen Entwurf mit Quellen und offenen Punkten vor. Eine fachlich verantwortliche Person prüft, ändert und versendet die Antwort. Spätere Automatisierungsschritte werden nur für klar abgegrenzte Fälle und mit vereinbarten Freigaberegeln eingerichtet.' },

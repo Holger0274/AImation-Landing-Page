@@ -11,7 +11,7 @@ export const APPLICATION_PAGES: Record<string, { path: string; demo: 'varianthub
     de: {
       label: 'Variantenmanagement', title: 'Ihre Varianten im Griff.', accent: 'Mit Ihren Regeln.',
       intro: 'Wir passen VariantHub an Ihre Produktfamilien, Merkmale und fachlichen Regeln an. Daraus wird Ihr gültiger Lösungsraum: Sie sehen, welche Varianten möglich sind und was eine Regeländerung bewirkt. Den Umfang stimmen wir auf Ihren konkreten Anwendungsfall ab.',
-      description: 'VariantHub für Ihre Produktfamilien: Merkmale und Regeln an Ihren Anwendungsfall anpassen, den gültigen Lösungsraum verstehen und Varianten prüfen. Mit Anwendungsvideo.',
+      description: 'Variantenmanagement mit VariantHub. Sehen Sie im Video, wie Sie Merkmale und Regeln einer Produktfamilie festlegen und zulässige Kombinationen prüfen.',
       status: 'Lauffähiger Prototyp',
       aiRole: 'Mit KI entwickelt · deterministischer Regelkern',
       integration: 'KI hat bei der Entwicklung von VariantHub unterstützt. Die Variantenprüfung selbst folgt festen Regeln. KI-Vorschläge für neue Regeln sind als Erweiterung vorgesehen, mit fachlicher Freigabe. Für Ihren Einsatz planen wir Datenbankanbindung und Versionierung der Regeln: Änderungen sollen mit Zeitpunkt, Verantwortlichem und Auswirkung auf den Lösungsraum nachvollziehbar bleiben. Diese Anbindungen und Historien sind im gezeigten Prototyp noch nicht umgesetzt.',
@@ -24,7 +24,7 @@ export const APPLICATION_PAGES: Record<string, { path: string; demo: 'varianthub
     en: {
       label: 'Variant management', title: 'Your variants under control.', accent: 'With your rules.',
       intro: 'We adapt VariantHub to your product families, features and technical rules. These define your valid solution space: see which variants are possible and what a rule change affects. We agree the scope around your specific use case.',
-      description: 'VariantHub for your product families: adapt features and rules to your use case, understand the valid solution space and check variants. Includes an application video.',
+      description: 'Manage product variants with VariantHub. Watch how to define features and rules for a product family and check which combinations are valid.',
       status: 'Working prototype',
       aiRole: 'Built with AI · deterministic rule engine',
       integration: 'AI supported the development of VariantHub. Variant checks themselves follow fixed rules. AI suggestions for new rules are a planned extension, subject to expert approval. For your implementation, we plan database connections and rule versioning to trace changes, their timing, owner and effect on the solution space. These connections and histories are not yet implemented in the demonstrated prototype.',
@@ -40,7 +40,7 @@ export const APPLICATION_PAGES: Record<string, { path: string; demo: 'varianthub
     de: {
       label: 'Skillmatrix für Entwicklungsteams', title: 'Wissenslücken erkennen.', accent: 'Vertretung vorbereiten.',
       intro: 'Die Skillmatrix zeigt Ihnen, welche Kompetenzen an einer einzigen Person hängen und wo Reservewissen vorhanden ist. So können Sie Vertretung, Wissenstransfer und Schulung gezielt planen, bevor ein Ausfall Ihr Projekt trifft.',
-      description: 'Skillmatrix für Entwicklungsteams: Kompetenzabdeckung, Wissensrisiken und Schulungsbedarf sichtbar machen. Mit KI entwickelte Anwendung mit Video und Beispieldaten.',
+      description: 'Wo fehlt eine Vertretung im Entwicklungsteam? Die Skillmatrix zeigt im Video an Beispieldaten, welche Kompetenzen fehlen und wo Schulungen helfen.',
       status: 'Demo mit Beispieldaten',
       aiRole: 'Mit KI entwickelt · fachlich gepflegte Kompetenzen',
       integration: 'Die Skillmatrix wurde mit KI entwickelt. Kompetenzstufen und Abdeckung beruhen auf fachlich gepflegten Angaben und festgelegten Auswertungsregeln. Eine automatische KI-Bewertung von Beschäftigten ist nicht Teil der Anwendung. Für Ihren Einsatz planen wir Datenbankanbindung und Änderungshistorie gemeinsam: Kompetenzstände, Lernmaßnahmen und Freigaben sollen über die Zeit nachvollziehbar sein. Welche Daten gespeichert werden und wer sie sehen darf, legen wir vorab fest. Die Demo zeigt die Kompetenzplanung; Anbindung und Historie werden für Ihren Einsatz gesondert vereinbart.',
@@ -69,7 +69,7 @@ export const APPLICATION_PAGES: Record<string, { path: string; demo: 'varianthub
     de: {
       label: 'Projektsteuerung in der Entwicklung', title: 'Den Engpass sehen.', accent: 'Vor dem Review.',
       intro: 'Sehen Sie, welche Termine gefährdet sind, wo Teamkapazität fehlt und welche Entscheidung ansteht. Der PM Demonstrator verbindet Arbeitspakete, Meilensteine und Auslastung in einem Projektstand. KI unterstützt mit Risikohinweisen und Berichtsentwürfen. Sie prüfen und entscheiden.',
-      description: 'KI-gestützte Projektsteuerung in der Entwicklung: Kapazitäten, Abhängigkeiten und Risiken im PM Demonstrator. Video eines Proof of Concept mit fiktiven Projektdaten.',
+      description: 'Projektsteuerung mit KI in der Entwicklung. Das Video zeigt am PM Demonstrator, wie Sie Kapazitäten und Risiken an fiktiven Projektdaten prüfen.',
       status: 'Proof of Concept',
       aiRole: 'Mit KI entwickelt · KI-Risiko-Radar und Berichtsentwurf',
       integration: 'Der mit KI entwickelte PM Demonstrator verbindet strukturierte Projektdaten mit einem KI-Risiko-Radar und KI-Berichtsentwürfen. Berechnungen und Statusregeln bleiben deterministisch. Der beschriebene Demonstrator nutzt PostgreSQL und enthält Änderungsverläufe für Projektaktivitäten und Meilenstein-Baselines. Für Ihren Einsatz klären wir Datenbankanbindung, Schnittstellen, Zugriffe und Aufbewahrung. Die Projektleitung prüft KI-Hinweise und gibt Berichte frei.',

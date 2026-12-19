@@ -18,20 +18,19 @@ export const dynamic = 'force-static';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
 export const metadata: Metadata = {
-  title: { absolute: 'KI in der Produktentwicklung: CAD, CAM & Elektro | Blog | AImation' },
+  title: { absolute: 'Fachartikel zu KI in CAD, CAM und Elektroplanung | AImation' },
   description: 'KI in der technischen Produktentwicklung: Fachartikel zu CAD, CNC, Schaltplänen und Entwicklungswissen. Mit eigenen Videos, Quellen und konkreten Prüffragen.',
   alternates: {
     canonical: `${siteUrl}/blog`,
   },
   openGraph: {
-    title: 'KI in der Produktentwicklung | AImation Blog',
+    title: 'KI in CAD, CAM und Elektroplanung | AImation Blog',
     description: 'KI in der technischen Produktentwicklung: Fachartikel zu CAD, CNC, Schaltplänen und Entwicklungswissen. Mit eigenen Videos, Quellen und konkreten Prüffragen.',
     url: `${siteUrl}/blog`,
     type: 'website',
     locale: 'de_DE',
     images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
   },
-  robots: { index: true, follow: true },
 };
 
 const breadcrumbs = [
@@ -170,12 +169,13 @@ export default async function BlogOverviewPage({
               className="font-heading font-bold text-ink mb-4 leading-tight"
               style={{ fontSize: 'clamp(1.75rem, 5vw, 3rem)' }}
             >
-              KI für den Mittelstand:{' '}
-              <span className="text-magenta-light">Praxis statt leeren Versprechen</span>
+              KI in der <span className="text-magenta-light">Konstruktion</span> und Elektroplanung
             </h1>
             <p className="text-muted font-inter leading-relaxed max-w-2xl" style={{ fontSize: 'clamp(1rem, 2.5vw, 1.125rem)' }}>
-              Keine Hochglanzbroschüren. Keine Theorie-Vorträge. Artikel, die Sie morgen anwenden können. Mit ehrlichen Einschätzungen, was KI kann und was nicht.
+              Wie entstehen aus einer Handskizze ein CAD-Modell und eine Zeichnung? Was findet die Prüfung im Schaltplan?
+              Holger Peschke zeigt die Versuche im Video und legt die Prüfprotokolle offen.
             </p>
+            <Link className="engineering-text-link mt-4 underline underline-offset-4" href="/checklisten/zeichnungspruefung">Checkliste für technische Zeichnungen öffnen und drucken <ArrowRight size={16} aria-hidden="true" /></Link>
             <nav aria-label="Neue Fachartikel" className="flex flex-wrap gap-3 mt-7">
               <Link href={`/blog/${PRODUCT_DEVELOPMENT_ARTICLE.slug}`} className="engineering-text-link text-sm">KI in der Produktentwicklung: Die Zusammenhänge <ArrowRight size={16} aria-hidden="true" /></Link>
               {VIDEO_ARTICLES.map(article => <Link key={article.slug} href={`/blog/${article.slug}${article.slug === MOBILE_CAD_ARTICLE.slug ? '#visual-title' : ''}`} className="engineering-text-link text-sm">{article.slug === MOBILE_CAD_ARTICLE.slug ? 'Vom Skizzenfoto zur STEP-Datei' : article.shortTitle} <ArrowRight size={16} aria-hidden="true" /></Link>)}
@@ -240,10 +240,10 @@ export default async function BlogOverviewPage({
               className="font-heading font-bold text-white mb-4 leading-tight"
               style={{ fontSize: 'clamp(1.5rem, 4vw, 2.25rem)' }}
             >
-              30 Minuten. Wir sagen Ihnen, was bei Ihnen Sinn ergibt.
+              Welche Aufgabe kostet Ihr Team die meiste Zeit?
             </h2>
             <p className="text-gray-300 font-inter mb-8" style={{ fontSize: 'clamp(0.95rem, 2.5vw, 1.125rem)' }}>
-              30 Minuten Erstgespräch. Kostenlos. Wir sagen Ihnen ehrlich, ob und wo KI bei Ihnen Sinn ergibt.
+              Bringen Sie eine Zeichnung oder einen Prüfbericht mit. Im kostenlosen Erstgespräch klären wir, welche Daten vorliegen und wie sich der Nutzen messen lässt.
             </p>
             <a
               href="#kontakt"

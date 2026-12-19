@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
@@ -29,34 +30,7 @@ export async function generateMetadata({
     ? 'AImation UG (haftungsbeschränkt) advises on AI training, AI consulting and AI automation for engineering departments in manufacturing SMEs.'
     : 'AImation UG (haftungsbeschränkt) berät zu KI-Schulung, KI-Beratung und KI-Automatisierung in Entwicklungsabteilungen des produzierenden Mittelstands.';
 
-  const canonicalUrl = isEn
-    ? `${siteUrl}/en/facts/aimation`
-    : `${siteUrl}/facts/aimation`;
-
-  return {
-    title: { absolute: title },
-    description,
-    robots: { index: true, follow: true },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'de-DE': `${siteUrl}/facts/aimation`,
-        'en': `${siteUrl}/en/facts/aimation`,
-        'x-default': `${siteUrl}/facts/aimation`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary',
-      title,
-      description,
-    },
-  };
+  return pageMetadata('/facts/aimation', locale, title, description);
 }
 
 export default async function GroundingPage({

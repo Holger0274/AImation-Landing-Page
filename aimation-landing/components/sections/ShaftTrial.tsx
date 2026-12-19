@@ -40,6 +40,7 @@ export default function ShaftTrial({ en }: { en: boolean }) {
         </div>
       </div>
       <nav className={s.links} aria-label={en ? 'Engineering checks' : 'Prüfregeln in der Praxis'}>
+        <Link href={(en ? '/en' : '') + '/checklisten/zeichnungspruefung'}>{en ? 'Drawing review checklist' : 'Checkliste zur Zeichnungsprüfung'} ↗</Link>
         <Link href="/blog/technische-zeichnung-ki-masse-pruefen">{en ? 'Drawing checks (DE)' : 'Maße aus Zeichnungen prüfen'} ↗</Link>
         <Link href="/blog/cad-baugruppe-ki-montierbarkeit-pruefen">{en ? 'Assembly checks (DE)' : 'Montierbarkeit prüfen'} ↗</Link>
         <Link href={(en ? '/en' : '') + '/zusammenarbeit#pilot'}>{en ? 'Plan a pilot for your part' : 'Pilot für Ihr Bauteil planen'} ↗</Link>

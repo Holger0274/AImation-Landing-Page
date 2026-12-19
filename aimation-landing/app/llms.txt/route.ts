@@ -1,3 +1,4 @@
+import { reviewPath } from '@/lib/data/drawing-review';
 import { PLANT_LAYOUT_ARTICLE } from '@/lib/data/plant-layout-article';
 import { PRODUCT_DEVELOPMENT_ARTICLE } from '@/lib/data/product-development-article';
 import { ELECTRICAL_VIDEOS } from '@/lib/data/electrical-videos';
@@ -19,6 +20,9 @@ export async function GET() {
 KI-Beratung, Schulung und Umsetzung für die technische Produktentwicklung im DACH-Mittelstand (Fertigung, Maschinenbau, Automotive, Luft- und Raumfahrt, 10 bis 1.000 Mitarbeiter). Gegründet von Holger Peschke, mehr als 20 Jahre Automobilentwicklung. Aus der Entwicklung, nicht aus der IT. DSGVO-first, mit Versprechen, die zuerst selbst gebaut wurden.
 
 ## CAD und Prüfregeln
+
+- [Checkliste für die Zeichnungsprüfung](${siteUrl}${reviewPath}): Zwölf Prüfpunkte für Drehteile, vom Revisionsstand bis zur Klärung offener Maße. Im Browser ausfüllen und drucken.
+- [Prüfprotokolle der Schaltplanprüfung](${siteUrl}/blog/ki-schaltplan-regelwerk-projektpruefung): Zwei Prüfläufe mit OpenECraft und demselben Hinweis zu den Verbrauchsdaten von -K4 auf Seite 2.
 
 - [KI in der technischen Produktentwicklung](${siteUrl}/#praxisbeispiele): W01 zeigt den Vergleich von Zeichnung und STEP-Modell. G01 ist eine Konzeptdarstellung mit zwei fiktiven Werksnormen und der Anforderung A17. Die gezeigten Verbindungen zwischen CAD, Schaltplan und Leiterplattenlayout sind ein Zielbild.
 

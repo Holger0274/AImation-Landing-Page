@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import KiAgentenPage from '@/components/pages/KiAgentenPage';
@@ -9,22 +9,11 @@ export const dynamic = 'force-static';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
-export const metadata: Metadata = {
-  title: { absolute: 'KI-Agenten für Unternehmen | Was sie können, was sie kosten | AImation' },
-  description: 'KI-Agenten erklärt: Was sie von Chatbots unterscheidet, was sie kosten, wann sie sich lohnen. Mit Engineering-Use-Cases, die kein generischer Berater kennt.',
-  alternates: {
-    canonical: `${siteUrl}/ki-agenten-unternehmen`,
-  },
-  openGraph: {
-    title: 'KI-Agenten für Unternehmen | AImation',
-    description: 'KI-Agenten erklärt: Was sie von Chatbots unterscheidet, was sie kosten, wann sie sich lohnen.',
-    url: `${siteUrl}/ki-agenten-unternehmen`,
-    type: 'website',
-    locale: 'de_DE',
-    images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
-  },
-  robots: { index: true, follow: true },
-};
+export const metadata = pageMetadata(
+  '/ki-agenten-unternehmen', 'de',
+  'KI-Agenten für Unternehmen | Beispiele und Kosten | AImation',
+  'Was kostet ein KI-Agent und wann lohnt er sich? Am Beispiel einer CAD-Baugruppe mit 31 Teilen sehen Sie, was der Agent übernimmt und wer prüft.',
+);
 
 const breadcrumbs = [
   { name: 'Startseite', url: '/' },

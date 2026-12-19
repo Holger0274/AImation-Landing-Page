@@ -1,5 +1,6 @@
 import BlogAuthor from '@/components/BlogAuthor';
-import type { Metadata } from 'next';
+import { blogMetadata } from '@/lib/seo/metadata';
+import { editorialImage } from '@/lib/seo/editorial-images';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ChevronRight } from 'lucide-react';
@@ -14,20 +15,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Die 6 Stufen der KI-Nutzung: Von Prompting bis autonome Agenten | AImation' },
-  description: '41% der deutschen Unternehmen setzen KI mittlerweile aktiv ein. Die 6 Stufen von Prompting bis Multi-Agenten-Systeme, mit konkreten Beispielen und nächsten Schritten.',
-  alternates: { canonical: `${siteUrl}/blog/6-stufen-ki-nutzung` },
-  openGraph: {
-    title: 'Die 6 Stufen der KI-Nutzung: Von Prompting bis autonome Agenten',
-    description: '41% der deutschen Unternehmen setzen KI mittlerweile aktiv ein. Wo steht Ihr Unternehmen? Mit konkreten Beispielen und nächsten Schritten.',
-    url: `${siteUrl}/blog/6-stufen-ki-nutzung`,
-    type: 'article',
-    locale: 'de_DE',
-    images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
-  },
-  robots: { index: true, follow: true },
-};
+const preview = `${siteUrl}${editorialImage('6-stufen-ki-nutzung')}`;
+const published = '2026-03-30';
+export const metadata = blogMetadata(
+  '6-stufen-ki-nutzung', 'KI im Unternehmen | 6 Stufen vom Prompt zum Agenten | AImation',
+  'Auf welcher Stufe nutzt Ihr Unternehmen KI? Sechs Beispiele vom einzelnen Prompt bis zum Zusammenspiel mehrerer Agenten helfen bei der Einordnung.',
+  published, preview, 'Sechs Stufen der KI-Nutzung, von Prompting bis zum Zusammenspiel mehrerer Agenten.',
+);
 
 const STUFEN = [
   {
@@ -104,7 +98,8 @@ export default async function SechsStufenPage({
       <BlogPostingSchema
         headline="Wo steht Ihr Unternehmen bei KI? Die 6 Stufen von Prompting bis autonome Agenten."
         description={metadata.description as string}
-        datePublished="2026-03-30"
+        datePublished={published}
+        image={preview}
         url="/blog/6-stufen-ki-nutzung"
       />
       <FAQPageSchema faqs={FAQ_ITEMS} />
@@ -324,6 +319,7 @@ export default async function SechsStufenPage({
               <div className="flex flex-wrap gap-3">
                 {[
                   { label: 'KI-Schulungen (Stufe 1–2)', href: '/ki-schulungen-mittelstand' },
+                  { label: 'Sieben Prompt-Vorlagen für den Einstieg', href: '/blog/ki-prompts-die-wirklich-funktionieren' },
                   { label: 'KI-Automatisierung (Stufe 3–4)', href: '/ki-automatisierung-mittelstand' },
                   { label: 'KI-Agenten (Stufe 5–6)', href: '/ki-agenten-unternehmen' },
                   { label: 'KI-Beratung', href: '/ki-beratung-kmu' },

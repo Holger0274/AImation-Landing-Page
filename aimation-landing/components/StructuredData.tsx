@@ -43,9 +43,9 @@ export function OrganizationSchema({ siteUrl = 'https://www.aimation.de' }: Orga
     "url": siteUrl,
     "logo": {
       "@type": "ImageObject",
-      "url": `${siteUrl}/logos/aimation-logo-transparent-light.svg`,
-      "width": "185",
-      "height": "61"
+      "url": `${siteUrl}/logos/aimation-logo-transparent-dark.png`,
+      "width": 1475,
+      "height": 488
     },
     "image": `${siteUrl}/images/aimation-engineering.png`,
     "description": COMPANY_FACTS.description,
@@ -70,35 +70,7 @@ export function OrganizationSchema({ siteUrl = 'https://www.aimation.de' }: Orga
       "areaServed": ["DE", "AT", "CH"]
     },
     "sameAs": [ENTITY_PROFILES.company],
-    "founder": {
-      "@type": "Person",
-      "@id": `${siteUrl}/#holger-peschke`,
-      "name": "Holger Peschke",
-      "jobTitle": "Gründer & KI-Berater",
-      "description": "20+ Jahre Engineering-Erfahrung in produzierenden Unternehmen. Spezialisiert auf KI-Automatisierung und -Beratung für den Mittelstand. 20.000+ LinkedIn-Follower.",
-      "image": `${siteUrl}/images/holger-consulting.png`,
-      "url": `${siteUrl}/facts/holger-peschke`,
-      "sameAs": [ENTITY_PROFILES.founder],
-      "knowsAbout": [
-        "Künstliche Intelligenz",
-        "Prozessautomatisierung",
-        "Multi-Agent-Systeme",
-        "RAG-Systeme",
-        "Engineering Leadership",
-        "KI-Beratung",
-        "Change Management",
-        "Microsoft Copilot",
-        "n8n Workflow-Automatisierung"
-      ],
-      "hasOccupation": {
-        "@type": "Occupation",
-        "name": "KI-Berater",
-        "occupationLocation": {
-          "@type": "Country",
-          "name": "Deutschland"
-        }
-      }
-    },
+    "founder": { "@id": `${siteUrl}/#holger-peschke` },
     "areaServed": [
       {
         "@type": "Country",
@@ -117,6 +89,10 @@ export function OrganizationSchema({ siteUrl = 'https://www.aimation.de' }: Orga
       }
     ],
     "knowsAbout": [
+      "Technische Produktentwicklung",
+      "CAD-Automatisierung",
+      "Zeichnungsprüfung",
+      "FEM-Simulation",
       "Künstliche Intelligenz",
       "KI-Automatisierung",
       "KI-Beratung für KMUs",
@@ -161,29 +137,14 @@ export function LocalBusinessSchema({ siteUrl = 'https://www.aimation.de' }: Org
       "postalCode": "96049",
       "addressCountry": "DE"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "49.8988",
-      "longitude": "10.9028"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "09:00",
-      "closes": "18:00"
-    },
+    "parentOrganization": { "@id": `${siteUrl}/#organization` },
+    "image": `${siteUrl}/images/aimation-engineering.png`,
     "currenciesAccepted": "EUR",
     "paymentAccepted": "Rechnung",
     "areaServed": [
       { "@type": "Country", "name": "Deutschland" },
       { "@type": "Country", "name": "Österreich" },
       { "@type": "Country", "name": "Schweiz" }
-    ],
-    "serviceType": [
-      "KI-Beratung",
-      "KI-Schulungen",
-      "KI-Automatisierung",
-      "KI-Landkarte"
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -335,7 +296,7 @@ export function PersonSchema({ siteUrl = 'https://www.aimation.de' }: Organizati
     "givenName": "Holger",
     "familyName": "Peschke",
     "jobTitle": "KI-Berater & Gründer",
-    "description": "20+ Jahre Engineering-Erfahrung in produzierenden Unternehmen. Spezialisiert auf KI-Automatisierung und -Beratung für den Mittelstand. 20.000+ LinkedIn-Follower. Gründer von AImation.",
+    "description": "Gründer und Geschäftsführer von AImation in Bamberg. Über 20 Jahre Erfahrung in der Automobilentwicklung und Führung von Entwicklungsteams.",
     "image": `${siteUrl}/images/holger-consulting.png`,
     "url": `${siteUrl}/facts/holger-peschke`,
     "worksFor": {
@@ -345,6 +306,10 @@ export function PersonSchema({ siteUrl = 'https://www.aimation.de' }: Organizati
     },
     "sameAs": [ENTITY_PROFILES.founder],
     "knowsAbout": [
+      "Technische Produktentwicklung",
+      "CAD-Automatisierung",
+      "Zeichnungsprüfung",
+      "FEM-Simulation",
       "Künstliche Intelligenz",
       "Prozessautomatisierung",
       "Multi-Agent-Systeme",
@@ -516,6 +481,8 @@ export function BlogPostingSchema({
   const schema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${url.startsWith('http') ? url : siteUrl + url}#article`,
+    "isPartOf": { "@id": `${siteUrl}/#website` },
     "headline": headline,
     "description": description,
     "datePublished": datePublished,
@@ -524,6 +491,9 @@ export function BlogPostingSchema({
     "image": image || `${siteUrl}/images/aimation-engineering.png`,
     "inLanguage": "de-DE",
     "author": {
+      "@type": "Person",
+      "name": "Holger Peschke",
+      "url": `${siteUrl}/facts/holger-peschke`,
       "@id": `${siteUrl}/#holger-peschke`
     },
     "publisher": {

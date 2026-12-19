@@ -49,6 +49,7 @@ export const MOBILE_CAD_ARTICLE: VideoArticle = {
   related: [
     { label: 'Die Wellenskizze und das Ergebnis im Film ansehen', href: film },
     { label: 'Wie aus dem 3D-Modell eine technische Zeichnung wird', href: '/blog/zeichnungsableitung-3d-modell-technische-zeichnung' },
+    { label: 'Wie Konstruktionsteams KI im CAD testen können', href: '/blog/ki-cad-zukunft-jetzt-starten' },
     { label: 'Weitere Versuche zur CAD-Automatisierung', href: AI2CAD_PATH },
     { label: 'KI in die technische Produktentwicklung einbinden', href: '/ki-produktentwicklung' },
   ],

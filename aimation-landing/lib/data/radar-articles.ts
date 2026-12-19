@@ -43,7 +43,7 @@ export const drawingCheck: VideoArticle = {
   ],
   sources: ['draftcad-bench','aimation-drawing'],
   sourceNote: 'DraftCAD-Bench ist ein Vorabdruck. Das Beispiel mit zwei Sitzen und die Testkopie sind eigene Prüfvorschläge. Die Autoren untersuchten damit keine Toleranzzuordnung bei AImation.',
-  related: [{ label: 'Wie zwei Maßfehler trotz richtiger Gesamtlänge auffielen', href: '/blog/ki-cad-modell-zeichnung-deterministisch-pruefen' }, pilot],
+  related: [{ label: 'Checkliste zur Zeichnungsprüfung ausfüllen', href: '/checklisten/zeichnungspruefung' }, { label: 'Wie zwei Maßfehler trotz richtiger Gesamtlänge auffielen', href: '/blog/ki-cad-modell-zeichnung-deterministisch-pruefen' }, pilot],
   contact: { title: 'Welches Maß kostet Ihr Team die meiste Prüfzeit?', text: 'Bringen Sie eine anonymisierte Zeichnung mit. Wir klären, wie sich Maß und Fundstelle in Ihrem CAD-System vergleichen lassen.' },
 };
 

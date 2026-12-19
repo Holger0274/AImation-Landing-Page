@@ -64,7 +64,7 @@ const copy = {
   },
   en: {
     title: 'Replace Excel and PowerPoint with dashboards, BI and apps | AImation',
-    description: 'Replace Excel tools and PowerPoint reporting with dashboards, BI and custom apps. Validated calculations, targeted AI integration, a shared database and change history.',
+    description: 'Replace Excel and PowerPoint reports with dashboards and apps. Learn how to check calculations, track changes and use AI with shared data.',
     label: 'Replacing Excel and PowerPoint / Engineering',
     headline: 'Out of Excel and PowerPoint.',
     accent: 'Into your own application.',

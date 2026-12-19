@@ -25,3 +25,19 @@ for (const item of await readdir(blog, { withFileTypes: true })) {
 }
 assert(files > 0, 'No blog preview images checked');
 console.log(`PASS: ${files} blog image sources decoded and present in their server bundles.`);
+
+// Older articles use pre-rendered PNG versions of their original SVG illustrations.
+const previews = '.next/server/app/images/articles';
+const pngs = (await readdir(previews)).filter(name => name.endsWith('.png.body'));
+assert(pngs.length >= 8, 'Missing static editorial previews');
+for (const name of pngs) {
+  const file = previews + '/' + name;
+  const { status, headers } = JSON.parse(await readFile(file.replace(/\.body$/, '.meta'), 'utf8'));
+  assert.equal(status, 200, file);
+  assert.equal(headers['content-type'], 'image/png', file);
+  const image = sharp(file);
+  const { width, height, format } = await image.metadata();
+  assert(format === 'png' && width >= 1200 && width * 9 === height * 16, file);
+  await image.resize(2, 2).raw().toBuffer();
+}
+console.log(`PASS: ${pngs.length} full-size editorial PNG previews decoded.`);

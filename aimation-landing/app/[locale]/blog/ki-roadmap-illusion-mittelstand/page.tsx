@@ -1,5 +1,6 @@
 import BlogAuthor from '@/components/BlogAuthor';
-import type { Metadata } from 'next';
+import { blogMetadata } from '@/lib/seo/metadata';
+import { editorialImage } from '@/lib/seo/editorial-images';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ChevronRight } from 'lucide-react';
@@ -14,20 +15,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Die KI-Lüge im Mittelstand: Warum der gerade Strich auf der Roadmap eine Illusion ist | AImation' },
-  description: 'Warum der Weg von der ersten KI-Idee zur produktiven Lösung selten geradeaus verläuft. Beispiel aus dem Maschinenbau, Landkarten-Methodik als Gegenmittel.',
-  alternates: { canonical: `${siteUrl}/blog/ki-roadmap-illusion-mittelstand` },
-  openGraph: {
-    title: 'Die KI-Lüge im Mittelstand: Warum der gerade Strich auf der Roadmap eine Illusion ist',
-    description: 'Warum der Weg von der ersten KI-Idee zum produktiven Einsatz nie geradeaus verläuft. Und was das für Ihre Planung bedeutet.',
-    url: `${siteUrl}/blog/ki-roadmap-illusion-mittelstand`,
-    type: 'article',
-    locale: 'de_DE',
-    images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
-  },
-  robots: { index: true, follow: true },
-};
+const preview = `${siteUrl}${editorialImage('ki-roadmap-illusion-mittelstand')}`;
+const published = '2026-05-08';
+export const metadata = blogMetadata(
+  'ki-roadmap-illusion-mittelstand', 'KI-Roadmap im Mittelstand | Beispiel aus dem Maschinenbau | AImation',
+  'Ein Beispiel aus dem Maschinenbau zeigt, wann Sie Ihre KI-Roadmap ändern sollten und wie Sie mit einer KI-Landkarte die nächsten Aufgaben auswählen.',
+  published, preview, 'Ein gerader Plan steht einem iterativen Weg mit Pilot, Lernen und Anpassung gegenüber.',
+);
 
 export default async function KiRoadmapIllusionPage({
   params,
@@ -46,7 +40,8 @@ export default async function KiRoadmapIllusionPage({
       <BlogPostingSchema
         headline="Die KI-Lüge im Mittelstand: Warum der gerade Strich auf der Roadmap eine Illusion ist."
         description={metadata.description as string}
-        datePublished="2026-05-08"
+        datePublished={published}
+        image={preview}
         url="/blog/ki-roadmap-illusion-mittelstand"
       />
       <FAQPageSchema faqs={FAQ_ITEMS} />

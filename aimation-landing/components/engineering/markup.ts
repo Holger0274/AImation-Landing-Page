@@ -1,3 +1,4 @@
+import { frames } from './frames';
 // Static illustration and accessible text for the server-rendered opening.
 // Only build-time literals go into this template. Never interpolate visitor data.
 import { estimate, exampleMinutes, exampleRate, reviewEstimate, runtime, shaftTrial, timeHeadline, timeValue } from '../../lib/data/shaft-trial';
@@ -164,7 +165,7 @@ export function storyMarkup(en: boolean) {
 </g>
 <g id="part" transform="translate(605 468) rotate(-24) scale(1.205)">
 <ellipse id="shade" cy="160" rx="461" ry="94" fill="url(#shadow)" />
-<image id="spin" fetchpriority="high" x="-552" y="-128" width="1104" height="256" href="/images/engineering/7ee900bdcf05de.webp"/></g>
+<image id="spin" fetchpriority="high" x="-552" y="-128" width="1104" height="256" href="${frames[0]}"/></g>
 <g id="trialOverlay" fill="#faf9f7">
 <path d="M715 513 L787 591 H1156" stroke="#faf9f7" stroke-opacity=".72" stroke-width="2" fill="none"/>
 <circle cx="715" cy="513" r="13" fill="#071013" stroke="#faf9f7" stroke-width="2"/>

@@ -1,0 +1,20 @@
+// Only record verified editorial changes. A rebuild or a new footer is not a revision.
+// Each language has its own date. Omit URLs without a reliable change date.
+const contentDates: Readonly<Record<string, string | undefined>> = {
+  '/blog/ki-projekte-priorisierung-rice': '2026-12-19',
+  '/blog/bewertungsmethoden-ki-projekte': '2026-12-19',
+  '/blog/ki-schaltplan-erstellen-pruefen': '2026-12-19',
+  '/ki-agenten-unternehmen': '2026-12-19',
+  '/checklisten/zeichnungspruefung': '2026-12-19',
+  '/en/checklisten/zeichnungspruefung': '2026-12-19',
+};
+
+export function contentDate(path: string) {
+  return contentDates[path];
+}
+
+export function germanDate(isoDate: string) {
+  return new Date(isoDate).toLocaleDateString('de-DE', {
+    year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+  });
+}

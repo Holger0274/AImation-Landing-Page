@@ -1,5 +1,6 @@
 import BlogAuthor from '@/components/BlogAuthor';
-import type { Metadata } from 'next';
+import { blogMetadata } from '@/lib/seo/metadata';
+import { editorialImage } from '@/lib/seo/editorial-images';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ChevronRight } from 'lucide-react';
@@ -12,19 +13,13 @@ import { BlogPostingSchema, FAQPageSchema } from '@/components/StructuredData';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
-export const metadata: Metadata = {
-  title: { absolute: 'KI-Prompts die wirklich funktionieren: 7 Muster für den Mittelstand | AImation' },
-  description: 'Vague In, Vague Out. Diese 7 Prompt-Muster liefern sofort brauchbare Ergebnisse, in Vertrieb, HR und Produktion. Prompt Engineering für den Arbeitsalltag.',
-  alternates: { canonical: `${siteUrl}/blog/ki-prompts-die-wirklich-funktionieren` },
-  openGraph: {
-    title: 'KI-Prompts die wirklich funktionieren: 7 Muster für den Mittelstand',
-    description: 'Vague In, Vague Out. Diese 7 Prompt-Muster liefern sofort brauchbare Ergebnisse.',
-    url: `${siteUrl}/blog/ki-prompts-die-wirklich-funktionieren`,
-    type: 'article',
-    locale: 'de_DE',
-  },
-  robots: { index: true, follow: true },
-};
+const preview = `${siteUrl}${editorialImage('ki-prompts-die-wirklich-funktionieren')}`;
+const published = '2026-04-01';
+export const metadata = blogMetadata(
+  'ki-prompts-die-wirklich-funktionieren', '7 KI-Prompts für Vertrieb, Personal und Produktion | AImation',
+  'Sieben Prompt-Vorlagen für den Mittelstand, von der Nachfrage zum CNC-Angebot bis zur Risikoprüfung. Mit Beispielen für Rolle, Kontext und Ausgabeformat.',
+  published, preview, 'Aufgabe, Kontext, Ausgabeformat und Prüfkriterium führen zu einer prüfbaren KI-Antwort.',
+);
 
 const PROMPT_MUSTER = [
   {
@@ -95,7 +90,8 @@ export default async function KiPromptsPage({
       <BlogPostingSchema
         headline="KI-Prompts, die wirklich funktionieren: 7 Muster für den Arbeitsalltag im Mittelstand"
         description={metadata.description as string}
-        datePublished="2026-04-01"
+        datePublished={published}
+        image={preview}
         url="/blog/ki-prompts-die-wirklich-funktionieren"
       />
       <FAQPageSchema faqs={FAQ_ITEMS} />

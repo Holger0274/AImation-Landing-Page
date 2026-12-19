@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 const PATH = '/schulungen/microsoft-365-copilot';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return pageMetadata(PATH, locale, locale === 'en' ? 'Microsoft 365 Copilot training for teams | AImation' : 'Microsoft 365 Copilot Schulung für Teams | AImation', locale === 'en' ? 'Practical Copilot training: prompts, meeting follow-up, content and data analysis. Nine learning modules, an interactive sample and an in-house format agreed for your team.' : 'Copilot-Schulung mit Aufgaben aus Ihrem Alltag: Prompts, Meeting-Nacharbeit, Inhalte und Datenanalyse. Neun Lernmodule, interaktive Lernprobe und abgestimmtes Inhouse-Format.');
+  return pageMetadata(PATH, locale, locale === 'en' ? 'Microsoft 365 Copilot training for teams | AImation' : 'Microsoft 365 Copilot Schulung für Teams | AImation', locale === 'en' ? 'Try a sample lesson from nine Microsoft 365 Copilot modules on prompting, meeting follow-up and data analysis. Plan in-house training for your team.' : 'Microsoft 365 Copilot im Team nutzen. Testen Sie die Lernprobe und wählen Sie aus neun Modulen zu Prompts, Besprechungen und Datenanalyse.');
 }
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

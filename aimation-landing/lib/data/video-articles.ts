@@ -80,10 +80,10 @@ export const VIDEO_ARTICLES: VideoArticle[] = [
   {
     slug: 'ki-schaltplan-erstellen-pruefen', date: '2026-11-01',
     title: 'Schaltpläne mit KI erstellen und prüfen: Vom Auftrag zum Fehlerfall',
-    shortTitle: 'Schaltpläne mit KI erstellen und prüfen', tag: 'KI × Elektro',
-    description: 'Schaltplan mit KI erstellen und Fehlerfälle untersuchen: Zwei AImation-Videos zeigen Motorabgang und Wendeschütz im Modell. Mit Ablauf und Prüffragen.',
-    lead: 'Ein kurzer Auftrag für einen Motorabgang. Daraus entstehen Rückfragen, Berechnungen und ein Schaltplan. In der nächsten Folge geht es weiter: Eine andere Schaltung wird gezielt mit Fehlerfällen konfrontiert. Mich interessiert dabei besonders, ob die Annahmen und Reaktionen für einen Fachmenschen nachvollziehbar bleiben.',
-    answer: 'Die beiden AImation-Demonstrationen zeigen, wie KI den Weg von einer beschriebenen Aufgabe zu einem Schaltplan und zu modellierten Funktionsprüfungen begleiten kann. Ein internes Prüfergebnis gilt nur für den gezeigten Modellumfang. Es ersetzt keine fachliche Prüfung, Normenbewertung oder Freigabe einer realen Anlage.',
+    shortTitle: 'Schaltplan mit KI erstellen und prüfen | 2 Videos', tag: 'KI × Elektro',
+    description: 'Vom Pumpenmotor zum Stromlaufplan. Sehen Sie im Video, welche Annahmen die KI beim Motorabgang trifft und wie der zweite Film einen Fehlerfall zeigt.',
+    lead: 'Im Auftrag stehen 4 kW, 400 V und Direktanlauf. Bei Sekunde 49 halte ich das Video an. Welche Angaben zum Pumpenmotor hat der KI-Agent selbst ergänzt? Genau diese Stellen würde ich vor der ersten Zeichnung mit der Elektroplanung klären.',
+    answer: 'Eine KI kann aus einem beschriebenen Auftrag einen Schaltplan entwerfen. Das erste Video zeigt den Motorabgang für eine Pumpe. Im zweiten Film meldet das Modell eines Förderbands bei fehlender Verriegelung einen Kurzschluss. Die Elektrofachkräfte müssen die reale Anlage gesondert prüfen und freigeben.',
     visualTitle: 'Vom Entwurf zur kritischen Rückfrage',
     visualIntro: 'Die Stationen führen durch zwei eigenständige Schaltungen. Öffnen Sie einen Schritt und springen Sie von dort zur passenden Stelle im jeweiligen Video.',
     poster: '/videos/elektrik/kurzschluss.webp', posterAlt: 'Schaltplan und Funktionsdarstellung aus der Wendeschütz-Demonstration von AImation',
@@ -95,9 +95,10 @@ export const VIDEO_ARTICLES: VideoArticle[] = [
       { label: 'Fehlerfall untersuchen', result: 'Teil 2 zeigt Fehlerfälle im Modell. Bei fehlenden Verriegelungen meldet die Demonstration einen Kurzschluss.', review: 'Welche Fälle wurden untersucht und welche Aussagen lassen sich aus dem Modell nicht ableiten?', href: '/ki-elektrik/kurzschluss-wendeschuetz?t=66#video', linkLabel: 'Teil 2: Modellprüfung ab 1:06 ansehen' },
     ],
     sections: [
-      { id: 'auftrag-schaltplan', title: 'Der Auftrag ist der Anfang der Klärung', paragraphs: [
-        { text: 'Im Film zum Pumpenmotor lohnt es sich, bei Sekunde 49 anzuhalten. Welche Angaben stammen aus dem Auftrag, welche hat der Agent ergänzt? Wer den Entwurf später prüft, muss beides auseinanderhalten können. Ich würde deshalb schon beim ersten Vorschlag festhalten, welche Annahme die Elektroplanung bestätigt hat.' },
+      { id: 'auftrag-schaltplan', title: 'Wie entsteht aus dem Auftrag ein Stromlaufplan?', paragraphs: [
+        { text: 'Der Agent legt zuerst seine Rechnung und die offenen Annahmen vor. Nach der Rückmeldung zeichnet er den Leistungs- und den Steuerstromkreis. Ab Minute 1:10 sehen Sie beide im Schaltplan. Bei 1:31 folgen acht interne Prüfungen. Welche davon für Ihr Projekt relevant sind, hängt von Ihren Prüfvorgaben ab.' },
       ], links: [
+        { label: 'Stromlaufplan des Motorabgangs bei 1:10 ansehen', href: '/ki-elektrik/schaltplan-motorabgang?t=70#video' },
         { label: 'Wie der Agent mit dem Schaltplaneditor arbeitet', href: '/blog/ki-schaltplan-regelwerk-projektpruefung' },
         { label: 'Wie KI-Agenten Werkzeuge in der Entwicklung nutzen', href: '/ki-agenten-unternehmen' },
       ] },

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
@@ -23,39 +24,18 @@ export async function generateMetadata({
   const isEn = locale === 'en';
 
   const title = isEn
-    ? 'Holger Peschke: Founder AImation UG (Grounding Page)'
-    : 'Holger Peschke: Gründer AImation UG (Grounding Page)';
+    ? 'Holger Peschke | Founder of AImation in Bamberg'
+    : 'Holger Peschke | Gründer von AImation in Bamberg';
   const description = isEn
     ? 'Holger Peschke is founder and managing director of AImation UG in Bamberg, with over 20 years of experience in product development and management.'
     : 'Holger Peschke ist Gründer und Geschäftsführer der AImation UG in Bamberg, mit über 20 Jahren Erfahrung in Produktentwicklung und Führung.';
 
-  const canonicalUrl = isEn
-    ? `${siteUrl}/en/facts/holger-peschke`
-    : `${siteUrl}/facts/holger-peschke`;
-
+  const base = pageMetadata('/facts/holger-peschke', locale, title, description);
+  const image = { url: `${siteUrl}/images/about-holger-office-ai-edited-v2.webp`, width: 1200, height: 1200, alt: 'Holger Peschke, AImation' };
   return {
-    title: { absolute: title },
-    description,
-    robots: { index: true, follow: true },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'de-DE': `${siteUrl}/facts/holger-peschke`,
-        'en': `${siteUrl}/en/facts/holger-peschke`,
-        'x-default': `${siteUrl}/facts/holger-peschke`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      type: 'profile',
-    },
-    twitter: {
-      card: 'summary',
-      title,
-      description,
-    },
+    ...base,
+    openGraph: { ...base.openGraph, type: 'profile', images: [image] },
+    twitter: { ...base.twitter, images: [image.url] },
   };
 }
 
@@ -234,7 +214,10 @@ export default async function HolgerPeschkePage({
           <section aria-labelledby="development-work">
             <h2 id="development-work" className="font-heading font-semibold text-ink text-2xl mb-4">{isEn ? 'Development work by Holger Peschke' : 'Entwicklungsarbeit von Holger Peschke'}</h2>
             <p className="font-inter text-sm text-muted leading-relaxed mb-4">{isEn ? 'AI2CAD and AI2CAE document CAD modelling, drawing preparation and FEM analysis using a language model. The recordings show AImation’s own development work, with open engineering checks. They are not customer references.' : 'AI2CAD und AI2CAE dokumentieren CAD-Modellierung, Zeichnungsableitung und FEM-Berechnung mit einem Sprachmodell. Die Aufnahmen zeigen die eigene Entwicklungsarbeit von AImation mit offenen fachlichen Prüfaufgaben. Es handelt sich nicht um Kundenreferenzen.'}</p>
-            <Link href={isEn ? '/en/facts/aimation#entwicklungsbeispiele' : '/facts/aimation#entwicklungsbeispiele'} className="engineering-text-link">{isEn ? 'Recordings, scope and limits of the demonstrations' : 'Aufnahmen, Umfang und Grenzen der Demonstrationen'} →</Link>
+            <div className="flex flex-wrap gap-x-6 gap-y-3">
+              <Link href={localizedPath('/ai2cad/technische-zeichnung', locale)} className="engineering-text-link">{isEn ? 'FreeCAD example using a shaft drawing' : 'Zeichnungsableitung einer Welle in FreeCAD'} ↗</Link>
+              <Link href={isEn ? '/en/facts/aimation#entwicklungsbeispiele' : '/facts/aimation#entwicklungsbeispiele'} className="engineering-text-link">{isEn ? 'Recordings, scope and limits of the demonstrations' : 'Aufnahmen, Umfang und Grenzen der Demonstrationen'} →</Link>
+            </div>
           </section>
           <AutodeskMembership en={isEn} />
           <hr className="border-line my-12" />

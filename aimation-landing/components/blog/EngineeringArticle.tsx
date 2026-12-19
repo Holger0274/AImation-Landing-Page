@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { VIDEO_ARTICLES, type VideoArticle } from '@/lib/data/video-articles';
 import ArchitecturePath from './ArchitecturePath';
+import EvidenceDataset from './EvidenceDataset';
 import { SchematicResults, ShaftResults } from './ArchitectureEvidence';
 import VideoWalkthrough from './VideoWalkthrough';
 import DevelopmentJourney from './DevelopmentJourney';
@@ -15,6 +16,7 @@ import { BlogPostingSchema, BreadcrumbSchema, FAQPageSchema } from '@/components
 import FaqAccordion from '@/components/ui/FaqAccordion';
 import { ARTICLE_DATE, ARTICLE_SOURCES, ENGINEERING_ARTICLES, articleReadingMinutes, type EngineeringArticle as Article } from '@/lib/data/engineering-articles';
 import { SITE_URL, pageMetadata } from '@/lib/seo/metadata';
+import { contentDate, germanDate } from '@/lib/seo/content-dates';
 import EngineeringExplainer from './EngineeringExplainer';
 import ArticleContact from './ArticleContact';
 import EngineeringArtwork from './EngineeringArtwork';
@@ -25,18 +27,20 @@ export function engineeringArticleMetadata(article: Article | VideoArticle | Jou
   const image = `${SITE_URL}${path}/opengraph-image`;
   return {
     ...pageMetadata(path, 'de', `${article.shortTitle} | AImation`, article.description),
-    openGraph: { type: 'article', title: article.title, description: article.description, url: `${SITE_URL}${path}`, locale: 'de_DE', siteName: 'AImation', publishedTime: article.date ?? ARTICLE_DATE, modifiedTime: article.date ?? ARTICLE_DATE, authors: [`${SITE_URL}/facts/holger-peschke`], images: [{ url: image, width: 1200, height: 630, alt: article.shortTitle }] },
+    openGraph: { type: 'article', title: article.title, description: article.description, url: `${SITE_URL}${path}`, locale: 'de_DE', siteName: 'AImation', publishedTime: article.date ?? ARTICLE_DATE, modifiedTime: contentDate(path) ?? article.date ?? ARTICLE_DATE, authors: [`${SITE_URL}/facts/holger-peschke`], images: [{ url: image, width: 1200, height: 630, alt: article.shortTitle }] },
     twitter: { card: 'summary_large_image', title: article.title, description: article.description, images: [image] },
   };
 }
 export default function EngineeringArticle({ article }: { article: Article | VideoArticle | JourneyArticle }) {
   const path = `/blog/${article.slug}`;
   const date = article.date ?? ARTICLE_DATE;
-  const dateLabel = new Date(`${date}T12:00:00Z`).toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Europe/Berlin' });
+  const dateLabel = germanDate(date);
+  const updated = contentDate(path);
   const videoArticle = 'steps' in article ? article : null;
   const journey = 'journey' in article ? article : null;
   return <>
-    <BlogPostingSchema headline={article.title} description={article.description} datePublished={date} url={path} image={`${SITE_URL}${path}/opengraph-image`} siteUrl={SITE_URL} />
+    <BlogPostingSchema headline={article.title} description={article.description} datePublished={date} dateModified={updated} url={path} image={`${SITE_URL}${path}/opengraph-image`} siteUrl={SITE_URL} />
+    {videoArticle?.evidence && <EvidenceDataset article={videoArticle} />}
     <BreadcrumbSchema items={[{ name: 'Startseite', url: '/' }, { name: 'Blog', url: '/blog' }, { name: article.shortTitle, url: path }]} />
     <FAQPageSchema faqs={article.faqs} />
     <Header />
@@ -46,7 +50,11 @@ export default function EngineeringArticle({ article }: { article: Article | Vid
           <div className={s.heroAtmosphere} aria-hidden="true">{'journey' in article ? <Image src={journeyArtworkUri()} alt="" width={1000} height={720} unoptimized className={s.heroArtwork} /> : 'key' in article ? <EngineeringArtwork kind={article.key} className={s.heroArtwork} /> : <Image src={article.poster} alt="" width={1920} height={1080} sizes="(max-width: 650px) 650px, 900px" className={s.heroArtwork} />}</div>
           <div className={s.heroContent}>
           <nav className={s.breadcrumb} aria-label="Brotkrumennavigation"><Link href="/">Startseite</Link><span aria-hidden="true">/</span><Link href="/blog">Blog</Link><span aria-hidden="true">/</span><span aria-current="page">{article.tag}</span></nav>
-          <div className={s.meta}><span>{article.tag}</span><time dateTime={date}>{dateLabel}</time><span>{articleReadingMinutes(article)} Min. Lesezeit</span></div>
+          <div className={s.meta}>
+            <span>{article.tag}</span><time dateTime={date}>{dateLabel}</time>
+            {updated && updated !== date && <time dateTime={updated}>Aktualisiert am {germanDate(updated)}</time>}
+            <span>{articleReadingMinutes(article)} Min. Lesezeit</span>
+          </div>
           <h1>{article.title}</h1>
           <BlogAuthor />
           <p className={s.lead}>{article.lead}</p>

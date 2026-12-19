@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 
 const PATH = '/use-cases/knowledge-graph-management';
 export const dynamic = 'force-static';
-export const metadata: Metadata = pageMetadata(PATH, 'de', 'Entwicklungswissen mit KI finden | Knowledge Graph | AImation', 'Frühere Entwicklungsentscheidungen mit Quellen nachvollziehen: KI-gestützte Wissenssuche, verknüpfte Prüfberichte und Protokolle. Interner Prototyp und Weg zum Pilot.');
+export const metadata: Metadata = pageMetadata(PATH, 'de', 'Entwicklungswissen mit KI finden | Knowledge Graph | AImation', 'Warum hat das Team ein Bauteil geändert? Ein interner KI-Prototyp verknüpft Prüfberichte und Protokolle mit den Quellen früherer Entscheidungen.');
 
 const faqs = [
   { question: 'Brauchen wir dafür immer einen Knowledge Graph?', answer: 'Nein. Wir prüfen zuerst, welche Fragen Ihr Team beantworten muss. Eine Suche mit Quellenbezug kann ausreichen. Ein Knowledge Graph kommt infrage, wenn Beziehungen zwischen Bauteilen, Prüfungen, Änderungen und Entscheidungen selbst wichtig sind.' },

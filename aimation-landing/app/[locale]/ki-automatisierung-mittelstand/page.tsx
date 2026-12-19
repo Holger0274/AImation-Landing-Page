@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import KiUmsetzungPage from '@/components/pages/KiUmsetzungPage';
@@ -9,22 +9,11 @@ export const dynamic = 'force-static';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
-export const metadata: Metadata = {
-  title: { absolute: 'KI-Automatisierung für den Mittelstand | Workflows & Agenten | AImation' },
-  description: 'KI-Automatisierung für KMUs: Workflows, RAG-Systeme, KI-Agenten. FLOW, KNOW, THINK, WORK: 4 Lösungswelten, modular kombinierbar. PoC-First-Ansatz.',
-  alternates: {
-    canonical: `${siteUrl}/ki-automatisierung-mittelstand`,
-  },
-  openGraph: {
-    title: 'KI-Automatisierung für den Mittelstand | AImation',
-    description: 'KI-Automatisierung für KMUs: Workflows, RAG-Systeme, KI-Agenten. 4 Lösungswelten, modular kombinierbar.',
-    url: `${siteUrl}/ki-automatisierung-mittelstand`,
-    type: 'website',
-    locale: 'de_DE',
-    images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
-  },
-  robots: { index: true, follow: true },
-};
+export const metadata = pageMetadata(
+  '/ki-automatisierung-mittelstand', 'de',
+  'KI-Automatisierung im Mittelstand | AImation',
+  'Wie viel Handarbeit bleibt nach der Automatisierung? Beispiele aus der Entwicklung zeigen, wie Sie technische Anfragen, Recherchen und Protokolle prüfen.',
+);
 
 const breadcrumbs = [
   { name: 'Startseite', url: '/' },

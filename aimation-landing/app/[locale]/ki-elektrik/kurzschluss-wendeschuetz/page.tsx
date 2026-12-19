@@ -14,7 +14,8 @@ type Params = Promise<{ locale: string }>;
 export async function generateMetadata({ params }: { params: Params }) {
   const { locale } = await params;
   const copy = video[locale === 'en' ? 'en' : 'de'];
-  const metadata = pageMetadata(video.path, locale, `${copy.title} | KI × Elektro | AImation`, copy.metaDescription);
+  const title = locale === 'en' ? 'Reversing contactor fault simulation | AImation' : 'Wendeschütz im Kurzschluss-Test | KI im Modell | AImation';
+  const metadata = pageMetadata(video.path, locale, title, copy.metaDescription);
   const image = { url: `${SITE_URL}/videos/elektrik/${video.id}.webp`, width: 1920, height: 1080, alt: copy.poster };
   return { ...metadata, openGraph: { ...metadata.openGraph, images: [image] }, twitter: { ...metadata.twitter, images: [image.url] } };
 }

@@ -38,7 +38,7 @@ export default function LearningSample() {
         </div>
       </div>
       <div className="section-footnote"><p>{en ? 'A shortened learning exercise with fictional data, no AI request. The full learning series includes further exercises.' : 'Verkürzte Lernübung mit fiktiven Daten, keine KI-Abfrage. Die vollständige Lernreihe enthält weitere Übungen.'}</p><a href={`#kurs-${course.id}`} className="engineering-text-link">{course[lang][0]} →</a></div>
-      <Link href={`/#use-case-${QKT_CASES.cost}`} className="engineering-text-link">{en ? 'Explore the related test-report workflow' : 'Den passenden Ablauf für Prüfberichte erkunden'} →</Link>
+      <Link href={`/ki-anwendungsfaelle#use-case-${QKT_CASES.cost}`} className="engineering-text-link">{en ? 'Explore the related test-report workflow' : 'Den passenden Ablauf für Prüfberichte erkunden'} →</Link>
     </div>
   </section>;
 }

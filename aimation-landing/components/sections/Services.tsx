@@ -1,7 +1,8 @@
 'use client';
 import { ArrowUpRight, Plus, GraduationCap, Lightbulb, Zap } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import DirectLink from 'next/link';
+import { useTranslatedPaths } from '@/components/ui/TranslatedPaths';
 import SpotlightPanel from '@/components/visuals/SpotlightPanel';
 
 const services = [
@@ -11,6 +12,8 @@ const services = [
 ] as const;
 
 export default function Services() {
+  const locale = useLocale();
+  const translated = useTranslatedPaths();
   const t = useTranslations('services');
   return (
     <section id="leistungen" className="engineering-section">
@@ -25,7 +28,7 @@ export default function Services() {
             const examples = t.raw(`useCases.${id}`) as { title: string; description: string; result: string }[];
             return (
               <SpotlightPanel className="service-row" key={id}>
-                <div className="service-identity"><Icon size={25} strokeWidth={1.4} aria-hidden="true" /><h3>{item.title}</h3><p>{item.subtitle}</p><Link href={href} className="engineering-text-link">{t('moreInfo')}<ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+                <div className="service-identity"><Icon size={25} strokeWidth={1.4} aria-hidden="true" /><h3>{item.title}</h3><p>{item.subtitle}</p><DirectLink href={locale === 'en' && translated.has(href) ? '/en' + href : href} className="engineering-text-link">{t('moreInfo')}<ArrowUpRight size={16} aria-hidden="true" /></DirectLink></div>
                 <div className="service-description"><p>{item.description}</p><ul>{item.features.map(feature => <li key={feature}>{feature}</li>)}</ul><p className="service-detail">{item.detail}</p>
                   <details className="service-examples"><summary>{t('practiceExamples')}<Plus size={16} aria-hidden="true" /></summary>
                     <p className="text-dim text-sm">{t('examplesNote')}</p>

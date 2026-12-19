@@ -49,7 +49,7 @@ export default function KiBeratungPage() {
             <span className="text-ink font-medium">KI-Beratung für die Produktentwicklung</span>
           </nav>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#f90093] text-magenta-light text-xs font-heading font-semibold mb-6">
-            Säule 2: Beratung
+            AImation · Bamberg
           </div>
           <motion.h1
             initial={false}
@@ -68,10 +68,10 @@ export default function KiBeratungPage() {
             className="text-muted font-inter leading-relaxed mb-8"
             style={{ fontSize: 'clamp(1rem, 2.5vw, 1.125rem)' }}
           >
-            Wir prüfen mit Ihnen, wo Ihre Entwicklung Zeit verliert: bei technischen Anfragen,
-            der Suche nach Wissen oder beim Bericht für das nächste Projektreview.
-            Sie erhalten priorisierte Use Cases, eine ROI-Schätzung und einen Vorschlag für den ersten Pilot.
-            Wo eine Excel-Formel reicht, empfehlen wir keine KI.
+            Bei einer Welle stimmte die Gesamtlänge von 262 mm. Zwei Absätze wichen trotzdem um je 2 mm ab.
+            Im Workshop prüfen wir mit Ihrem Team, welche Fehler in Ihrer Konstruktion wiederkehren,
+            wie viel Zeit die Prüfung kostet und welche Schritte sich mit festen Regeln abdecken lassen.
+            Sie erhalten eine Rangfolge für zwei bis drei Aufgaben und eine Schätzung, wann sich der Aufwand rechnet.
           </motion.p>
           <motion.div
             initial={false}
@@ -87,10 +87,10 @@ export default function KiBeratungPage() {
               Kostenloses Erstgespräch anfragen
             </a>
             <Link
-              href="/#kontakt"
+              href="/zusammenarbeit#pilot"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-heading font-semibold border-2 border-line text-ink hover:bg-[#071013] hover:text-white transition-all"
             >
-              Holen Sie sich Ihre KI-Landkarte
+              Pilot zur Zeichnungsprüfung ansehen
             </Link>
           </motion.div>
         </div>
@@ -99,7 +99,21 @@ export default function KiBeratungPage() {
       {/* 3 PHASES */}
       <section className="px-4 pb-12">
         <div className="max-w-4xl mx-auto border-t border-line pt-8">
-          <h2 className="font-heading text-2xl mb-4">Drei konkrete Startpunkte für Ihre Entwicklung</h2>
+          <h2 className="font-heading text-2xl mb-4">Was sich im Maschinenbau zuerst lohnt</h2>
+          <p className="text-muted leading-relaxed mb-5">
+            Nehmen Sie zwei Wochen lang einen wiederkehrenden Vorgang auf. Wie oft kommt er vor?
+            Wie lange dauert er einschließlich der Nacharbeit? Bei der Welle zeigt der{' '}
+            <Link href="/blog/ki-cad-modell-zeichnung-deterministisch-pruefen" className="underline underline-offset-4">Vergleich von 20 Prüfläufen</Link>,
+            warum es auf die Einzelmaße ankommt. Mit der{' '}
+            <Link href="/checklisten/zeichnungspruefung" className="underline underline-offset-4">Checkliste zur Zeichnungsprüfung</Link>{' '}
+            halten Sie fest, wo Ihr Team noch eingreifen muss.
+          </p>
+          <p className="text-muted leading-relaxed mb-6">
+            Für die Auswahl zwischen mehreren Aufgaben vergleichen wir Aufwand und Nutzen. Lesen Sie dazu den{' '}
+            <Link href="/blog/ki-projekte-priorisierung-rice" className="underline underline-offset-4">Einstieg in die RICE-Methode</Link>{' '}
+            und den <Link href="/blog/bewertungsmethoden-ki-projekte" className="underline underline-offset-4">Vergleich von vier Bewertungsmethoden</Link>.
+          </p>
+          <h3 className="font-heading text-xl mb-4">Drei weitere Aufgaben für Ihre Entwicklung</h3>
           <ul className="space-y-4 text-muted">
             <li><Link href="/use-cases/excel-powerpoint-berichte" className="engineering-text-link">Excel, PowerPoint und Berichte: vom Datenstand zum geprüften Entwurf →</Link></li>
             <li><Link href="/use-cases/knowledge-graph-management" className="engineering-text-link">Engineering-Wissen: Erfahrungen aus Berichten wiederfinden →</Link></li>

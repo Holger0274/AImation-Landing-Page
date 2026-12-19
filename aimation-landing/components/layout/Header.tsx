@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { Link } from '@/i18n/navigation';
+import DirectLink from 'next/link';
+import { useTranslatedPaths } from '@/components/ui/TranslatedPaths';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, GraduationCap, Lightbulb, Zap, Bot, Database } from 'lucide-react';
@@ -11,6 +13,7 @@ import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 export default function Header() {
   const t = useTranslations('nav');
   const locale = useLocale();
+  const translated = useTranslatedPaths();
   // Direct destinations retain the current language.
   const localePrefix = locale === 'en' ? '/en' : '';
   const useCasesHref = `${localePrefix}/ki-anwendungsfaelle`;
@@ -205,8 +208,8 @@ export default function Header() {
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: i * 0.05, duration: 0.15 }}
                             >
-                              <Link
-                                href={item.href}
+                              <DirectLink
+                                href={locale === 'en' && translated.has(item.href) ? '/en' + item.href : item.href}
                                 onClick={() => setIsLeistungenOpen(false)}
                                 className="group flex items-center gap-4 px-3 py-3 rounded-xl transition-all duration-150 hover:bg-white/[0.06]"
                               >
@@ -233,7 +236,7 @@ export default function Header() {
                                   size={14}
                                   className="-rotate-90 text-white/20 group-hover:text-magenta-light transition-colors flex-shrink-0"
                                 />
-                              </Link>
+                              </DirectLink>
                             </motion.div>
                           );
                         })}
@@ -273,12 +276,12 @@ export default function Header() {
             </a>
 
             {/* Blog */}
-            <Link
+            <DirectLink
               href="/blog"
               className="text-sm font-heading font-medium text-white/70 hover:text-ink transition-colors"
             >
               {t('blog')}
-            </Link>
+            </DirectLink>
 
             {/* Über uns */}
             <a
@@ -355,9 +358,9 @@ export default function Header() {
                         {leistungenItems.map((item) => {
                           const Icon = item.icon;
                           return (
-                            <Link
+                            <DirectLink
                               key={item.href}
-                              href={item.href}
+                              href={locale === 'en' && translated.has(item.href) ? '/en' + item.href : item.href}
                               onClick={() => { setIsMobileMenuOpen(false); setIsMobileLeistungenOpen(false); }}
                               className="group flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#f90093]/5 transition-colors"
                             >
@@ -370,7 +373,7 @@ export default function Header() {
                                 </div>
                                 <div className="text-[13px] text-muted leading-relaxed">{item.description}</div>
                               </div>
-                            </Link>
+                            </DirectLink>
                           );
                         })}
                       </div>
@@ -391,13 +394,13 @@ export default function Header() {
                 {t('useCases')}
               </a>
 
-              <Link
+              <DirectLink
                 href="/blog"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="text-[15px] font-heading font-semibold text-ink py-3 px-2 hover:text-magenta-light transition-colors"
               >
                 {t('blog')}
-              </Link>
+              </DirectLink>
 
               <a
                 href={`${localePrefix}/ueber-holger-peschke`}

@@ -1,5 +1,7 @@
+import { contentDate, germanDate } from '@/lib/seo/content-dates';
 import BlogAuthor from '@/components/BlogAuthor';
-import type { Metadata } from 'next';
+import { blogMetadata } from '@/lib/seo/metadata';
+import { editorialImage } from '@/lib/seo/editorial-images';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ChevronRight } from 'lucide-react';
@@ -13,20 +15,14 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Warum Ihr spannendstes KI-Projekt nicht zuerst kommt | AImation' },
-  description: 'Fünf KI-Ideen, Budget für zwei. Die RICE-Formel aus dem Produktmanagement hilft bei der Priorisierung, wenn man ihre Grenzen kennt.',
-  alternates: { canonical: `${siteUrl}/blog/ki-projekte-priorisierung-rice` },
-  openGraph: {
-    title: 'Warum Ihr spannendstes KI-Projekt nicht zuerst kommt',
-    description: 'Eine einfache Formel aus dem Produktmanagement hilft bei der KI-Priorisierung, wenn man ihre Grenzen kennt.',
-    url: `${siteUrl}/blog/ki-projekte-priorisierung-rice`,
-    type: 'article',
-    locale: 'de_DE',
-    images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
-  },
-  robots: { index: true, follow: true },
-};
+const preview = `${siteUrl}${editorialImage('ki-projekte-priorisierung-rice')}`;
+const published = '2026-04-24';
+const updated = contentDate('/blog/ki-projekte-priorisierung-rice');
+export const metadata = blogMetadata(
+  'ki-projekte-priorisierung-rice', 'KI-Projekte mit der RICE-Methode priorisieren | AImation',
+  'Fünf KI-Projekte im Vergleich. Rechnen Sie am Beispiel eines Zeichnungsarchivs nach, wann sich die Reihenfolge mit der Zahl der Suchvorgänge ändert.',
+  published, preview, 'RICE berechnet Reichweite mal Wirkung mal Zuversicht, geteilt durch Aufwand.',
+);
 
 export default async function RicePriorisierungPage({
   params,
@@ -45,7 +41,9 @@ export default async function RicePriorisierungPage({
       <BlogPostingSchema
         headline="Warum Ihr spannendstes KI-Projekt nicht zuerst kommt"
         description={metadata.description as string}
-        datePublished="2026-04-24"
+        datePublished={published}
+        dateModified={updated}
+        image={preview}
         url="/blog/ki-projekte-priorisierung-rice"
       />
       <Header />
@@ -66,7 +64,8 @@ export default async function RicePriorisierungPage({
               <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-[#f90093] text-magenta-light text-xs font-heading font-semibold">
                 KI-Strategie
               </span>
-              <span className="text-xs text-gray-400 font-inter">24. April 2026</span>
+              <time className="text-xs text-gray-400 font-inter" dateTime={published}>{germanDate(published)}</time>
+              {updated && <time className="text-xs text-dim font-inter" dateTime={updated}>Aktualisiert am {germanDate(updated)}</time>}
               <span className="text-xs text-gray-400 font-inter">·</span>
               <span className="text-xs text-gray-400 font-inter">11 Min. Lesezeit</span>
             </div>
@@ -517,11 +516,23 @@ export default async function RicePriorisierungPage({
                 </div>
               </div>
 
+              <h2 id="zeichnungsarchiv" className="scroll-mt-28 font-heading font-bold text-ink mt-10 mb-5" style={{ fontSize: 'clamp(1.25rem, 3.5vw, 1.75rem)' }}>
+                Wie viele Suchen rechtfertigen Platz 2?
+              </h2>
               <p className="mb-5">
-                Am Ende des Workshops werden Sie überrascht sein. Laute Projekte rutschen nach hinten. Unscheinbare tauchen vorne auf. Das Meeting, das sonst folgenlos blieb, endet mit einer klaren Reihenfolge.
+                Im Rechenbeispiel kommt das Zeichnungsarchiv mit 400 Suchvorgängen pro Quartal auf 112 Punkte.
+                Angenommen, die Konstrukteure suchen nur 200 Mal. Bei gleicher Wirkung, 70 Prozent Zuversicht und
+                fünf Personenmonaten Aufwand ergibt sich 200 × 2 × 0,70 ÷ 5 = 56. Damit rückt der Datenblatt-Extractor
+                mit 67,5 Punkten auf Platz 2.
               </p>
               <p className="mb-5">
-                Das ist der eigentliche Gewinn: Die Zahlen sind nur der Anlass. Den Wert liefert die Diskussion, die daraus entsteht.
+                Die Grenze liegt bei 242 Suchvorgängen pro Quartal. Bei 241 ergibt die Rechnung 67,48 Punkte,
+                bei 242 sind es 67,76. Ich würde vor der Budgetrunde zuerst im Archiv nachzählen.
+                Drei Suchanläufe für dieselbe Zeichnung zählen dabei als ein Vorgang.
+              </p>
+              <p className="mb-5">
+                Ob die Suche die richtige Revision findet, bleibt offen. Dafür gibt es im zweiten Teil einen{' '}
+                <Link href="/blog/bewertungsmethoden-ki-projekte#archivprobe" className="text-magenta-light underline underline-offset-2">Praxistest mit zehn Zeichnungen</Link>.
               </p>
             </div>
 

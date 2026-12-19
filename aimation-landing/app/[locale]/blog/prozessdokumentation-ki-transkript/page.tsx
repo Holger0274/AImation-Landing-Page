@@ -26,7 +26,6 @@ export const metadata: Metadata = {
     locale: 'de_DE',
     images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
   },
-  robots: { index: true, follow: true },
 };
 
 export default async function ProzessdokumentationPage({

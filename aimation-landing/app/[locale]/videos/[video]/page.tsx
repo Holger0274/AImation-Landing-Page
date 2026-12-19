@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: { params: Params }) {
   const copy = video[en ? 'en' : 'de'];
   const title = video.id === PLANT_VIDEO.id ? `${copy.topic} | AImation` : `${video.name}: ${copy.topic} ${en ? 'video' : 'im Video'} | AImation`;
   const metadata = pageMetadata(video.path, locale, title, copy.description);
-  const image = { url: `${SITE_URL}/videos/demos/${video.id}.webp`, width: video.width, height: video.height, alt: copy.poster };
+  const { width, height } = 'posterSize' in video ? video.posterSize : video;
+  const image = { url: `${SITE_URL}/videos/demos/${video.id}.webp`, width, height, alt: copy.poster };
   return { ...metadata, openGraph: { ...metadata.openGraph, images: [image] }, twitter: { ...metadata.twitter, images: [image.url] } };
 }
 

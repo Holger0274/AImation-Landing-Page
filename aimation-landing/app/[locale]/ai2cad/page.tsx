@@ -11,6 +11,7 @@ import AssemblyPreview from '@/components/ai2cad/AssemblyPreview';
 import { ASSEMBLY_VIDEO } from '@/lib/data/assembly-video';
 import ChapterPlayer from '@/components/ai2cad/ChapterPlayer';
 import { Link } from '@/i18n/navigation';
+import DirectLink from 'next/link';
 import { AI2CAD_CHAPTERS, AI2CAD_PATH, AI2CAD_JOURNEY, getAI2CADFaqs } from '@/lib/data/ai2cad';
 import { BreadcrumbSchema, FAQPageSchema } from '@/components/StructuredData';
 import { localizedPath } from '@/lib/seo/locales';
@@ -87,7 +88,7 @@ export default async function AI2CADPage({ params }: { params: Promise<{ locale:
       <section className={styles.faqSection} aria-labelledby="ai2cad-faq-heading"><div className={styles.wrap}>
         <h2 id="ai2cad-faq-heading">{en ? 'Questions about AI in ' : 'Fragen zu KI in der '}<span className="highlight">{en ? 'CAD.' : 'Konstruktion.'}</span></h2>
         <div className={styles.faqGrid}>{faqs.map(faq => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
-        <nav className={styles.related} aria-label={en ? 'Related topics' : 'Verwandte Themen'}><Link href="/ki-produktentwicklung">{en ? 'AI in product development' : 'KI in der Produktentwicklung'} →</Link><Link href="/ki-automatisierung-mittelstand">{en ? 'Implementation and integration' : 'Umsetzung und Integration'} →</Link></nav>
+        <nav className={styles.related} aria-label={en ? 'Related topics' : 'Verwandte Themen'}><Link href="/ki-produktentwicklung">{en ? 'AI in product development' : 'KI in der Produktentwicklung'} →</Link><DirectLink href="/ki-automatisierung-mittelstand">{en ? 'Implementation and integration' : 'Umsetzung und Integration'} →</DirectLink></nav>
       </div></section>
 
       <section className={styles.contact} aria-labelledby="ai2cad-contact-heading"><div className={styles.wrap}><div className={styles.contactInner}><div><h2 id="ai2cad-contact-heading">{en ? 'Bring your ' : 'Bringen Sie Ihr '}<span className="highlight">{en ? 'part.' : 'Bauteil'}</span>{en ? '' : ' mit.'}</h2><p>{en ? 'A recurring part, a typical sketch, a drawing task. In an initial conversation, we will discuss which step is worth testing in your environment.' : 'Ein wiederkehrendes Bauteil, eine typische Skizze, eine Zeichnungsaufgabe. Im Erstgespräch klären wir, welcher Arbeitsschritt sich in Ihrer Umgebung sinnvoll erproben lässt.'}</p></div><a href="#kontakt" className={styles.primary}>{en ? 'Discuss your CAD workflow' : 'Ihren CAD-Ablauf besprechen'}<ArrowUpRight size={18} aria-hidden="true" /></a></div></div></section>

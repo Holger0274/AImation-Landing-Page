@@ -1,5 +1,6 @@
 import BlogAuthor from '@/components/BlogAuthor';
-import type { Metadata } from 'next';
+import { blogMetadata } from '@/lib/seo/metadata';
+import { editorialImage } from '@/lib/seo/editorial-images';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ChevronRight } from 'lucide-react';
@@ -14,20 +15,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Schatten-KI im Unternehmen: Warum Verbieten nicht funktioniert | AImation' },
-  description: 'Drei von vier Mitarbeitern nutzen KI ohne IT-Freigabe. Warum Verbote das Problem verschlimmern, und welche 4 Schritte wirklich helfen.',
-  alternates: { canonical: `${siteUrl}/blog/schatten-ki-unternehmen` },
-  openGraph: {
-    title: 'Schatten-KI im Unternehmen: Warum Verbieten nicht funktioniert',
-    description: 'Drei von vier Mitarbeitern nutzen KI ohne IT-Freigabe. Warum Verbote das Problem verschlimmern, und welche 4 Schritte wirklich helfen.',
-    url: `${siteUrl}/blog/schatten-ki-unternehmen`,
-    type: 'article',
-    locale: 'de_DE',
-    images: [{ url: `${siteUrl}/images/aimation-engineering.png`, width: 1200, height: 630 }],
-  },
-  robots: { index: true, follow: true },
-};
+const preview = `${siteUrl}${editorialImage('schatten-ki-unternehmen')}`;
+const published = '2026-03-16';
+export const metadata = blogMetadata(
+  'schatten-ki-unternehmen', 'Schatten-KI im Unternehmen: Warum Verbieten nicht funktioniert | AImation',
+  'Mitarbeiter nutzen private KI-Tools für die Arbeit. Vier Schritte, um diese Nutzung im Team zu besprechen und den Umgang mit Firmendaten zu regeln.',
+  published, preview, 'Firmendaten können in ungeklärte private Tools oder kontrolliert in freigegebene Anwendungen gelangen.',
+);
 
 export default async function SchattenKiPage({
   params,
@@ -46,7 +40,8 @@ export default async function SchattenKiPage({
       <BlogPostingSchema
         headline="Schatten-KI in Ihrem Unternehmen: Warum Verbieten nicht funktioniert. Und was stattdessen hilft."
         description={metadata.description as string}
-        datePublished="2026-03-16"
+        datePublished={published}
+        image={preview}
         url="/blog/schatten-ki-unternehmen"
       />
       <FAQPageSchema faqs={FAQ_ITEMS} />

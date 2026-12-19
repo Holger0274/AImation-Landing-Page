@@ -17,8 +17,8 @@ export default function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Exclude: static files, images, favicon, api routes, legal pages
+  // Exclude: static files, IndexNow verification, api routes and legal pages
   matcher: [
-    '/((?!_next/static|_next/image|favicon\\.ico|favicon\\.svg|api/|impressum|datenschutz|images/|belege/architektur/|videos/(?:ai2cad|demos|elektrik)/|logos/|sitemap\\.xml|robots\\.txt|llms\\.txt).*)',
+    '/((?!_next/static|_next/image|favicon\\.ico|favicon\\.svg|api/|impressum|datenschutz|images/|belege/architektur/|videos/(?:ai2cad|demos|elektrik)/|logos/|sitemap\\.xml|robots\\.txt|llms\\.txt|[a-f0-9]{32}\\.txt$).*)',
   ],
 };
