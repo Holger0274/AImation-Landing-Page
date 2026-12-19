@@ -23,14 +23,18 @@ for (const en of [false, true]) {
       await expect(page.locator('#to-costs')).toBeHidden();
     });
 
-    test('Direktlinks zeigen Schraubdom und Hall-Schalter', async ({ page }) => {
+    test('Direktlinks zeigen Schraubdom, Störausgang und Kontakt A2', async ({ page }) => {
       const base = en ? '/en' : '/';
       await page.goto(base + '#schraubdom');
       await expect(page.locator('#regelA')).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('#macroView')).toHaveAttribute('opacity', '1.000');
-      await page.goto(base + '#hall-sensor');
-      await expect(page.locator('#pcbLabel')).toContainText('Hall');
-      await expect(page.locator('#magnetGuide')).toHaveAttribute('opacity', '1.000');
+      await page.goto(base + '#stoermeldung');
+      await expect(page.locator('#pcbLabel')).toContainText('Q1');
+      await expect(page.locator('#signalDetail')).toHaveAttribute('href', /engineering.*webp/);
+      await page.goto(base + '#kontakt-a2');
+      await expect(page.locator('#pcbLabel')).toContainText('A2');
+      await expect(page.locator('#pcbTarget')).toHaveAttribute('r', '15.5');
+      await expect(page.locator('#w01intro')).not.toContainText(/Magnet|Hall switch|Hall-Schalter/);
     });
 
     test('14 Kapitel, Gehäuse, Werksnorm und A17', async ({ page }) => {
@@ -90,6 +94,7 @@ for (const en of [false, true]) {
         }
         if (i === 9) await expect(page.locator('#statusTag')).toContainText(en ? 'Release for tooling' : 'Freigabe für den Werkzeugbau');
         if (i === 7) {
+          await expect(page.locator('#caption')).toContainText('CAD');
           await page.locator('#toolOpen').click();
           await expect(page.locator('#moldDetail')).toBeVisible();
           for (let j = 0; j < 4; j++) {
@@ -129,8 +134,8 @@ for (const en of [false, true]) {
         if (i === 11 || i === 12) {
           await expect(page.locator('#lens')).toHaveAttribute('opacity', '1.000');
           await expect(page.locator('#pcbDetail')).toHaveAttribute('opacity', '1.000');
-          await expect(page.locator('#pcbLabel')).toContainText(i === 11 ? 'U1' : 'X1');
-          await expect(page.locator(i === 11 ? '#sensorNet' : '#connectorNet')).toHaveAttribute('stroke-dashoffset', '0');
+          await expect(page.locator('#pcbLabel')).toContainText(i === 11 ? 'Q1' : 'X1');
+          await expect(page.locator(i === 11 ? '#driveNet' : '#connectorNet')).toHaveAttribute('stroke-dashoffset', '0');
         }
         if (i === 10) {
           await expect(page.locator('#lens')).toHaveAttribute('opacity', '0.000');
@@ -139,9 +144,19 @@ for (const en of [false, true]) {
           await expect(page.locator('#reqLine')).toContainText(en ? 'opens' : 'öffnet');
           await page.locator('#v2').click();
           await expect(page.locator('#reqLine')).toContainText(en ? 'report' : 'meldet');
-          await expect(page.locator('#aSys')).toContainText(en ? 'output shaft' : 'Abtriebswelle');
-          await expect(page.locator('#signal')).toContainText(en ? 'Hall switch' : 'Hall-Schalter');
-          await expect(page.locator('#aTest')).toContainText(en ? 'flap angle' : 'Klappenwinkel');
+          await expect(page.locator('#aSys')).toContainText(en ? 'mating connector' : 'Gegenkontakt');
+          await expect(page.locator('#signal')).toContainText('Q1');
+          await expect(page.locator('#lineLevel')).toHaveText('A2 · HIGH');
+          await page.locator('#fault').click();
+          await expect(page.locator('#lineLevel')).toHaveText('A2 · LOW');
+          await expect(page.locator('#fault')).toHaveAttribute('aria-pressed', 'true');
+          await page.locator('#normal').click();
+          await expect(page.locator('#lineLevel')).toHaveText('A2 · HIGH');
+          await page.locator('#v1').click();
+          await expect(page.locator('#signal')).toBeHidden();
+          await expect(page.locator('#aPcb')).toContainText('A2');
+          await page.locator('#v2').click();
+          await expect(page.locator('#aTest')).toContainText(en ? 'broken wire' : 'Leitungsbruch');
           await page.keyboard.press('Escape');
         }
       }

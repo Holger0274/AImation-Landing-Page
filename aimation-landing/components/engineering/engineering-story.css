@@ -366,6 +366,8 @@ html:has(#w01intro),body:has(#w01intro){overflow-x:clip!important;overflow-y:vis
 @media(max-width:700px){#w01intro .wg-grid,#w01intro #trace dl div{grid-template-columns:1fr;gap:6px}#w01intro #trace dl div{font-size:14px}}
 @media(max-width:380px){#w01intro .jump{gap:0 8px}#w01intro .jump button,#w01intro .jump a{font-size:11.5px}}
 #w01intro #signal{max-width:560px;margin:12px auto 5px}
+#w01intro #signal .revs{margin-top:14px}
+#w01intro #signal .revs button{min-height:44px}
 #w01intro #signal figcaption{font-size:13px;text-align:center;color:#becdd2}
 #w01intro #trace button:focus-visible,#w01intro #wgMath button:focus-visible{outline:2px solid #faf9f7}
 #w01intro .flow button:focus-visible{outline-offset:-3px}

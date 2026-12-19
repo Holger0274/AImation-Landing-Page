@@ -90,6 +90,12 @@ Loop contour(f x,f y,f a,f b,f r,f z,f tilt,int N=14){
  }}return Q;
 }
 void shape(f x,f y,f a,f b,f r,f z0,f z1,f e,int m,f wall=0,f draft=0,int N=12,f coreDraft=0){
+ // Mode 8 passes the very same dimensions to the mechanical CAD exporter.
+ if(mode==8){
+   printf("profile %d %d %g %g %g %g %g %g %g %g %g %g %g\n",
+          m,holes,x,y,a,b,r,z0,z1,wall,draft,coreDraft,up.y);
+   return;
+ }
  e=min({e,(z1-z0)*.47f,r*.95f,wall>0?wall*.46f:100.f});
  auto loop=[&](f d,f z,f t){return contour(x,y,a-d,b-d,max(.001f,r-d),z,t,N);};
  auto side=[&](f d,int sign){
@@ -112,6 +118,10 @@ void cyl(f x,f y,f r,f a,f b,int m,f inner=0,f e=.27f,f taper=0){
 }
 void rail(V p,V q,f z0,f z1,f w,int mat=SHELL,f endz=-1){
  V d=(q-p).unit(),t=Z.cross(d);if(endz<0)endz=z1;
+ if(mode==8){
+   printf("rib %d 0 %g %g %g %g %g %g %g %g\n",mat,p.x,p.y,q.x,q.y,z0,z1,endz,w);
+   return;
+ }
  Loop last;
  for(int k=0;k<=7;k++){
  f a=(k==0?0:(k-1)*pi/6.f);
@@ -179,19 +189,15 @@ void boss(V c){
  cyl(c.x,c.y,d,shoulder-.04f,29,SHELL,.525f*d,.105f);
  rail({c.x,c.y+side*(d-.35f)},{c.x,side*35.4f},3.22f,26.8f,1.58f,SHELL,25.8f);
 }
-void encoder(){
- // Output shaft with indexed carrier. Magnet is flush, under U1 at the closed stop.
+void outputShaft(){
  cyl(-20,0,7.5,-2,42,STEEL,0,.28);
- cyl(-20,0,18.55,16.55,17.7,GRAPHITE,7.49,.18);
- cyl(-20,0,9.3,17.6,18.6,INSET,7.48,.15);
- cyl(-4,0,1.95,17.68,17.74,HILITE,0,.025);
 }
 void connector(){
  origin={23,-39,14};ay=Z;up=Y*(-1);
  // Side window. Rounded core, flat shoulder on outside.
  shape(0,0,15.4,7.2,3.55,-4.18,.58,.13,SHELL,2.1);
  shape(0,0,18,8.5,4,-.92,.76,.19,EDGE,4.7);
- if(mode==1 || mode==2){
+ if(mode==1 || mode==2 || mode==8){
  if(mode==2){
  shape(0,0,13.23,4.99,1.57,10.5,30.5,.28,STEEL);
  shape(0,0,17.1,7.95,2.1,30.4,34.8,.46,GRAPHITE);
@@ -235,7 +241,7 @@ void lower(){
  for(int j=0;j<12;j++){V d=axis((j+.5f)*pi/6);rail(a+d*12,a+d*26,3.1,15,1.85,SHELL,9);}
  cyl(-20,0,27,3,10,SHELL,24.8,.42);
  cyl(-20,0,13.4,3,16,SHELL,9.85,.52);
- if(mode==0||mode==5){
+ if(mode==0||mode==5||mode==7){
  cyl(-20,0,10.6,2.5,16.3,STEEL,8,.35);
  cyl(-20,0,8.1,-.3,15.95,BLACK,7.6,.15);
  cyl(-20,0,17.85,3.3,5.7,GRAPHITE,16.45,.23);
@@ -243,7 +249,7 @@ void lower(){
  for(int j=0;j<8;++j){V d=axis(j*pi/4);rail(b+d*7,b+d*17,3.2,12,1.7,SHELL,8);}
  cyl(25,0,18,3.1,8.7,SHELL,16.2,.39);
  cyl(25,0,8.3,3,13.8,SHELL,4.8,.39);
- if(mode==0||mode==5)cyl(25,0,5.15,4,14,STEEL,3.3,.22);
+ if(mode==0||mode==5||mode==7)cyl(25,0,5.15,4,14,STEEL,3.3,.22);
  for(f j:{-1.f,1.f}){
  rail({-57,16*j},{-41,16*j},3.2,14,1.8,SHELL,9);
  rail({-20,26*j},{-20,36*j},3.2,8,1.8,SHELL,15);
@@ -259,7 +265,7 @@ void lower(){
  rail({-57,0},{-46,0},3,17,1.75,SHELL,9);
  rail({42,0},{57,0},3,8,1.75,SHELL,17);
  for(auto c:screws)boss(c);
- if(mode==0 || mode==5)encoder();
+ if(mode==0 || mode==5 || mode==7)outputShaft();
  connector();
 }
 void lid(f h){
@@ -332,6 +338,15 @@ int main(int argc,char**argv){
  buf.resize(W*H);mode=argc>3?atoi(argv[3]):0;
 
  diameter=argc>4 && atoi(argv[4])==4?4:3;
+ if(mode==8){
+   puts("base");
+   lower();
+   puts("cover");
+   lid(0);
+   puts("axes");
+   for(auto p:screws)printf("%g %g\n",p.x,p.y);
+   return 0;
+ }
  if(mode==6){
  // Orthographic macro of the front boss. Show its single web clear of
  // the ribs on the bearing pockets and the uninterrupted sealing land.
@@ -340,7 +355,7 @@ int main(int argc,char**argv){
  R={cos(az),sin(az),0};U=cam.cross(R);
  O={5,-29.4f,28.7f};scale=W/28.f;
  lower();
- }else if(mode!=5){
+ }else if(mode!=5 && mode!=7){
  f release=phase(.095,.244,t),lift=phase(.224,.437,t),peek=phase(.46,.625,t),back=phase(.79,.966,t);
  f close=peek-back;
  f h=54*lift+close*201,seal=lift*23+close*165;
@@ -370,6 +385,12 @@ int main(int argc,char**argv){
  cam={sin(az)*cos(el),-cos(az)*cos(el),sin(el)};
  R={cos(az),sin(az),0};U=cam.cross(R);
  O={2,-3,15};scale=W/184.f;
+ // The loupe is the same parallel projection at a higher sample density.
+ // In the 1200 x 860 view it covers x=474..834 and y=183..441.
+ if(mode==7){
+   O=O+R*(54*184.f/1200)+U*(118*184.f/1200);
+   scale*=1200.f/360;
+ }
  lower();
  origin=Z*(18.88f+lift*32);
  holes=4;
@@ -394,7 +415,7 @@ int main(int argc,char**argv){
  if(n>=8)shape(x+u*a,y+s*(b+.6f),.24,.79,.1,1.6,2.4,.15,STEEL);
  }cyl(x-a+.92,y-b+.94,.41,3.21,3.27,EDGE);
  };
- chip(-4,0,1.9,2.5,3);
+ // U1 is the actuator controller. Only the diagnostic path is highlighted.
  chip(11,5,4.35,4.35,10);
  chip(-20,20,4.2,2.7,6);chip(-20,-20,4.1,2.7,6);chip(27,14,3.2,2.8,5);
  for(int j=0;j<3;j++){
@@ -423,8 +444,30 @@ int main(int argc,char**argv){
  cyl(-36.5,y,3.1,5.86,6.1,STEEL,0,.1);
  cyl(36.5,y,2.87,1.55,5.61,BLACK,0,.32);cyl(36.5,y,2.53,5.6,5.84,STEEL,0,.08);
  }
- wire({-1.6,0},{1,0},.68,HILITE);wire({1,0},{3.6,2.6},.68,HILITE);wire({3.6,2.6},{6,2.6},.68,HILITE);
- wire({9.695,.25},{9.695,-4.695},.64,HILITE);wire({9.695,-4.695},{18.65,-13.65},.64,HILITE);wire({18.65,-13.65},{18.65,-20.5},.64,HILITE);
+ // Q1, illustrative three-terminal low-side switch. Gate and source on
+ // the left, drain on the right. Gate pulldown and source return to ground.
+ shape(11,-8.5,1.05,1.69,.2,1.76,3.01,.19,BLACK);
+ for(V pad:{V{9.55,-9.5},V{9.55,-7.5},V{12.45,-8.5}}){
+   shape(pad.x,pad.y,.75,.32,.11,1.58,2.32,.11,STEEL);
+ }
+ cyl(10.43,-9.65,.21,2.99,3.03,EDGE);
+ auto via=[&](f x, f y){
+   cyl(x,y,.44,1.56,1.84,BRASS,.2,.05);
+   cyl(x,y,.19,1.55,1.81,BLACK,0,.02);
+ };
+ wire({9.55,-7.5},{8.27,-7.5});via(8.27,-7.5);
+ shape(5.5,-9.5,1.08,.46,.08,1.58,2.04,.08,STEEL);
+ shape(5.5,-9.5,.65,.49,.07,1.61,2.18,.08,BLACK);
+ wire({4.59,-9.5},{3.47,-9.5});via(3.47,-9.5);
+ wire({6.4,-9.5},{7.25,-9.5});
+ wire({9.695,.25},{9.695,-3.05},.46,HILITE);
+ wire({9.695,-3.05},{7.25,-5.495},.46,HILITE);
+ wire({7.25,-5.495},{7.25,-9.5},.46,HILITE);
+ wire({7.25,-9.5},{9.5,-9.5},.46,HILITE);
+ // The second pad of the inner row is X1/A2, viewed from the component side.
+ wire({12.45,-8.5},{14.55,-8.5},.54,HILITE);
+ wire({14.55,-8.5},{18.65,-12.6},.54,HILITE);
+ wire({18.65,-12.6},{18.65,-19.35},.54,HILITE);
  }
  vector<unsigned char> data(4*W*H,0);int xmin=W,xmax=0,ymin=H,ymax=0;
  for(int y=0;y<H;y++)for(int x=0;x<W;x++){
@@ -437,8 +480,8 @@ int main(int argc,char**argv){
  }
  auto record=[](V point){V q=project(point);fprintf(stderr," %.4f %.4f",q.x*1200/W,q.y*1200/W);};
  fprintf(stderr,"%d %d %d %d",xmin,xmax,ymin,ymax);
- record(local({-4,0,3.4}));record(local({18.65,-20.5,3.3}));
- record({5,-27.5,29});record({-4,0,17.74});
+ record(local({11,-8.5,3.03}));record(local({18.65,-20.5,3.3}));
+ record({5,-27.5,29});
  fprintf(stderr,"\n");
  fwrite(data.data(),1,data.size(),stdout);
 }

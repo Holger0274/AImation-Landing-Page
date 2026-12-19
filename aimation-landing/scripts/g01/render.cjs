@@ -12,7 +12,7 @@ async function frame({t,mode=0,d=3,index,id}){
  const width=1800,height=1290;
  const {stdout,stderr}=await run(renderer,[t,width,mode,d].map(String),{encoding:'buffer',maxBuffer:20e6});
  const pos=stderr.toString().trim().split(' ').map(Number);
- const image=await sharp(stdout,{raw:{width,height,channels:4}}).resize(mode===6?840:id?1200:960).webp({quality:id?93:88,effort:3}).toBuffer();
+ const image=await sharp(stdout,{raw:{width,height,channels:4}}).resize(mode===6?840:mode===7?1080:id?1200:960).webp({quality:id?93:88,effort:3}).toBuffer();
  const hash=createHash('sha256').update(image).digest('hex').slice(0,14);
  fs.writeFileSync(path.join(output,hash+'.webp'),image);
  if(id)stills[id]=hash;
@@ -25,6 +25,7 @@ async function main(){
  execFileSync(process.env.CXX||'c++',['-O3','-std=c++17',path.join(__dirname,'assembly.cpp'),'-o',renderer]);
  const jobs=[{id:'modellA',t:245/360},{id:'modellB',t:245/360,d:4},
   {id:'macroA',t:0,mode:6},{id:'macroB',t:0,mode:6,d:4},
+  {id:'signalDetail',t:1,mode:7},
   ...Array.from({length:4},(_,i)=>({id:'shot'+i,t:0,mode:i+1})),
   ...Array.from({length:31},(_,index)=>({index,t:index/30,mode:5})),
   ...Array.from({length:121},(_,index)=>({index,t:index/120}))];

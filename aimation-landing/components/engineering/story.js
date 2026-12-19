@@ -51,8 +51,8 @@ export function enableIntro(hero, en, openLeadForm) {
       ? ["Time and cost", "What is that <span>time</span> worth to you?", annualExample, "Example · Before setup and running costs"]
       : ["Zeit und Kosten", "Was ist diese <span>Zeit</span> für Sie wert?", annualExample, "Rechenbeispiel · Vor Kosten für Einrichtung und Betrieb"])],
     [36 / 66, ...(en
-      ? ["Plastic housing · Design experience", "“We’ve seen this <span>before.</span>”", "A screw boss was too close to the seal groove on a previous housing. Your team turns that lesson into a minimum clearance for future designs.", "Example · Design for injection moulding"]
-      : ["Kunststoffgehäuse · Erfahrungswissen", "„Das hatten wir <span>schon mal.</span>“", "Beim letzten Gehäuse saß ein Schraubdom zu nah an der Dichtnut. Ihr Team hält den Mindestabstand als Regel für neue Entwürfe fest.", "Beispiel aus dem Spritzguss"])],
+      ? ["Plastic housing · Design experience", "“We’ve seen this <span>before.</span>”", "A screw boss was too close to the seal groove on a previous housing. Your team turns that lesson into a minimum clearance for future designs.", "Housing · CAD design with AI"]
+      : ["Kunststoffgehäuse · Erfahrungswissen", "„Das hatten wir <span>schon mal.</span>“", "Beim letzten Gehäuse saß ein Schraubdom zu nah an der Dichtnut. Ihr Team hält den Mindestabstand als Regel für neue Entwürfe fest.", "Gehäuse · Mit KI im CAD konstruiert"])],
     [42 / 66, ...(en
       ? ["Your design standard", "One rule for <span>six</span> bosses.", "Each screw forms its own thread in the plastic. AI sizes the bosses to your standard and connects each one to the wall with a single rib.", "Direct fastening · EJOT DELTA PT® 30"]
       : ["Konstruktion nach Werksnorm", "Eine Regel für <span>sechs</span> Schraubdome.", "Die Schrauben formen ihr Gewinde direkt im Kunststoff. Die KI legt die Dome nach Ihrer Werksnorm aus und bindet jeden mit einem Steg an die Gehäusewand an.", "Direktverschraubung · EJOT DELTA PT® 30"])],
@@ -60,14 +60,14 @@ export function enableIntro(hero, en, openLeadForm) {
       ? ["Release for tooling", "Before you order the <span>mould.</span>", "The screw diameter goes from 3 to 4 mm. The larger boss leaves too little room for the seal groove. Catching this in CAD can save a costly tool change.", "EJOT DELTA PT® 30 and 40 · Illustrative clearance rule"]
       : ["Freigabe für den Werkzeugbau", "Noch ist kein <span>Werkzeug</span> bestellt.", "Für den Deckel sind jetzt 4 statt 3 mm Schraubendurchmesser vorgesehen. Der größere Dom kommt der Dichtnut zu nahe. Im CAD lässt sich das noch günstig ändern.", "EJOT DELTA PT® 30 und 40 · Beispiel einer Werksnorm"])],
     [51 / 66, ...(en
-      ? ["Flap actuator · Change to requirement A17", "The customer changes <span>one line.</span>", "The actuator must now report when the flap is closed. Which designs need to change before the next release?", "Concept · Requirements management"]
-      : ["Klappenantrieb · Anforderung A17", "Der Kunde ändert <span>einen Satz.</span>", "Der Antrieb soll jetzt melden, wenn die Klappe geschlossen ist. Was müssen Mechanik und Elektronik bis zur nächsten Freigabe ändern?", "Konzept · Anforderungsmanagement"])],
+      ? ["Flap actuator · Requirement A17", "The customer changes <span>one line.</span>", "“We need a separate signal when the actuator reports a fault.” Can you keep the connector, the housing and the injection mould?", "Concept · Requirements management"]
+      : ["Klappenantrieb · Anforderung A17", "Der Kunde ändert <span>einen Satz.</span>", "„Wir brauchen eine eigene Leitung für die Störmeldung.“ Können Stecker, Gehäuse und Spritzgusswerkzeug bleiben?", "Konzept · Anforderungsmanagement"])],
     [54.5 / 66, ...(en
-      ? ["Systems engineering · Interfaces", "When does the sensor report <span>“closed”?</span>", "A magnet rotates with the output shaft. At the closed stop it sits below a Hall switch on the PCB. Your team checks the switching point against the actual flap position.", "Concept · Magnet and Hall switch"]
-      : ["Systems Engineering · Schnittstellen", "Wann meldet der Sensor <span>„geschlossen“?</span>", "Ein Magnet dreht sich mit der Abtriebswelle. In der Endlage steht er unter dem Hall-Schalter auf der Platine. Ihr Team prüft den Schaltpunkt an der Klappe.", "Konzept · Magnet und Hall-Schalter"])],
+      ? ["Systems engineering · Interfaces", "One contact is still <span>free.</span>", "AI compares the pin assignment with the schematic. Contact A2 is available. Your team checks the mating connector, wiring harness and controller input.", "Q1 · Output stage for the fault signal"]
+      : ["Systems Engineering · Schnittstellen", "Ein Kontakt ist noch <span>frei.</span>", "Die KI gleicht Steckerbelegung und Schaltplan ab. Kontakt A2 ist frei. Ihr Team prüft, ob Gegenstecker, Kabelbaum und Steuerung dafür ausgelegt sind.", "Q1 · Ausgangsstufe für die Störmeldung"])],
     [58.6 / 66, ...(en
-      ? ["Release the PCB layout for ordering", "Is it the right <span>pin?</span>", "In this concept, AI drafts the schematic and PCB layout. Your team checks the signal path and approves the revision before ordering.", "Concept · Schematic and PCB layout"]
-      : ["Layout zur Bestellung freigeben", "Kommt das Signal am <span>richtigen Pin</span> an?", "In diesem Konzept entwirft die KI Schaltplan und Leiterplattenlayout. Ihr Team prüft den Signalweg und gibt den Stand vor der Bestellung frei.", "Konzept · Schaltplan und Leiterplattenlayout"])],
+      ? ["PCB layout · Release", "The <span>mould</span> stays as it is.", "In this example, AI updates the schematic and routes the signal to A2. Your team tests the new connection before release. The connector still fits the housing.", "Concept · PCB layout and wiring harness"]
+      : ["Leiterplattenlayout · Freigabe", "Das <span>Werkzeug</span> bleibt, wie es ist.", "Die KI ergänzt den Schaltplan und führt die Leiterbahn zu A2. Ihr Team prüft die Störmeldung vor der Freigabe. Der Stecker passt weiter ins Gehäuse.", "Konzept · Leiterplattenlayout und Kabelbaum"])],
     [65.9 / 66, ...(en
       ? ["Your project", "What did your last <span>change</span> cost?", "Tell us where your team had to redo work. In 30 minutes we’ll identify a task to test and how to measure the savings.", "Free consultation with Holger Peschke"]
       : ["Ihr Projekt", "Was hat Ihre letzte <span>Änderung</span> gekostet?", "Wir gehen die Änderung mit Ihnen durch. In 30 Minuten klären wir, wo KI Ihrem Team Arbeit abnehmen kann und wie wir die Ersparnis messen.", "Kostenloses Erstgespräch mit Holger Peschke"])]
@@ -197,21 +197,13 @@ export function enableIntro(hero, en, openLeadForm) {
     const boss = step === 9 && secs >= 44.48;
     const board = step === 11 || step === 12;
     const lens = $('#lens');
-    // Both endpoints come from the same camera as the last decoded board.
-    const pose = pcbPoints[boardFrame];
-    const visible = step === 11 && pose[11] - pose[5] > 139;
-    show($('#magnetGuide'), visible ? phase(52.6, 53.55, secs) * (1 - phase(55.84, 56.75, secs)) : 0);
-    if (visible) {
-      attr($('#magnetAxis'), 'd', `M${pose[4]} ${pose[5]+38} L${pose[10]} ${pose[11]-20}`);
-      attr($('#magnetSpot'), 'transform', `translate(${pose[10]} ${pose[11]})`);
-    }
     if (!boss && !board) {
       show(lens, 0);
       if (step === 10) {
         attr($('#boardView'), 'transform', 'scale(1)');
         show($('#pcbMark'), 0);
         show($('#pcbTrace'), 0);
-        $('#pcbLabel').textContent = en ? 'A17 · Flap closed' : 'A17 · Klappe geschlossen';
+        $('#pcbLabel').textContent = en ? 'A17 · Fault signal' : 'A17 · Störmeldung';
       }
       return;
     }
@@ -224,6 +216,7 @@ export function enableIntro(hero, en, openLeadForm) {
     const view = boss ? $('#bossView') : $('#boardView');
     attr(view, 'transform', `translate(${left} ${top}) scale(${scale})`);
     let x, y, fx, fy, zoom;
+    const calloutRadius = boss ? 37 : step === 12 ? 15.5 : 27;
     if (boss) {
       [x,y] = bossPoint;
       fx = x;
@@ -236,18 +229,21 @@ export function enableIntro(hero, en, openLeadForm) {
       y = pts[pin ? 7 : 5];
       const dy = pts[5] - pcbPoints[pcbPoints.length - 1][5];
       const along = phase(55.84, 57.96, secs);
-      fx = 610 + 49 * along;
-      fy = 255 + dy + 77 * along;
-      zoom = 2.48 - .46 * along;
+      fx = 649 + 10 * along;
+      fy = 287 + dy + 79 * along;
+      zoom = 2.45 + .62 * along;
       show($('#pcbMark'), level);
       show($('#pcbTrace'), level);
       attr($('#pcbTrace'), 'transform', `translate(0 ${dy})`);
-      attr($('#sensorNet'), 'stroke-dashoffset', String(1 - phase(53.3, 54.45, secs)));
+      attr($('#signalZoom'), 'transform', `translate(0 ${dy})`);
+      attr($('#driveNet'), 'stroke-dashoffset', String(1 - phase(53.3, 54.45, secs)));
       attr($('#connectorNet'), 'stroke-dashoffset', String(1 - phase(56.12, 58.42, secs)));
-      attr($('#pcbLead'), 'd', pin ? `M${x-26} ${y+26} L275 754 H52` : `M${x-32} ${y+19} L148 ${y+135} L70 754 H52`);
+      attr($('#pcbTarget'), 'r', calloutRadius);
+      attr($('#pcbTarget'), 'stroke-width', pin ? 3.5 : 5);
+      attr($('#pcbLead'), 'd', pin ? `M${x-11} ${y+11} L275 754 H52` : `M${x-23} ${y+14} L148 ${y+135} L70 754 H52`);
       attr($('#pcbTarget'), 'cx', x);
       attr($('#pcbTarget'), 'cy', y);
-      const label = pin ? (en ? 'X1 · Signal contact' : 'X1 · Signalkontakt') : (en ? 'U1 · Hall switch' : 'U1 · Hall-Schalter');
+      const label = pin ? (en ? 'X1 · Contact A2' : 'X1 · Kontakt A2') : (en ? 'Q1 · Output stage' : 'Q1 · Ausgangsstufe');
       if ($('#pcbLabel').textContent !== label) $('#pcbLabel').textContent = label;
     }
 
@@ -257,7 +253,7 @@ export function enableIntro(hero, en, openLeadForm) {
     show($('#pcbDetail'), board ? 1 : 0);
     const cx = 953 + 130 * (1 - level), cy = 224 - 62 * (1 - level);
     const ax = left + x * scale, ay = top + y * scale;
-    const margin = 37 * scale / Math.hypot(cx - ax, cy - ay);
+    const margin = calloutRadius * scale / Math.hypot(cx - ax, cy - ay);
     attr($('#lensLink'), 'd', `M${ax+(cx-ax)*margin} ${ay+(cy-ay)*margin} L${cx} ${cy}`);
     attr($('#lensMount'), 'transform', `translate(${cx} ${cy}) scale(${.55+.45*level})`);
     attr($('#lensArc'), 'transform', `rotate(${-150 + 85*level + (board ? 84*phase(55.84,57.96,secs) : 0)})`);
@@ -329,6 +325,11 @@ export function enableIntro(hero, en, openLeadForm) {
       lastHousing = frame;
     }
     const preview = step === 9 && cursor >= 262;
+    if (mech && $('#signalDetail').hasAttribute('data-src')) {
+      const detail = $('#signalDetail');
+      detail.setAttribute('href', detail.getAttribute('data-src'));
+      detail.removeAttribute('data-src');
+    }
     if (!imagesLinked && (step === 8 || step === 9)) {
       for (const el of $$('#werkBild image[data-src], #macroView image[data-src]')) {
         el.setAttribute('href', el.getAttribute('data-src'));
@@ -670,9 +671,27 @@ export function enableIntro(hero, en, openLeadForm) {
   });
   setProfile(0);
   const names = ['reqLine', 'aSys', 'aSch', 'aPcb', 'aCad', 'aTest'];
-  const states = [[en ? "A17 · The actuator opens and closes the flap." : 'A17 · Der Antrieb öffnet und schließt die Klappe.', en ? "The actuator follows the motion command." : 'Der Antrieb folgt dem Fahrbefehl.', en ? "Design the motor control and power supply." : 'Motoransteuerung und Versorgung auslegen.', en ? "Provide power and motor connections." : 'Anschlüsse für Versorgung und Motor vorsehen.', en ? "Design the housing and output shaft." : 'Gehäuse und Abtriebswelle auslegen.', en ? "Does the flap open and close on command?" : 'Öffnet und schließt die Klappe auf Befehl?'], names.map(id => $('#' + id).textContent)];
+  const states = [[
+    en ? 'A17 · The actuator opens and closes the flap.' : 'A17 · Der Antrieb öffnet und schließt die Klappe.',
+    en ? 'The actuator follows the motion command. It has no separate fault output.' : 'Der Antrieb folgt dem Fahrbefehl. Ein eigener Störausgang ist bisher nicht vorgesehen.',
+    en ? 'Nine of the ten contacts have a function. X1/A2 is reserved.' : 'Neun der zehn Kontakte haben eine Funktion. X1/A2 ist als Reserve markiert.',
+    en ? 'The pad for A2 is present but unconnected.' : 'Das Lötauge für A2 ist vorhanden und unbeschaltet.',
+    en ? 'The ten-pin connector fits the existing opening.' : 'Der zehnpolige Stecker passt ins Gehäusefenster.',
+    en ? 'Does the flap open and close on command?' : 'Öffnet und schließt die Klappe auf Befehl?'
+  ], names.map(id => $('#' + id).textContent)];
+  function showFault(fault) {
+    $('#normal').setAttribute('aria-pressed', String(!fault));
+    $('#fault').setAttribute('aria-pressed', String(fault));
+    val('lineLevel', fault ? 'A2 · LOW' : 'A2 · HIGH');
+    val('lineState', fault
+      ? en ? 'U1 switches Q1 on. A2 goes low and the controller reads a fault.' : 'U1 schaltet Q1 ein. Q1 zieht A2 auf Masse. Die Steuerung erkennt die Störung.'
+      : en ? 'Q1 is off. A pull-up at the external controller holds A2 high.' : 'Q1 sperrt. Ein Pull-up-Widerstand an der externen Steuerung hält A2 auf High-Pegel.');
+  }
+  listen($('#normal'), 'click', () => showFault(false));
+  listen($('#fault'), 'click', () => showFault(true));
   ['v1', 'v2'].forEach((id, j) => listen($('#' + id), 'click', () => {
     $('#signal').hidden = j === 0;
+    showFault(false);
     names.forEach((n, i) => val(n, states[j][i]));
     $('#v1').setAttribute('aria-pressed', String(j === 0));
     $('#v2').setAttribute('aria-pressed', String(j === 1));
@@ -761,7 +780,9 @@ export function enableIntro(hero, en, openLeadForm) {
   // or interfering with the page's section links and scroll navigation.
   function openDetailLink() {
     const hash = window.location?.hash;
-    const target = hash === '#schraubdom' ? 9 : hash === '#hall-sensor' ? 11 : -1;
+    // Keep previously shared bookmarks working.
+    const target = hash === '#schraubdom' ? 9 : hash === '#a17' ? 10 :
+      hash === '#stoermeldung' || hash === '#hall-sensor' ? 11 : hash === '#kontakt-a2' ? 12 : -1;
     if (target < 0) return;
     halt();
     touched = false;

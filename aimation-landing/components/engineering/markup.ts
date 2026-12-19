@@ -269,29 +269,25 @@ export function storyMarkup(en: boolean) {
 <image id="gehImage" width="1200" height="860" preserveAspectRatio="xMidYMid meet" href="/images/engineering/0dbf3bd7a01ca2.webp"/>
 </g>
 <g id="werkBild" opacity="0">
-  <g id="bossView"><g id="bossArt"><image data-src="/images/engineering/4ef88a2d85750d.webp" width="1200" height="860" id="modellA"/>
-     <image data-src="/images/engineering/985257fe39b9a2.webp" width="1200" height="860" id="modellB" opacity="0"/></g>
+  <g id="bossView"><g id="bossArt"><image data-src="/images/engineering/a39a27efe12dd4.webp" width="1200" height="860" id="modellA"/>
+     <image data-src="/images/engineering/869f48b59afb92.webp" width="1200" height="860" id="modellB" opacity="0"/></g>
      <g id="domRing" transform="translate(555.58 495.71)"><ellipse rx="39" ry="33" fill="none" stroke="#f90093" stroke-width="5"/>
 <path d="M-26 25L-282 255H-480" fill="none" stroke="#faf9f7" stroke-width="2.8"/></g></g>
      <g fill="#faf9f7" font-family="Space,Arial,sans-serif"><text x="60" y="808" id="wgThread" font-size="41" font-weight="550">${en ? "PT 30 · Boss Ø 6 mm" : "PT 30 · Dom Ø 6 mm"}</text></g>
     </g>
 <g id="pcb" opacity="0">
 <g id="boardView"><g id="pcbArt">
-<image id="pcbFrame" width="1200" height="860" href="/images/engineering/e904c4a7d25d7f.webp"/>
+<image id="pcbFrame" width="1200" height="860" href="/images/engineering/674f47912c5a1b.webp"/>
 <!-- Trace centres in the top frame. Only the vertical offset changes as the PCB seats. -->
-<g id="pcbTrace" stroke-linecap="round" stroke-linejoin="round" opacity="0">
-  <path id="sensorNet" d="M586 257L602 263L624 256L638 260" stroke="#faf9f7" stroke-width="3.3" pathLength="1" stroke-dasharray="1 1"/>
-  <path id="connectorNet" d="M654 279L642 302L673 363L655 395" stroke="#faf9f7" stroke-width="3.3" pathLength="1" stroke-dasharray="1 1"/>
-</g></g>
-<g id="magnetGuide" opacity="0" fill="none" stroke="#faf9f7" stroke-width="2.8">
-  <path id="magnetAxis" stroke-dasharray="7 7"/>
-  <g id="magnetSpot"><ellipse rx="20" ry="16"/><path d="M-19 6L-107 60H-163"/>
-    <text x="-174" y="71" text-anchor="end" fill="#faf9f7" stroke="#071013" stroke-width="6" paint-order="stroke" font-size="33" font-weight="550">Magnet</text>
+<g id="pcbTrace" opacity="0">
+  <g id="signalTraces" fill="none" stroke="#faf9f7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path id="driveNet" d="M653 284L646 294.5L625 301L615 320L624 323" pathLength="1" stroke-dasharray="1 1"/>
+    <path id="connectorNet" d="M653 327L661 330L675.5 357.6L660 387" pathLength="1" stroke-dasharray="1 1"/>
   </g>
-</g>
+</g></g>
 <g id="pcbMark">
 <path id="pcbLead" stroke="#faf9f7" fill="none" stroke-width="3"/><circle id="pcbTarget" r="37" fill="#f90093" fill-opacity=".09" stroke="#f90093" stroke-width="5"/></g></g>
-<text id="pcbLabel" x="48" y="808" font-size="39" font-weight="550" fill="#faf9f7">${en ? "A17 · Flap closed" : "A17 · Klappe geschlossen"}</text></g>
+<text id="pcbLabel" x="48" y="808" font-size="39" font-weight="550" fill="#faf9f7">${en ? "A17 · Fault signal" : "A17 · Störmeldung"}</text></g>
 <!-- The PCB view tracks the decoded frame. A separate close-up shows the web on each boss. -->
 <defs>
   <clipPath id="loupeCut"><circle r="192"/></clipPath>
@@ -312,7 +308,12 @@ export function storyMarkup(en: boolean) {
     <g clip-path="url(#loupeCut)">
       <g id="inspection">
         <use id="bossDetail" href="#bossArt"/>
-        <use id="pcbDetail" href="#pcbArt"/>
+        <g id="pcbDetail"><use href="#pcbArt"/>
+          <g id="signalZoom">
+            <image id="signalDetail" data-src="/images/engineering/9dc787386a9fdb.webp" x="474" y="183" width="360" height="258"/>
+            <use href="#signalTraces"/>
+          </g>
+        </g>
       </g>
       <g id="macroView" opacity="0">
         <image id="macroA" data-src="/images/engineering/dbb6f32d9052b5.webp" x="-302" y="-216.44" width="604" height="432.88"/>
@@ -338,7 +339,7 @@ export function storyMarkup(en: boolean) {
     </div>
   </div>
 </div>
-<figcaption class="sr">${runtime} ${en ? "minutes for model and drawing before review." : "Minuten für Modell und Zeichnung vor der Prüfung."} ${en ? "The main view expands into the original A2 sheet from the timed trial. The full A2 drawing includes all views, five sections and four detail views, with dimensions and tolerances. Compare the section lengths in the STEP model with the drawing. The plastic housing opens to show six bosses. A rib joins each boss to the wall. Compare two sizes of thread-forming screws, then follow A17 from the magnet on the output shaft to the Hall switch and connector." : "Aus der Hauptansicht entsteht das vollständige A2-Blatt aus dem Zeitversuch. Die vollständige A2-Zeichnung enthält alle Ansichten, fünf Schnitte und vier Detailansichten mit Maßen und Toleranzen. Vergleichen Sie die beiden Absatzlängen im STEP-Modell mit der Zeichnung. Danach öffnet sich ein Kunststoffgehäuse. Ein Steg verbindet jeden der sechs Schraubdome mit der Gehäusewand. Vergleichen Sie zwei Schraubengrößen für die Direktverschraubung. Verfolgen Sie A17 vom Magneten auf der Abtriebswelle über den Hall-Schalter bis zum Stecker."}</figcaption>
+<figcaption class="sr">${runtime} ${en ? "minutes for model and drawing before review." : "Minuten für Modell und Zeichnung vor der Prüfung."} ${en ? "The main view expands into the original A2 sheet from the timed trial. The full A2 drawing includes all views, five sections and four detail views, with dimensions and tolerances. Compare the section lengths in the STEP model with the drawing. The plastic housing opens to show six bosses. A rib joins each boss to the wall. Compare two sizes of thread-forming screws, then follow requirement A17 from the actuator controller through the output stage to spare contact A2 on connector X1." : "Aus der Hauptansicht entsteht das vollständige A2-Blatt aus dem Zeitversuch. Die vollständige A2-Zeichnung enthält alle Ansichten, fünf Schnitte und vier Detailansichten mit Maßen und Toleranzen. Vergleichen Sie die beiden Absatzlängen im STEP-Modell mit der Zeichnung. Danach öffnet sich ein Kunststoffgehäuse. Ein Steg verbindet jeden der sechs Schraubdome mit der Gehäusewand. Vergleichen Sie zwei Schraubengrößen für die Direktverschraubung. Verfolgen Sie die neue Störmeldung aus A17 vom Mikrocontroller über die Ausgangsstufe bis zum Reservekontakt A2 am Stecker X1."}</figcaption>
 </figure>
 </div>
 <div class="wrap lower">
@@ -416,29 +417,38 @@ export function storyMarkup(en: boolean) {
   <p>${en ? "The 5 mm clearance is a fictional company rule. Boss and pilot diameters are starting values. Verify material grade, installation torque and clamp load on the actual part before release." : "Die 5 mm sind eine fiktive Werksvorgabe. Dom- und Kernlochdurchmesser sind Richtwerte. Vor der Freigabe prüfen Sie die konkrete Werkstofftype, das Anziehdrehmoment und die Vorspannkraft am Bauteil."}</p>
   <a class="jointSource" href="https://www.ejot.ch/medias/sys_master/Industry_Flyer/Industry_Flyer/h59/hd9/9331657768990/EJOT-DELTA-PT-Flyer-08.23-de.pdf" target="_blank" rel="noopener noreferrer">${en ? "EJOT DELTA PT® design guidance (German PDF) ↗" : "EJOT DELTA PT® · Auslegung des Schraubdoms (PDF) ↗"}</a>
   </dialog><dialog id="trace" aria-labelledby="traceHead"><header><span id="traceHead">${en ? "A17 · Trace a change" : "A17 · Änderung verfolgen"}</span><form method="dialog">
-<button class="round" aria-label="${en ? "Close" : "Schließen"}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#close"/></svg></button></form></header><p class="lead">${en ? "The customer needs position feedback. Compare the impact on your team." : "Der Kunde braucht eine Rückmeldung. Vergleichen Sie, was sich für Ihr Team ändert."}</p>
+<button class="round" aria-label="${en ? "Close" : "Schließen"}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#close"/></svg></button></form></header><p class="lead">${en ? "A spare contact could save a mould change. Compare the two revisions." : "Ein Reservekontakt kann einen Werkzeugumbau sparen. Vergleichen Sie die beiden Änderungsstände."}</p>
 <div class="revs" role="group" aria-label="${en ? "Select a revision" : "Anforderungsstand auswählen"}">
 <button id="v1" aria-pressed="false">${en ? "Revision 01" : "Stand 01"}</button>
 <button id="v2" aria-pressed="true">${en ? "Revision 02" : "Stand 02"}</button></div>
 <div aria-live="polite" id="changes">
-<p id="reqLine">${en ? "A17 · The actuator must also report the closed position to the controller." : "A17 · Der Antrieb meldet zusätzlich die geschlossene Endlage an die Steuerung."}</p>
-<figure id="signal" aria-label="${en ? "Simplified signal path for A17" : "Vereinfachter Signalweg für A17"}">
-<svg viewBox="0 0 760 145" role="img" aria-labelledby="sigH" width="100%" style="display:block">
-<title id="sigH">${en ? "A magnet on the shaft actuates Hall switch U1. U2 processes the signal and sends it to connector X1." : "Ein Magnet auf der Welle betätigt den Hall-Schalter U1. U2 verarbeitet das Signal und gibt es an Stecker X1 aus."}</title>
-<g stroke="#829298" stroke-width="1.5" fill="#071013"><rect x="4" y="16" width="188" height="112" rx="8"/><rect x="273" y="16" width="214" height="112" rx="8"/><rect x="568" y="16" width="188" height="112" rx="8"/></g>
-<path d="M192 72H268m-13-12 13 12-13 12M487 72H563m-13-12 13 12-13 12" stroke="#f90093" stroke-width="4" fill="none"/>
+<p id="reqLine">${en ? "A17 · The actuator opens and closes the flap and reports a fault on a dedicated output." : "A17 · Der Antrieb öffnet und schließt die Klappe und meldet eine Störung über einen eigenen Ausgang."}</p>
+<figure id="signal" aria-label="${en ? "Illustrative fault output" : "Beispiel für einen Störausgang"}">
+<svg viewBox="0 0 760 166" role="img" aria-labelledby="sigH" width="100%" style="display:block">
+<title id="sigH">${en ? "Controller U1 drives Q1. The drain connects to A2, the second pad on the inner row of X1." : "Der Mikrocontroller U1 steuert Q1 an. Der Drainanschluss führt zum zweiten Lötauge der inneren Reihe an X1, Kontakt A2."}</title>
+<g stroke="#829298" stroke-width="1.5" fill="#071013"><rect x="4" y="12" width="204" height="138" rx="8"/><rect x="278" y="12" width="204" height="138" rx="8"/><rect x="552" y="12" width="204" height="138" rx="8"/></g>
+<path d="M208 80H267m-12-10 12 10-12 10M482 80H541m-12-10 12 10-12 10" stroke="#f90093" stroke-width="4" fill="none"/>
 <g font-family="Space,Arial,sans-serif" fill="#faf9f7" font-size="29" text-anchor="middle" font-weight="550">
-<text x="98" y="98" font-size="26">${en ? "Hall switch" : "Hall-Schalter"}</text><text x="380" y="98">${en ? "Processing" : "Auswertung"}</text><text x="662" y="98">${en ? "Connector" : "Stecker"}</text>
-<g fill="#c0cdd2" font-size="25"><text x="98" y="55">U1</text><text x="380" y="55">U2</text><text x="662" y="55">X1</text></g>
+<text x="106" y="104">Controller</text><text x="380" y="104">MOSFET</text>
+<text x="106" y="60">U1</text><text x="380" y="60">Q1</text><text x="654" y="52" id="lineLevel">A2 · HIGH</text></g>
+<g fill="#071013" stroke="#d4dfe3" stroke-width="2.5">
+<circle cx="586" cy="82" r="10"/><circle cx="620" cy="82" r="11" fill="#f90093" stroke="#faf9f7"/>
+<circle cx="654" cy="82" r="10"/><circle cx="688" cy="82" r="10"/><circle cx="722" cy="82" r="10"/>
+<circle cx="586" cy="116" r="10"/><circle cx="620" cy="116" r="10"/><circle cx="654" cy="116" r="10"/><circle cx="688" cy="116" r="10"/><circle cx="722" cy="116" r="10"/>
 </g></svg>
-<figcaption>${en ? "Signal path · Schematic" : "Signalweg · Prinzipdarstellung"}</figcaption></figure>
+<figcaption>${en ? "X1 · PCB viewed from the component side, connector at the bottom" : "X1 · Blick auf die Bestückungsseite der Platine, Stecker unten"}</figcaption>
+<div class="revs" role="group" aria-label="${en ? "Select an operating state" : "Betriebszustand auswählen"}">
+<button type="button" id="normal" aria-pressed="true">${en ? "Normal operation" : "Normalbetrieb"}</button>
+<button type="button" id="fault" aria-pressed="false">${en ? "Fault" : "Störung"}</button></div>
+<p id="lineState">${en ? "Q1 is off. A pull-up at the external controller holds A2 high." : "Q1 sperrt. Ein Pull-up-Widerstand an der externen Steuerung hält A2 auf High-Pegel."}</p>
+</figure>
 <dl>
-<div><dt>${en ? "Systems engineering" : "Systems Engineering"}</dt><dd id="aSys">${en ? "A magnet moves with the output shaft. The Hall switch senses the shaft position indirectly. Check the coupling to the flap and the allowed play." : "Ein Magnet auf der Abtriebswelle schaltet U1. Das Signal zeigt die Stellung der Welle an. Wie viel Spiel lässt die Kopplung zur Klappe zu?"}</dd></div>
-<div><dt>${en ? "Schematic" : "Schaltplan"}</dt><dd id="aSch">${en ? "Specify the supply and ground, the U1 output circuit and the signal level from U2 to X1." : "Versorgung und Masse festlegen. Ausgang von U1 beschalten und den Signalpegel von U2 zum Kontakt an X1 prüfen."}</dd></div>
-<div><dt>${en ? "PCB layout" : "Leiterplattenlayout"}</dt><dd id="aPcb">${en ? "Align the sensitive axis of U1 with the magnetic field at the closed stop. Check the X1 footprint and pin assignment." : "U1 in der Endlage über dem Magneten platzieren. Die empfindliche Achse am Magnetfeld ausrichten. Lochbild und Pinbelegung von X1 abgleichen."}</dd></div>
-<div><dt>${en ? "Mechanical design and CAD" : "Mechanik und CAD"}</dt><dd id="aCad">${en ? "Check magnet retention and polarity, full rotational clearance and the distance to the sensing element through the board." : "Magnetbefestigung und Polung prüfen. Über den ganzen Schwenkweg den Freigang und den Abstand zum Sensorelement durch die Platine kontrollieren."}</dd></div>
-<div><dt>${en ? "Functional test" : "Funktionstest"}</dt><dd id="aTest">${en ? "Measure operate and release points against the actual flap angle across temperature, gap and backlash limits. The closed signal must stay within the specified angle window." : "Beim Öffnen und Schließen die Schaltpunkte am tatsächlichen Klappenwinkel messen. Bleibt die Meldung bei Temperaturänderungen, Abstandstoleranzen und Spiel im zulässigen Winkelbereich?"}</dd></div>
-</dl></div><p>${en ? "Two illustrative revisions. Together we review which requirements, electronics and CAD tools can be connected. Your team reviews the proposal and approves the change." : "Beispiel mit zwei fiktiven Änderungsständen. Wir klären mit Ihnen, welche Werkzeuge für Anforderungen, Elektronik und CAD sich verbinden lassen. Ihr Team prüft die Vorschläge und gibt die Änderung frei."}</p></dialog><dialog id="drawing" aria-labelledby="dt"><header><span id="dt">${en ? "A2 · Original drawing from the trial" : "A2 · Originalzeichnung aus dem Zeitversuch"}</span><form method="dialog">
+<div><dt>${en ? "Systems engineering" : "Systems Engineering"}</dt><dd id="aSys">${en ? "Use the available input on the external controller. Check contact A2 on the mating connector, the additional wire and the common ground." : "Den freien Eingang der externen Steuerung zuordnen. Gegenkontakt A2, zusätzliche Ader im Kabelbaum und gemeinsame Masse prüfen."}</dd></div>
+<div><dt>${en ? "Schematic" : "Schaltplan"}</dt><dd id="aSch">${en ? "U1 drives the gate of Q1. The open-drain output is active low. Check the pull-up, input levels, current and protection circuit." : "U1 steuert das Gate von Q1 an. Der Open-Drain-Ausgang ist aktiv bei Low-Pegel. Pull-up, Eingangspegel, Strom und Schutzbeschaltung prüfen."}</dd></div>
+<div><dt>${en ? "PCB layout" : "Leiterplattenlayout"}</dt><dd id="aPcb">${en ? "Connect the drain of Q1 to X1/A2. Verify the netlist against the footprint and the mating view. The highlighted traces show the signal path." : "Den Drainanschluss von Q1 mit X1/A2 verbinden. Netzliste, Lötbild und Ansicht der Steckseite abgleichen. Markiert ist der Signalweg."}</dd></div>
+<div><dt>${en ? "Mechanical design and CAD" : "Mechanik und CAD"}</dt><dd id="aCad">${en ? "Check the board clearance and the mating connector in CAD. In this example the connector outline and housing opening stay the same." : "Bauraum für Platine und Gegenstecker im CAD prüfen. Im Beispiel bleiben die Außenkontur des Steckers und die Gehäuseöffnung gleich."}</dd></div>
+<div><dt>${en ? "Functional test" : "Funktionstest"}</dt><dd id="aTest">${en ? "Trigger and clear a fault and measure the level at the controller input. A broken wire can look like normal operation. This output alone does not detect it." : "Störung auslösen und zurücksetzen. Beide Pegel am Eingang der Steuerung messen. Bei einem Leitungsbruch kann der Eingang ebenfalls High anzeigen."}</dd></div>
+</dl></div><p>${en ? "Illustrative pin assignment and logic. Your team verifies the circuit and wiring before release." : "Pinbelegung und Schaltzustände sind beispielhaft. Ihr Team prüft Schaltung und Verkabelung vor der Freigabe."}</p></dialog><dialog id="drawing" aria-labelledby="dt"><header><span id="dt">${en ? "A2 · Original drawing from the trial" : "A2 · Originalzeichnung aus dem Zeitversuch"}</span><form method="dialog">
 <button class="round" aria-label="${en ? "Close drawing" : "Zeichnung schließen"}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#close"/></svg></button></form></header>
 <p>${en ? `Drawing AI2E-Welle-01, 29 November 2026. In ${shaftTrial.drawing} minutes, AI produced the complete A2 drawing with all views, five sections, four detail views, dimensions and tolerances.` : `AI2E-Welle-01 vom 29. November 2026. In ${shaftTrial.drawing} Minuten hat die KI die vollständige A2-Zeichnung mit allen Ansichten, fünf Schnitten und vier Detailansichten erstellt. Auch die Maße und Toleranzen sind eingetragen.`}</p>
 <p class="a2-note">${en ? "Draft before review. The material and approval fields are still open." : "Entwurfsstand vor der Prüfung. Werkstoff und Freigabe sind noch offen."}</p>
