@@ -29,12 +29,12 @@ export function storyMarkup(en: boolean) {
 <div class="atmos"><div class="photo"></div><div class="grid"></div><div class="light"></div></div>
 <div class="topspace" aria-hidden="true"></div>
 <div class="main">
-<div class="copy">
+<div class="copy"><div class="narrative">
 <h1 class="eyebrow" id="topic">${en ? "AI in product engineering" : "KI in der technischen Produktentwicklung"}</h1>
 <p id="statusTag" class="eyebrow" hidden></p>
 <h2 id="title">${en ? "We help you develop products <span>faster.</span>" : "Wir machen Ihre Entwicklung <span>schneller.</span>"}</h2>
 <p id="summary">${en ? "Your best engineers should be developing new products. How much time do they spend revising drawings, repeating checks or rebuilding existing parts from old drawings?" : "Ihre besten Ingenieure sollen neue Produkte entwickeln. Wie viel Zeit verlieren sie mit Änderungen und wiederkehrenden Prüfungen? Wie oft müssen sie Bauteile aus alten Zeichnungen nachkonstruieren?"}</p>
-<div id="werk" hidden><div role="group" aria-label="${en ? "Compare screw diameters" : "Schraubendurchmesser vergleichen"}" id="werkWahl">
+</div><div id="werk" hidden><div role="group" aria-label="${en ? "Compare screw diameters" : "Schraubendurchmesser vergleichen"}" id="werkWahl">
      <button id="regelA" type="button" aria-pressed="true" aria-controls="werkWerte werkBild">Ø 3 mm</button>
      <button id="regelB" type="button" aria-pressed="false" aria-controls="werkWerte werkBild">Ø 4 mm</button>
     </div>
@@ -42,7 +42,7 @@ export function storyMarkup(en: boolean) {
 <button id="talk" type="button" class="btn" aria-haspopup="dialog">${en ? "Free consultation " : "Erstgespräch "}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ext"/></svg></button>
 <button class="act" id="watch" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>
 <path id="playicon" d="M10 8l6 4-6 4Z" fill="currentColor"/></svg><span id="playtext">${en ? "See the test" : "Test ansehen"}</span></button>
-</div><div class="jump"><a id="to-costs" href="${en ? '/en' : ''}/wirtschaftlichkeit#zeitpotenzial" hidden>${en ? "Estimate time saved ↗" : "Zeitgewinn berechnen ↗"}</a><a id="film-links" href="#entwicklung-erleben" hidden>Videos ↓</a>
+</div><div class="jump"><span id="scrollCue" aria-hidden="true">${en ? "Scroll down" : "Scrollen"} ↓</span><a id="to-costs" href="${en ? '/en' : ''}/wirtschaftlichkeit#zeitpotenzial" hidden>${en ? "Estimate time saved ↗" : "Zeitgewinn berechnen ↗"}</a><a id="film-links" href="#entwicklung-erleben" hidden>Videos ↓</a>
 <a id="pilot-link" href="#prozess" hidden>${en ? "How it works and what it costs ↓" : "Ablauf und Preise ↓"}</a>
 <button type="button" class="open" aria-haspopup="dialog" hidden>${en ? "A2 drawing ↗" : "A2-Zeichnung ↗"}</button>
 <button type="button" id="toHousing">${en ? "Housing →" : "Gehäuse →"}</button>
@@ -343,7 +343,7 @@ export function storyMarkup(en: boolean) {
 </figure>
 </div>
 <div class="wrap lower">
-<div class="score"><span id="caption" data-model-minutes="${shaftTrial.model}" data-drawing-minutes="${shaftTrial.drawing}">${en ? `In-house trial · CAD in ${shaftTrial.model} minutes · Drawing in ${shaftTrial.drawing} minutes` : `Eigener Test · CAD in ${shaftTrial.model} Minuten · Zeichnung in ${shaftTrial.drawing} Minuten`}</span><div class="switch"><span id="hint">${en ? "Scroll or choose a chapter" : "Scrollen oder Kapitel wählen"}</span>
+<div class="score"><span id="caption" data-model-minutes="${shaftTrial.model}" data-drawing-minutes="${shaftTrial.drawing}">${en ? `In-house trial · CAD in ${shaftTrial.model} minutes · Drawing in ${shaftTrial.drawing} minutes` : `Eigener Test · CAD in ${shaftTrial.model} Minuten · Zeichnung in ${shaftTrial.drawing} Minuten`}</span><div class="switch"><a id="skipStory" href="#holger-peschke">${en ? "Skip story" : "Überspringen"} ↓</a><span id="hint">${en ? "Scroll or choose a chapter" : "Scrollen oder Kapitel wählen"}</span>
 <button class="round" id="previous" aria-label="${en ? "Previous step" : "Vorheriger Schritt"}" disabled><svg class="icon" viewBox="0 0 24 24" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button>
 <button class="round" id="next" aria-label="${en ? "Next step" : "Nächster Schritt"}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
 <nav class="flow" aria-label="${en ? "Shaft and flap actuator in fourteen chapters" : "Welle und Klappenantrieb in vierzehn Kapiteln"}">

@@ -26,7 +26,9 @@ export function enableIntro(hero, en, openLeadForm) {
     photo = $('.photo'),
     dots = $$('.flow button');
   const still = matchMedia('(prefers-reduced-motion: reduce)'),
-    wide = matchMedia('(min-width:901px) and (min-height:621px)');
+    wide = matchMedia('(min-width:901px) and (min-height:621px)'),
+    phone = matchMedia('(max-width:600px) and (orientation:portrait), (pointer:coarse) and (max-width:900px) and (max-height:500px)'),
+    portrait = matchMedia('(max-width:600px) and (orientation:portrait) and (min-height:540px)');
   const modelMinutes = $('#caption').getAttribute('data-model-minutes');
   const drawingMinutes = $('#caption').getAttribute('data-drawing-minutes');
   const annualExample = $('#annual-example').textContent;
@@ -85,11 +87,12 @@ export function enableIntro(hero, en, openLeadForm) {
     running = false,
     fromTime = 0,
     fromProgress = 0,
-    active = true,
+    active = false,
+    mobile = false,
     animId = 0,
     animating = false;
-  const desktop = () => wide.matches && !still.matches;
-  // The desktop track and sticky stage have viewport-based heights.
+  const canScroll = () => !still.matches && (wide.matches || portrait.matches);
+  // Both sticky layouts use a stable scroll distance, even while Safari's toolbar moves.
   // Read them once after layout changes, outside the playback loop.
   let scrollSpan = 1;
   const clamp = n => Math.min(1, Math.max(0, n));
@@ -281,6 +284,7 @@ export function enableIntro(hero, en, openLeadForm) {
       $('#toWerk').hidden = step >= 10;
       $('#to-costs').hidden = step !== 6;
       $('#film-links').hidden = step < 6 || step === 13;
+      $('#scrollCue').hidden = step !== 0;
       $('#toHousing').hidden = step >= 7;
       $('#toRules').hidden = step < 7 || step === 13;
       $('.jump .open').hidden = step < 2 || step >= 6;
@@ -300,7 +304,7 @@ export function enableIntro(hero, en, openLeadForm) {
       dots.forEach((b, k) => k === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
       $('#announce').textContent = step + 1 + (en ? " of 14. " : ' von 14. ') + label + '. ' + title.textContent + ' ' + summary.textContent + (step === 1 || step === 3 ? ' ' + capt : '') + (step === 6 ? ' ' + $('#time-note').textContent : '');
       if (entered) focusChapter(step);
-      if (!still.matches && !animating && copy.animate && entered && p > 0) copy.animate([{
+      if (!mobile && !still.matches && !animating && copy.animate && entered && p > 0) copy.animate([{
         opacity: .55,
         transform: 'translateY(6px)'
       }, {
@@ -376,16 +380,38 @@ export function enableIntro(hero, en, openLeadForm) {
     [.456, -19,  9, 18, -6], [.464, -3, 18, 19, 2], [.472, 15, 16, 22, 7],
     [.477, -10, 14, 12,  3], [.482,  4, 17, 15,-3], [.487, 10, 13, 18, 4]
   ];
+  const rig = $('.a2-rig');
+  // Group the eleven original ink masks by view. Let each group arrive before
+  // moving the focus to the next part of the sheet on a small screen.
+  const phoneArrivals = [.435, .451,.455,.459,.463, .474,.479,.484, .496,.500,.504];
+  const drawingCaptions = en
+    ? ['Main view', 'Four detail views', 'Five sections', 'Fits and title block']
+    : ['Hauptansicht', 'Vier Detailansichten', 'Fünf Schnitte', 'Passungen und Schriftfeld'];
+  function frameDrawing(t) {
+    // Follow the longitudinal view, the details on the right, then the sections.
+    // Always return to the undistorted full sheet before the dimension check.
+    const details = phase(.447, .470, t);
+    const sections = phase(.470, .495, t);
+    const rest = phase(.495, .532, t);
+    const zoom = 1 + .53 * (1 - details) + .28 * (details - sections) + .11 * (sections - rest);
+    const x = 20 * (1 - details) - 13 * (details - sections);
+    const y = 16 * (1 - details) + 10 * (details - sections) - 5 * (sections - rest);
+    rig.style.transform = rest === 1 ? '' : `translate3d(${x}%,${y}%,0) scale(${zoom})`;
+    const i = t < .451 ? 0 : t < .474 ? 1 : t < .496 ? 2 : 3;
+    const caption = t >= .435 && t < .527 ? drawingCaptions[i] : chapters[3][4];
+    if ($('#caption').textContent !== caption) $('#caption').textContent = caption;
+  }
   let sheetActive = false;
   function drawSheet(t) {
-    const fade = phase(.435, .463, t) * (1 - phase(.589, .619, t));
+    if (mobile && step === 3) frameDrawing(t);
+    const fade = phase(.435, mobile ? .447 : .463, t) * (1 - phase(.589, .619, t));
     if (!fade && !sheetActive) return;
     sheetActive = fade > 0;
     folio.style.visibility = sheetActive ? 'visible' : 'hidden';
     folio.style.opacity = String(fade);
     $('#scene').style.opacity = String(1 - fade);
     if (!sheetActive) return;
-    const enter = 1 - phase(.435, .533, t);
+    const enter = 1 - phase(.435, mobile ? .467 : .533, t);
     const leave = phase(.58, .621, t);
     const settle = 1 - phase(.528, .574, t);
     const table = $('.a2-sheet');
@@ -395,15 +421,16 @@ export function enableIntro(hero, en, openLeadForm) {
     const glint = $('.a2-glint');
     glint.style.backgroundPosition = (100 - 100 * phase(.462,.552,t)) + '% 0';
     glint.style.opacity = String(1 - phase(.534, .555, t));
-    const landed = t >= .525;
+    const landed = t >= (mobile ? .529 : .525);
     full.style.visibility = landed ? 'visible' : 'hidden';
     $('.a2-frame').style.visibility = landed ? 'hidden' : 'visible';
     ink.forEach((plane, i) => {
       plane.style.visibility = landed ? 'hidden' : 'visible';
       if (landed) return;
-      const [start, x, y, z, roll] = arrivals[i];
-      const remaining = 1 - phase(start, start + .036, t);
-      plane.style.opacity = String(phase(start, start + .012, t));
+      const [original, x, y, z, roll] = arrivals[i];
+      const start = mobile ? phoneArrivals[i] : original;
+      const remaining = 1 - phase(start, start + (mobile ? .022 : .036), t);
+      plane.style.opacity = String(phase(start, start + (mobile ? .006 : .012), t));
       plane.style.transform = `translate3d(${x*remaining}%,${y*remaining}%,${z*remaining}cqw) rotateX(${-18*remaining}deg) rotateZ(${roll*remaining}deg)`;
     });
   }
@@ -488,13 +515,19 @@ export function enableIntro(hero, en, openLeadForm) {
     attr($('#playicon'), 'd', 'M10 8l6 4-6 4Z');
     attr(watch, 'aria-pressed', 'false');
   }
-  // Reserve the first eighth of the scroll distance for the promise and measured example.
-  // Position and its inverse share the same breakpoints so playback never jumps on pause.
-  const scrollEnds = ends.map((_, i) => .125 + .875 * i / (ends.length - 1));
-  const scrollPosition = n => Math.round(mapTime(n, ends, scrollEnds) * scrollSpan);
-  const scrollProgress = () => mapTime(clamp(scrollY / scrollSpan), scrollEnds, ends);
+  // One reversible map for touch scrolling, playback, links and chapter buttons.
+  // Chapter 04 gets two screenfuls on phones, with most of that travel spent
+  // assembling the drawing and a deliberate hold on the complete sheet.
+  const desktopStops = ends.map((_, i) => .125 + .875 * i / (ends.length - 1));
+  const phoneStops = [.07,.13,.22,.42,.48,.53,.59,.65,.71,.79,.84,.90,.96,1];
+  const sheetStops = [.435,.451,.474,.496,.529,.589].map(t => t * 34 / 66);
+  const insertDrawing = (list, extra) => [...list.slice(0,3), ...extra, ...list.slice(3)];
+  const phoneTimes = insertDrawing(ends, sheetStops);
+  const phoneTravel = insertDrawing(phoneStops, [.237,.258,.286,.311,.348,.396]);
+  const scrollPosition = n => Math.round(mapTime(n, mobile ? phoneTimes : ends, mobile ? phoneTravel : desktopStops) * scrollSpan);
+  const scrollProgress = () => mapTime(clamp(scrollY / scrollSpan), mobile ? phoneTravel : desktopStops, mobile ? phoneTimes : ends);
   function place(n) {
-    if (desktop()) {
+    if (active) {
       const top = scrollPosition(n);
       if (Math.round(scrollY) !== top) window.scrollTo(0, top);
     }
@@ -520,24 +553,29 @@ export function enableIntro(hero, en, openLeadForm) {
     }
     playId = requestAnimationFrame(tick);
   }
+  function showPause() {
+    $('#playtext').textContent = 'Pause';
+    $('#playicon').setAttribute('d', 'M9 8h2v8H9zM13 8h2v8h-2z');
+    watch.setAttribute('aria-pressed', 'true');
+  }
   function play() {
     if (still.matches) return;
-    if (animating) halt();
-    if (running) {
+    if (running || (animating && watch.getAttribute('aria-pressed') === 'true')) {
       halt();
       return;
     }
+    if (animating) halt();
     if (p >= .997) place(0);
-    if (!desktop() && scrollY > track.offsetHeight) window.scrollTo(0, 0);
+    if (!active && scrollY > track.offsetHeight) window.scrollTo(0, 0);
     if (p === 0) turn(0);
     fromTime = performance.now();
     fromProgress = p;
     running = true;
-    $('#playtext').textContent = 'Pause';
-    $('#playicon').setAttribute('d', 'M9 8h2v8H9zM13 8h2v8h-2z');
-    watch.setAttribute('aria-pressed', 'true');
+    showPause();
     playId = requestAnimationFrame(tick);
   }
+  const flightClock = [.10,.26,.48,.67,.93,1];
+  const flightProgress = [.435,.451,.474,.496,.529,.574].map(t => (t - .414) / .16);
   function jump(k) {
     halt();
     if (k > 13) {
@@ -546,8 +584,9 @@ export function enableIntro(hero, en, openLeadForm) {
     }
     const j = Math.max(0, k),
       target = chapters[j][0],
-      revealSheet = j === 3 && step !== 3 && !still.matches,
-      start = revealSheet ? (step === 2 ? p : .423 * 34 / 66) : p;
+      revealSheet = j === 3 && (phone.matches || step !== 3) && !still.matches,
+      replay = revealSheet && phone.matches,
+      start = replay ? .414 * 34 / 66 : revealSheet && step !== 2 ? .423 * 34 / 66 : p;
     // A direct chapter choice should not flash through every intermediate scene.
     if (still.matches || (!revealSheet && Math.abs(step - j) > 1) || Math.abs(start - target) < .015) {
       place(target);
@@ -555,12 +594,16 @@ export function enableIntro(hero, en, openLeadForm) {
       return;
     }
     const startTime = performance.now(),
-      duration = revealSheet ? 1560 : 400 + Math.min(580, Math.abs(start - target) * 1600);
+      duration = replay ? 5600 : revealSheet ? 1560 : (mobile ? 920 : 400) + Math.min(580, Math.abs(start - target) * 1600);
     animating = true;
+    if (replay) showPause();
     function move(now) {
       if (!animating) return;
       const u = clamp((now - startTime) / duration);
-      place(start + (target - start) * ease(u));
+      if (replay) {
+        const fraction = mapTime(u, flightClock, flightProgress);
+        place(start + (target - start) * fraction);
+      } else place(start + (target - start) * ease(u));
       if (u < 1) animId = requestAnimationFrame(move);else {
         animating = false;
         halt();
@@ -570,7 +613,7 @@ export function enableIntro(hero, en, openLeadForm) {
   }
   function update() {
     paintId = 0;
-    if (running || animating || !desktop()) return;
+    if (running || animating || !active) return;
     const y = scrollProgress();
     if (Math.abs(y - p) > .0001) {
       draw(y);
@@ -578,19 +621,34 @@ export function enableIntro(hero, en, openLeadForm) {
     }
   }
   function scroll() {
-    if (!paintId && !running && !animating && desktop()) paintId = requestAnimationFrame(update);
+    if (!paintId && !running && !animating && active) paintId = requestAnimationFrame(update);
   }
   function resize() {
     halt();
-    const d = desktop();
-    scrollSpan = Math.max(1, track.offsetHeight - stage.offsetHeight);
-    if (d !== active) {
-      active = d;
-      if (d && scrollY < track.offsetHeight) window.scrollTo(0, scrollPosition(chapters[step < 0 ? 0 : step][0]));
+    const wasMobile = mobile;
+    const wasActive = active;
+    const oldSpan = scrollSpan;
+    active = canScroll();
+    mobile = active && portrait.matches;
+    hero.classList.toggle('touchStory', mobile);
+    if (wasMobile && !mobile) {
+      rig.style.transform = '';
+      if (step === 3) $('#caption').textContent = chapters[3][4];
     }
-    $('#hint').hidden = !d;
+    scrollSpan = Math.max(1, track.offsetHeight - stage.offsetHeight);
+    // Keep the part in view on phone rotation. Don't drag readers back
+    // to the hero if they have already scrolled into the rest of the page.
+    if (wasMobile && !active && scrollY <= oldSpan) {
+      window.scrollTo(0, 0);
+    } else if (mobile && step >= 0 && (!wasMobile || oldSpan !== scrollSpan)
+               && scrollY <= (wasActive ? oldSpan : stage.offsetHeight)) {
+      window.scrollTo(0, scrollPosition(p));
+    } else if (active && !mobile && !wasActive && step >= 0 && scrollY < track.offsetHeight) {
+      window.scrollTo(0, scrollPosition(chapters[step][0]));
+    }
+    $('#hint').hidden = !active || mobile;
     watch.hidden = still.matches;
-    draw(d ? scrollProgress() : chapters[Math.max(step, 0)][0]);
+    draw(active ? scrollProgress() : chapters[Math.max(step, 0)][0]);
     focusChapter(Math.max(0, step));
     halt();
   }
@@ -718,6 +776,7 @@ export function enableIntro(hero, en, openLeadForm) {
   listen($('#previous'), 'click', () => jump(step - 1));
   $$('.jump a').forEach(a => listen(a, 'click', halt));
   listen(watch, 'click', play);
+  listen($('#skipStory'), 'click', halt);
   listen($('.jump .open'), 'click', () => {
     halt();
     $('#drawing').showModal();
@@ -760,7 +819,7 @@ export function enableIntro(hero, en, openLeadForm) {
     if (!hero.contains(e.target) && e.target !== document.body) return;
     if (e.target.closest('input,textarea,select,#werk,[role=dialog]') || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
     if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', 'Escape', ' '].includes(e.key)) halt();
-    if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || scrollY > (desktop() ? scrollSpan + 5 : track.offsetHeight - 100)) return;
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || scrollY > (active ? scrollSpan + 5 : track.offsetHeight - 100)) return;
     e.preventDefault();
     jump(step + (e.key === 'ArrowRight' ? 1 : -1));
   });
@@ -769,17 +828,26 @@ export function enableIntro(hero, en, openLeadForm) {
   });
   let lastW = window.innerWidth;
   listen(window, 'resize', () => {
-    if (!desktop() && lastW === window.innerWidth) return;
+    if (!wide.matches && lastW === window.innerWidth && active === canScroll()) return;
     lastW = window.innerWidth;
     resize();
   });
   listen(still, 'change', resize);
   listen(wide, 'change', resize);
-  listen(window, 'pageshow', resize);
+  listen(portrait, 'change', resize);
+  listen(window, 'pageshow', e => {
+    // The initial pageshow can arrive after hydration, mid-replay.
+    if (!phone.matches || e.persisted || (!animating && !running)) resize();
+  });
   // Share technical chapters without changing the normal home page
   // or interfering with the page's section links and scroll navigation.
   function openDetailLink() {
     const hash = window.location?.hash;
+    if (phone.matches && (hash === '#zeichnung' || hash === '#drawing-sequence')) {
+      if (!active) window.scrollTo(0, 0);
+      jump(3);
+      return;
+    }
     // Keep previously shared bookmarks working.
     const target = hash === '#konstruktionsregeln' || hash === '#design-rules' ? 8 :
       hash === '#schraubdom' ? 9 : hash === '#a17' ? 10 :
@@ -787,7 +855,7 @@ export function enableIntro(hero, en, openLeadForm) {
     if (target < 0) return;
     halt();
     touched = false;
-    if (!desktop()) window.scrollTo(0, 0);
+    if (!active) window.scrollTo(0, 0);
     place(chapters[target][0]);
     focusChapter(target);
   }
