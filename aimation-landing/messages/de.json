@@ -642,6 +642,10 @@
         "answer": "Das hängt vom Umfang ab, aber Sie erfahren es vorher, nicht hinterher. Schulungen und der Pilot haben Festpreise, der Pilot liegt bei 4.900 Euro für vier Wochen. Für alles Weitere bekommen Sie ein Konzept mit Kosten und erwartetem Nutzen, schwarz auf weiß, bevor Sie sich entscheiden."
       },
       {
+        "question": "Kann die KI unsere bisherigen Konstruktionen und Auslegungsregeln nutzen?",
+        "answer": "Anhand früherer CAD-Modelle und Versuchsberichte klären wir mit Ihren Konstrukteuren, welche Lösungen sich bewährt haben und wo sie gelten. Liegen Ihre Konstruktionsregeln schon in einer Datenbank, prüfen wir mit Ihrer IT die Schnittstelle und die Leserechte. So kann die KI bereits beim Entwurf die freigegebene Regel für den jeweiligen Werkstoff und Lastfall anwenden. Über die Freigabe des Bauteils entscheidet Ihr Team."
+      },
+      {
         "question": "Was ist der Unterschied zwischen einer Automatisierung und einem KI-Agenten?",
         "answer": "Eine Automatisierung folgt festen Regeln: Wenn A passiert, tue B. Ein KI-Agent kann darüber hinaus selbst recherchieren, bewerten und Vorschläge erarbeiten, etwa eine technische Anfrage lesen, den Kontext aus Ihren Systemen sammeln und einen Antwortentwurf vorlegen. Die Freigabe bleibt bei Ihrem Team."
       }

@@ -51,14 +51,14 @@ export function enableIntro(hero, en, openLeadForm) {
       ? ["Time and cost", "What is that <span>time</span> worth to you?", annualExample, "Example · Before setup and running costs"]
       : ["Zeit und Kosten", "Was ist diese <span>Zeit</span> für Sie wert?", annualExample, "Rechenbeispiel · Vor Kosten für Einrichtung und Betrieb"])],
     [36 / 66, ...(en
-      ? ["Plastic housing · Design experience", "“We’ve seen this <span>before.</span>”", "A screw boss was too close to the seal groove on a previous housing. Your team turns that lesson into a minimum clearance for future designs.", "Housing · CAD design with AI"]
-      : ["Kunststoffgehäuse · Erfahrungswissen", "„Das hatten wir <span>schon mal.</span>“", "Beim letzten Gehäuse saß ein Schraubdom zu nah an der Dichtnut. Ihr Team hält den Mindestabstand als Regel für neue Entwürfe fest.", "Gehäuse · Mit KI im CAD konstruiert"])],
+      ? ["Plastic housing · Design experience", "“We’ve seen this <span>before.</span>”", "On the last housing, a screw boss came too close to the seal groove. Your team now specifies a minimum clearance of 5 mm for this product family.", "AI-assisted CAD · Example clearance"]
+      : ["Kunststoffgehäuse · Erfahrungswissen", "„Das hatten wir <span>schon mal.</span>“", "Beim letzten Gehäuse saß ein Schraubdom zu nah an der Dichtnut. Seitdem gibt Ihr Team für diese Baureihe 5 mm Mindestabstand vor.", "Mit KI im CAD konstruiert · Beispielwert"])],
     [42 / 66, ...(en
-      ? ["Your design standard", "One rule for <span>six</span> bosses.", "Each screw forms its own thread in the plastic. AI sizes the bosses to your standard and connects each one to the wall with a single rib.", "Direct fastening · EJOT DELTA PT® 30"]
-      : ["Konstruktion nach Werksnorm", "Eine Regel für <span>sechs</span> Schraubdome.", "Die Schrauben formen ihr Gewinde direkt im Kunststoff. Die KI legt die Dome nach Ihrer Werksnorm aus und bindet jeden mit einem Steg an die Gehäusewand an.", "Direktverschraubung · EJOT DELTA PT® 30"])],
+      ? ["Your design rules", "One rule for <span>six</span> bosses.", "In this example, AI retrieves the sizing rule from your database. It sets the boss and pilot hole diameters to suit the screw and plastic grade.", "Direct fastening · EJOT DELTA PT® 30"]
+      : ["Ihre Konstruktionsregeln", "Eine Regel für <span>sechs</span> Schraubdome.", "Im Beispiel ruft die KI die passende Auslegungsregel aus Ihrer Datenbank ab. Je nach Schraube und Kunststoff legt sie Dom- und Kernlochdurchmesser fest.", "Direktverschraubung · EJOT DELTA PT® 30"])],
     [45.05 / 66, ...(en
-      ? ["Release for tooling", "Before you order the <span>mould.</span>", "The screw diameter goes from 3 to 4 mm. The larger boss leaves too little room for the seal groove. Catching this in CAD can save a costly tool change.", "EJOT DELTA PT® 30 and 40 · Illustrative clearance rule"]
-      : ["Freigabe für den Werkzeugbau", "Noch ist kein <span>Werkzeug</span> bestellt.", "Für den Deckel sind jetzt 4 statt 3 mm Schraubendurchmesser vorgesehen. Der größere Dom kommt der Dichtnut zu nahe. Im CAD lässt sich das noch günstig ändern.", "EJOT DELTA PT® 30 und 40 · Beispiel einer Werksnorm"])],
+      ? ["Release for tooling", "Before you order the <span>mould.</span>", "Switch from a 3 mm to a 4 mm screw. The larger boss leaves less than 5 mm to the seal groove. A change in CAD can save a costly mould modification.", "EJOT DELTA PT® 30 and 40 · Illustrative clearance rule"]
+      : ["Freigabe für den Werkzeugbau", "Noch ist kein <span>Werkzeug</span> bestellt.", "Wechseln Sie von 3 auf 4 mm. Zwischen dem größeren Dom und der Dichtnut bleiben weniger als 5 mm. Eine Korrektur im CAD kann einen teuren Werkzeugumbau sparen.", "EJOT DELTA PT® 30 und 40 · Fiktive Werksvorgabe"])],
     [51 / 66, ...(en
       ? ["Flap actuator · Requirement A17", "The customer changes <span>one line.</span>", "“We need a separate signal when the actuator reports a fault.” Can you keep the connector, the housing and the injection mould?", "Concept · Requirements management"]
       : ["Klappenantrieb · Anforderung A17", "Der Kunde ändert <span>einen Satz.</span>", "„Wir brauchen eine eigene Leitung für die Störmeldung.“ Können Stecker, Gehäuse und Spritzgusswerkzeug bleiben?", "Konzept · Anforderungsmanagement"])],
@@ -276,7 +276,7 @@ export function enableIntro(hero, en, openLeadForm) {
       $('#statusTag').hidden = step === 0;
       $('#statusTag').textContent = step === 0 ? '' : label;
       title.classList.toggle('tight', step >= 2);
-      $('#talk').firstChild.textContent = step === 6 ? en ? "Discuss savings " : 'Ersparnis besprechen ' : step === 7 || step === 8 ? en ? "Compare sizes " : 'Schrauben vergleichen ' : step === 9 ? en ? "Check clearance " : 'Abstand zur Dichtnut ' : step >= 10 && step <= 12 ? en ? "Trace change " : 'Änderung verfolgen ' : step === 13 ? en ? "Request a call " : 'Erstgespräch anfragen ' : en ? "Free consultation " : 'Erstgespräch ';
+      $('#talk').firstChild.textContent = step === 6 ? en ? "Discuss savings " : 'Ersparnis besprechen ' : step === 7 ? en ? "See the design rule " : 'Auslegung ansehen ' : step === 8 ? en ? "Compare sizes " : 'Schrauben vergleichen ' : step === 9 ? en ? "Check clearance " : 'Abstand zur Dichtnut ' : step >= 10 && step <= 12 ? en ? "Trace change " : 'Änderung verfolgen ' : step === 13 ? en ? "Request a call " : 'Erstgespräch anfragen ' : en ? "Free consultation " : 'Erstgespräch ';
       $('#talk').setAttribute('aria-haspopup', step === 7 || step === 8 ? 'false' : 'dialog');
       $('#toWerk').hidden = step >= 10;
       $('#to-costs').hidden = step !== 6;
@@ -734,7 +734,7 @@ export function enableIntro(hero, en, openLeadForm) {
   listen($('#drawing'), 'close', () => setZoom(false));
   listen($('#talk'), 'click', () => {
     halt();
-    if (step === 7 || step === 8) jump(9);
+    if (step === 7 || step === 8) jump(step + 1);
     else if (step === 9) $('#wgMath').showModal();
     else if (step >= 10 && step <= 12) $('#trace').showModal();
     else openLeadForm();
@@ -776,12 +776,13 @@ export function enableIntro(hero, en, openLeadForm) {
   listen(still, 'change', resize);
   listen(wide, 'change', resize);
   listen(window, 'pageshow', resize);
-  // Share the two technical details without changing the normal home page
+  // Share technical chapters without changing the normal home page
   // or interfering with the page's section links and scroll navigation.
   function openDetailLink() {
     const hash = window.location?.hash;
     // Keep previously shared bookmarks working.
-    const target = hash === '#schraubdom' ? 9 : hash === '#a17' ? 10 :
+    const target = hash === '#konstruktionsregeln' || hash === '#design-rules' ? 8 :
+      hash === '#schraubdom' ? 9 : hash === '#a17' ? 10 :
       hash === '#stoermeldung' || hash === '#hall-sensor' ? 11 : hash === '#kontakt-a2' ? 12 : -1;
     if (target < 0) return;
     halt();

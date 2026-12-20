@@ -642,6 +642,10 @@
         "answer": "That depends on scope, but you find out beforehand, not afterwards. Training and the pilot have fixed prices; the pilot is 4,900 euros for four weeks. For everything else you receive a proposal with cost and expected benefit, in black and white, before you decide."
       },
       {
+        "question": "Can AI use our previous designs and sizing rules?",
+        "answer": "We review past CAD models and test reports with your engineers to identify which designs worked well and where they apply. If you already store design rules in a database, we check the interface and read permissions with your IT team. AI can then apply the approved rule for the material and load case in the first draft. Your engineers decide whether to release the part."
+      },
+      {
         "question": "What is the difference between automation and an AI agent?",
         "answer": "A fixed rule compares each dimension with the drawing. An AI agent can find the documents affected by a change request and draft a proposal for engineering. Your team reviews it and decides."
       }

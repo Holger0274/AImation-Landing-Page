@@ -44,6 +44,11 @@ export const faqs = [
       `Die KI-Landkarte kostet ab ${PRICING.kiLandkarte.priceFrom.toLocaleString('de-DE')} Euro Festpreis für einen Workshop-Tag. Der Pilot liegt bei ${PRICING.pilot.price.toLocaleString('de-DE')} Euro für vier Wochen. Umsetzung startet ab ${PRICING.umsetzung.setupFrom.toLocaleString('de-DE')} Euro, plus ${PRICING.umsetzung.monthlyFrom} bis ${PRICING.umsetzung.monthlyTo} Euro laufende Kosten im Monat. Den Umfang und den Preis vereinbaren wir vor dem Start.`,
   },
   {
+    question: 'Kann die KI unsere bisherigen Konstruktionen und Auslegungsregeln nutzen?',
+    answer:
+      'Anhand früherer CAD-Modelle und Versuchsberichte klären wir mit Ihren Konstrukteuren, welche Lösungen sich bewährt haben und wo sie gelten. Liegen Ihre Konstruktionsregeln schon in einer Datenbank, prüfen wir mit Ihrer IT die Schnittstelle und die Leserechte. So kann die KI bereits beim Entwurf die freigegebene Regel für den jeweiligen Werkstoff und Lastfall anwenden. Über die Freigabe des Bauteils entscheidet Ihr Team.',
+  },
+  {
     question: 'Was ist der Unterschied zwischen einer Automatisierung und einem KI-Agenten?',
     answer:
       'Ein festes Prüfprogramm vergleicht jedes Maß mit der Zeichnung. Ein KI-Agent kann zum Beispiel zu einer Änderungsanfrage die betroffenen Unterlagen suchen und einen Vorschlag für die Konstruktion ausarbeiten. Ihr Team prüft ihn und entscheidet.',

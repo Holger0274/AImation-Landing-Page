@@ -22,7 +22,8 @@ KI-Beratung, Schulung und Umsetzung für die technische Produktentwicklung im DA
 - [Checkliste für die Zeichnungsprüfung](${siteUrl}${reviewPath}): Zwölf Prüfpunkte für Drehteile, vom Revisionsstand bis zur Klärung offener Maße. Im Browser ausfüllen und drucken.
 - [Prüfprotokolle der Schaltplanprüfung](${siteUrl}/blog/ki-schaltplan-regelwerk-projektpruefung): Zwei Prüfläufe mit OpenECraft und demselben Hinweis zu den Verbrauchsdaten von -K4 auf Seite 2.
 
-- [KI in der technischen Produktentwicklung](${siteUrl}/#w01intro): W01 zeigt den Vergleich von Zeichnung und STEP-Modell. G01 ist eine Konzeptdarstellung mit zwei fiktiven Werksnormen und der Anforderung A17. Die gezeigten Verbindungen zwischen CAD, Schaltplan und Leiterplattenlayout sind ein Zielbild.
+- [KI in der technischen Produktentwicklung](${siteUrl}/#w01intro): W01 zeigt den Vergleich von Zeichnung und STEP-Modell. Das Konzept G01 zeigt, wie die Anforderung A17 für eine Störmeldung mit Schaltplan und Leiterplattenlayout zusammenhängt.
+- [Konstruktionsregeln im CAD-Entwurf](${siteUrl}/#konstruktionsregeln): Am Kunststoffgehäuse zeigt AImation, wie eine freigegebene Auslegungsregel die Durchmesser von Schraubdom und Kernloch vorgibt. Der Mindestabstand von 5 mm zur Dichtnut ist eine fiktive Werksvorgabe. Die Anbindung einer Kundendatenbank setzt eine geeignete Schnittstelle und die Freigabe der IT voraus.
 
 - [Zeitvergleich an der Welle](${siteUrl}/#w01intro): Eigener Testlauf vom 29.11.2026. CAD in 4 Minuten, Zeichnung in weiteren 21 Minuten. Insgesamt 25 Minuten vor der fachlichen Prüfung. Die sieben Stunden Handarbeit einschließlich Eigenprüfung sind geschätzt. Die Zeitersparnis bis zur Freigabe ist offen.
 - [Messwerte der separaten Prüfserie](${siteUrl}/belege/architektur/wellen-pruefserie.json): Vorläufige automatische Auswertung von 20 Läufen an vier Wellenfällen. Die Freigabe liegt beim Konstrukteur.
