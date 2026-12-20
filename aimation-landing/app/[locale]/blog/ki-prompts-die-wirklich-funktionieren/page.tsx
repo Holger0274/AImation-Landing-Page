@@ -1,3 +1,4 @@
+import { germanDate } from '@/lib/seo/content-dates';
 import BlogAuthor from '@/components/BlogAuthor';
 import { blogMetadata } from '@/lib/seo/metadata';
 import { editorialImage } from '@/lib/seo/editorial-images';
@@ -112,9 +113,9 @@ export default async function KiPromptsPage({
               <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-[#f90093] text-magenta-light text-xs font-heading font-semibold">
                 Prompt Engineering
               </span>
-              <span className="text-xs text-gray-400 font-inter">1. April 2025</span>
+              <time className="text-xs text-gray-400 font-inter" dateTime={published}>Veröffentlicht am {germanDate(published)}</time>
               <span className="text-xs text-gray-400 font-inter">·</span>
-              <span className="text-xs text-gray-400 font-inter">6 Min. Lesezeit</span>
+              <span className="text-xs text-gray-400 font-inter">6 Min. Lesezeit · Fachartikel</span>
             </div>
 
             <h1

@@ -5,10 +5,11 @@ import { engineeringArtworkUri } from '@/lib/data/engineering-artwork';
 
 export function articleShareImage(kind: ArticleKey) {
   const article = ENGINEERING_ARTICLES.find(item => item.key === kind)!;
+  const geometry = kind === 'bore' || kind === 'sweep';
   return new ImageResponse(<div style={{ width:'100%',height:'100%',display:'flex',flexDirection:'column',background:'#071013',color:'#faf9f7',padding:'55px 65px',fontFamily:'sans-serif',position:'relative' }}>
     {/* The identical original vector motif ties the card to the article. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={engineeringArtworkUri(kind)} alt="" width={790} height={569} style={{position:'absolute',right:-125,top:62,opacity:.85}} />
+    <img src={engineeringArtworkUri(kind)} alt="" width={790} height={569} style={{position:'absolute',right:geometry ? -47 : -125,top:62,opacity:.85}} />
     {/* Explicit dimensions keep the title readable when rendered by next/og. */}
     <div style={{position:'absolute',top:0,left:0,width:1200,height:630,backgroundImage:'linear-gradient(90deg, #071013 0%, #071013 48%, rgba(7,16,19,0.88) 56%, rgba(7,16,19,0) 78%)'}} />
     <div style={{display:'flex',justifyContent:'space-between',fontSize:23,color:'#bbc3c7'}}><span>AImation</span><span>Engineering / Praxiswissen</span></div>

@@ -1,6 +1,12 @@
+import { topics, topicPath } from '@/lib/data/blog-topics';
+
 // Only record verified editorial changes. A rebuild or a new footer is not a revision.
 // Each language has its own date. Omit URLs without a reliable change date.
 const contentDates: Readonly<Record<string, string | undefined>> = {
+  ...Object.fromEntries(topics.map(topic => [topicPath(topic), '2026-12-20'])),
+  '/blog': '2026-12-20',
+  '/blog/alte-zeichnung-in-cad-umwandeln': '2026-12-20',
+  '/blog/kollisionspruefung-hebel-schwenkbereich': '2026-12-20',
   '/blog/ki-projekte-priorisierung-rice': '2026-12-19',
   '/blog/bewertungsmethoden-ki-projekte': '2026-12-19',
   '/blog/ki-schaltplan-erstellen-pruefen': '2026-12-19',

@@ -1,3 +1,4 @@
+import { germanDate } from '@/lib/seo/content-dates';
 import { setRequestLocale } from 'next-intl/server';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -32,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <a href="/blog">Blog</a> / Anlagenplanung</nav>
           <h1>{article.title}</h1>
           <p className={styles.lead}>Im Film stehen zwei Pumpen nebeneinander. Für diesen Artikel habe ich den Motor von P01A herausgegriffen und zwei Rohrführungen skizziert. Bei der kürzeren läuft das Rohr direkt hinter dem Motor vorbei. Die Pumpe passt an ihren Platz. Beim ersten Motorwechsel müsste der Monteur allerdings die Leitung ausbauen. Das würde ich gern wissen, bevor die Rohrleitung bestellt ist.</p>
-          <p className={styles.meta}>Von <a href="/facts/holger-peschke">Holger Peschke</a> · AImation · <time dateTime={article.date}>13. Dezember 2026</time>
+          <p className={styles.meta}>Von <a rel="author" href="/facts/holger-peschke">Holger Peschke</a> · Fachartikel mit Video · <time dateTime={article.date}>Veröffentlicht am {germanDate(article.date)}</time>
           </p>
         </header>
         <figure className={`${styles.wrap} ${styles.cover}`}>

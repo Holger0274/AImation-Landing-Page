@@ -1,3 +1,4 @@
+import { germanDate } from '@/lib/seo/content-dates';
 import BlogAuthor from '@/components/BlogAuthor';
 import { blogMetadata } from '@/lib/seo/metadata';
 import { editorialImage } from '@/lib/seo/editorial-images';
@@ -62,9 +63,9 @@ export default async function KiCadZukunftPage({
               <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-[#f90093] text-magenta-light text-xs font-heading font-semibold">
                 KI-Umsetzung
               </span>
-              <span className="text-xs text-gray-400 font-inter">19. April 2026</span>
+              <time className="text-xs text-gray-400 font-inter" dateTime={published}>Veröffentlicht am {germanDate(published)}</time>
               <span className="text-xs text-gray-400 font-inter">·</span>
-              <span className="text-xs text-gray-400 font-inter">9 Min. Lesezeit</span>
+              <span className="text-xs text-gray-400 font-inter">9 Min. Lesezeit · Fachartikel</span>
             </div>
 
             <h1

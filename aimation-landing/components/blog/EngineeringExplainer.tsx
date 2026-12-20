@@ -1,5 +1,7 @@
 'use client';
 
+import GeometryLab from './GeometryLab';
+import type { GeometryKey } from '@/lib/data/geometry-articles';
 import { useState } from 'react';
 import { ArrowDown, FileText, GitBranch, Search, ShieldCheck, UserCheck } from 'lucide-react';
 import type { ArticleKey } from '@/lib/data/engineering-articles';
@@ -12,7 +14,8 @@ const hosting = [
   { label: 'EU-Modelldienst', title: 'Die Übungsaufgabe geht an den EU-Dienst.', text: 'Auch hier erhält der Dienst ausschließlich die freigegebenen Wartungsblätter des Musterlüfters. Wo die Anfrage verarbeitet wird, hängt von der gebuchten Bereitstellung ab.' },
 ];
 
-const figureNotes: Record<ArticleKey, { title: string; text: string }[]> = {
+type ExampleKey = Exclude<ArticleKey, GeometryKey>;
+const figureNotes: Record<ExampleKey, { title: string; text: string }[]> = {
   hosting,
   requirements: [
     { title: 'Die offene Angabe sichtbar machen.', text: 'Zeichnung und Anforderung gehören zusammen. Die Markierung verweist auf den ausgewählten Prüfausschnitt.' },
@@ -48,6 +51,11 @@ const changes = [
 ];
 
 export default function EngineeringExplainer({ kind }: { kind: ArticleKey }) {
+  if (kind === 'bore' || kind === 'sweep') return <GeometryLab kind={kind} />;
+  return <ChoiceExample kind={kind} />;
+}
+
+function ChoiceExample({ kind }: { kind: ExampleKey }) {
   const [selected, setSelected] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const options = kind === 'requirements' ? requirements : kind === 'knowledge' ? knowledge : kind === 'hosting' ? hosting : changes;

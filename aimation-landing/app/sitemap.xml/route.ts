@@ -1,3 +1,5 @@
+import { topics, topicPath } from '@/lib/data/blog-topics';
+import { geometryArticles } from '@/lib/data/geometry-articles';
 import { VIDEO_ARTICLES } from '@/lib/data/video-articles';
 import { PLANT_LAYOUT_ARTICLE } from '@/lib/data/plant-layout-article';
 import { reviewImage, reviewPath } from '@/lib/data/drawing-review';
@@ -32,6 +34,7 @@ const escapeXml = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, 
 
 // List original, visible assets, never resized /_next URLs, decorative frames or logos.
 const articleImages = new Map<string, readonly string[]>([
+  ...geometryArticles.map(article => ['/blog/' + article.slug, article.photo ? [article.photo.src] : []] as const),
   ...VIDEO_ARTICLES.map(article => [
     '/blog/' + article.slug,
     [article.poster, ...article.steps.flatMap(step => step.frame ? [step.frame.image] : [])],
@@ -48,6 +51,7 @@ const articleImages = new Map<string, readonly string[]>([
 export async function GET() {
   const pages = [...new Set([
     ...await discoverPages(path.join(process.cwd(), 'app', '[locale]')),
+    ...topics.map(topicPath),
     ...AI2CAD_VIDEOS.map(chapter => `${AI2CAD_PATH}/${chapter.slug}`),
     ...DEMO_VIDEOS.map(video => video.path), ...ELECTRICAL_VIDEOS.map(video => video.path),
   ])].sort();

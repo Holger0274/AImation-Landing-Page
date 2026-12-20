@@ -99,10 +99,10 @@ export default async function BewertungsmethodenPage({
               <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-[#f90093] text-magenta-light text-xs font-heading font-semibold">
                 KI-Strategie
               </span>
-              <time className="text-xs text-gray-400 font-inter" dateTime={published}>{germanDate(published)}</time>
+              <time className="text-xs text-gray-400 font-inter" dateTime={published}>Veröffentlicht am {germanDate(published)}</time>
               {updated && <time className="text-xs text-dim font-inter" dateTime={updated}>Aktualisiert am {germanDate(updated)}</time>}
               <span className="text-xs text-gray-400 font-inter">·</span>
-              <span className="text-xs text-gray-400 font-inter">10 Min. Lesezeit</span>
+              <span className="text-xs text-gray-400 font-inter">10 Min. Lesezeit · Fachartikel</span>
               <span className="text-xs text-gray-400 font-inter">·</span>
               <Link
                 href="/blog/ki-projekte-priorisierung-rice"

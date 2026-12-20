@@ -1,15 +1,25 @@
+import { geometryArticles, type GeometryKey } from './geometry-articles';
 import { developmentDataArticle } from './development-data-article';
 
-export type ArticleKey = 'requirements' | 'knowledge' | 'changes' | 'hosting';
+export type ArticleKey = GeometryKey | 'requirements' | 'knowledge' | 'changes' | 'hosting';
 export interface EngineeringArticle {
   key: ArticleKey; slug: string; title: string; shortTitle: string; tag: string; description: string;
-  date?: string;
+  date?: string; sourceNote?: string;
+  photo?: { src: string; alt: string; caption: string };
+  searchTitle?: string;
+  contact?: { title: string; text: string };
   lead: string; answer: string; visualTitle: string; visualIntro: string;
   sections: { id: string; title: string; paragraphs: { text: string; source?: string }[]; links?: { label: string; href: string }[]; table?: { headers: string[]; rows: string[][] } }[];
   faqs: { question: string; answer: string }[]; sources: string[]; related: { label: string; href: string }[];
 }
 export const ARTICLE_DATE = '2026-10-31';
 export const ARTICLE_SOURCES: Record<string, { label: string; url: string }> = {
+  'bore-data': { label: 'AImation · CAD-Protokoll der neun Bohrungspositionen (JSON)', url: '/belege/geometrie/bohrung.json' },
+  'sweep-data': { label: 'AImation · CAD-Protokoll der beiden Stiftpositionen (JSON)', url: '/belege/geometrie/hebel.json' },
+  'occt-cut': { label: 'Open CASCADE · Differenz zweier Körper', url: 'https://dev.opencascade.org/doc/refman/html/class_b_rep_algo_a_p_i___cut.html' },
+  'occt-volume': { label: 'Open CASCADE · Volumenberechnung', url: 'https://dev.opencascade.org/doc/refman/html/class_b_rep_g_prop.html' },
+  'occt-distance': { label: 'Open CASCADE · Kleinster Abstand zwischen zwei Körpern', url: 'https://dev.opencascade.org/doc/refman/html/class_b_rep_extrema___dist_shape_shape.html' },
+  'motion-steps': { label: 'SOLIDWORKS · Kollisionsprüfung und Schrittweite in Bewegungsstudien', url: 'https://help.solidworks.com/2023/english/SolidWorks/motionstudies/t_detecting_interference_motion.htm' },
   'draftcad-bench': { label: 'Meng et al. (2026), DraftCAD-Bench, arXiv', url: 'https://arxiv.org/abs/2612.18046' },
   'mate-cad': { label: 'Fan et al. (2026), MATE-CAD, arXiv', url: 'https://arxiv.org/abs/2612.24648' },
   'watch-your-step': { label: 'Leutschafft und Dai (2026), WatchYourSTEP, arXiv', url: 'https://arxiv.org/abs/2612.26367' },
@@ -51,6 +61,7 @@ export const ARTICLE_SOURCES: Record<string, { label: string; url: string }> = {
   }
 };
 export const ENGINEERING_ARTICLES: EngineeringArticle[] = [
+  ...geometryArticles,
   developmentDataArticle,
   {
     "key": "requirements",

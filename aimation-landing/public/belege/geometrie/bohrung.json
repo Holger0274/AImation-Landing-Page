@@ -1,0 +1,60 @@
+{
+  "pythonocc": "7.8.1.1",
+  "modell": "Platte 100 × 60 × 10 mm. Vier Durchgangsbohrungen Ø 10 mm. Nur der Mittelpunkt (80, 45) wird in +X verschoben. Ursprung links unten.",
+  "werte": [
+    {
+      "versatz_mm": 0,
+      "volumen_mm3": 56858.407,
+      "hinzu_mm3": 0.0,
+      "entfernt_mm3": 0.0
+    },
+    {
+      "versatz_mm": 1,
+      "volumen_mm3": 56858.407,
+      "hinzu_mm3": 99.833,
+      "entfernt_mm3": 99.833
+    },
+    {
+      "versatz_mm": 2,
+      "volumen_mm3": 56858.407,
+      "hinzu_mm3": 198.659,
+      "entfernt_mm3": 198.659
+    },
+    {
+      "versatz_mm": 3,
+      "volumen_mm3": 56858.407,
+      "hinzu_mm3": 295.437,
+      "entfernt_mm3": 295.437
+    },
+    {
+      "versatz_mm": 4,
+      "volumen_mm3": 56858.407,
+      "hinzu_mm3": 389.061,
+      "entfernt_mm3": 389.061
+    },
+    {
+      "versatz_mm": 5,
+      "volumen_mm3": 56858.407,
+      "hinzu_mm3": 478.306,
+      "entfernt_mm3": 478.306
+    },
+    {
+      "versatz_mm": 6,
+      "volumen_mm3": 56858.407,
+      "hinzu_mm3": 561.751,
+      "entfernt_mm3": 561.751
+    },
+    {
+      "versatz_mm": 7,
+      "volumen_mm3": 56858.407,
+      "hinzu_mm3": 637.649,
+      "entfernt_mm3": 637.649
+    },
+    {
+      "versatz_mm": 8,
+      "volumen_mm3": 56858.407,
+      "hinzu_mm3": 703.648,
+      "entfernt_mm3": 703.648
+    }
+  ]
+}

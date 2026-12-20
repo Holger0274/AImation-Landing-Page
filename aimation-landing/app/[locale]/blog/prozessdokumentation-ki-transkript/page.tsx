@@ -1,3 +1,4 @@
+import { germanDate } from '@/lib/seo/content-dates';
 import BlogAuthor from '@/components/BlogAuthor';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -10,6 +11,7 @@ import FaqAccordion, { FAQ_ITEMS } from './FaqAccordion';
 import { BlogPostingSchema, FAQPageSchema } from '@/components/StructuredData';
 import TranscriptToProcess from '@/components/diagrams/TranscriptToProcess';
 
+const published = '2026-08-10';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 
 export const dynamic = 'force-static';
@@ -45,7 +47,7 @@ export default async function ProzessdokumentationPage({
       <BlogPostingSchema
         headline="Prozessdokumentation mit KI: Vom Gespräch zum geprüften Entwurf"
         description={metadata.description as string}
-        datePublished="2026-08-10"
+        datePublished={published}
         url="/blog/prozessdokumentation-ki-transkript"
       />
       <FAQPageSchema faqs={FAQ_ITEMS} />
@@ -66,9 +68,9 @@ export default async function ProzessdokumentationPage({
               <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-[#f90093] text-magenta-light text-xs font-heading font-semibold">
                 KI-Umsetzung
               </span>
-              <span className="text-xs text-gray-400 font-inter">10. August 2026</span>
+              <time className="text-xs text-gray-400 font-inter" dateTime={published}>Veröffentlicht am {germanDate(published)}</time>
               <span className="text-xs text-gray-400 font-inter">·</span>
-              <span className="text-xs text-gray-400 font-inter">8 Min. Lesezeit</span>
+              <span className="text-xs text-gray-400 font-inter">8 Min. Lesezeit · Fachartikel</span>
             </div>
 
             <h1

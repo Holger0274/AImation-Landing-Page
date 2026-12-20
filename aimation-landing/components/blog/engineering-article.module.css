@@ -182,3 +182,18 @@
 .sectionLinks svg { flex-shrink:0; }
 @media(max-width:1050px) { .developmentChain { grid-template-columns:1fr; gap:.8rem; } .developmentChain summary { min-height:0; display:grid; grid-template-columns:64px minmax(0,1fr); gap:.4rem 1rem; } .phaseNumber { grid-row:1 / 4; margin:0; flex-direction:column; justify-content:flex-start; gap:.7rem; padding-top:.15rem; } .phaseQuestion { margin:0; } .phaseAction { grid-column:2; justify-content:flex-start; gap:1rem; } .developmentChain > li:not(:last-child):after { content:''; top:100%; left:3rem; right:auto; height:.8rem; border-left:1px solid rgba(96,175,255,.5); } .phaseDetail { padding-left:calc(80px + 1rem); } }
 @media(max-width:650px) { .developmentChain { padding:1rem; } .developmentChain summary { grid-template-columns:35px minmax(0,1fr); gap:.4rem .8rem; } .phaseDetail { padding:1rem; } .feedbackLoop { margin:0 1rem 1rem; } }
+
+.photoHero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 58px); align-items: center; }
+.photoHero h1 { font-size: clamp(2.15rem, 3.65vw, 3.25rem); }
+.photoHero .breadcrumb { margin-bottom: 1.5rem; }
+.workshop { margin: 0; min-width: 0; }
+.workshop img { width: 100%; height: auto; display: block; border-radius: 12px; }
+.workshop figcaption { margin-top: .8rem; color: #b6c4ca; font-size: .88rem; line-height: 1.55; }
+.workshop small { white-space: nowrap; color: #9eacb4; font-size: .78rem; }
+@media (max-width: 910px) {
+  .photoHero { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .photoHero .heroContent { display: contents; }
+  .photoHero .lead, .photoHero .answer, .photoHero .exploreLink { order: 2; }
+  .photoHero .exploreLink { align-self: flex-start; }
+  .photoHero h1 { font-size: clamp(2rem, 6vw, 3rem); }
+}

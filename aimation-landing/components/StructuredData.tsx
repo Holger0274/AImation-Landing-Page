@@ -1,3 +1,4 @@
+import { topicFor } from '@/lib/data/blog-topics';
 /**
  * Structured Data (Schema.org) Components
  *
@@ -481,6 +482,7 @@ export function BlogPostingSchema({
   const schema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "articleSection": topicFor(url.split('/').pop() ?? '')?.name,
     "@id": `${url.startsWith('http') ? url : siteUrl + url}#article`,
     "isPartOf": { "@id": `${siteUrl}/#website` },
     "headline": headline,

@@ -1,0 +1,118 @@
+{
+  "pythonocc": "7.8.1.1",
+  "modell": "Hebel mit runden Enden R8, Mittenabstand 80 mm, Dicke 8 mm. Stift Ø 12 mm bei 45°, über die gesamte Hebelhöhe. Starre Nenngeometrie.",
+  "beruehrung_grad_bei_60_mm": [
+    31.5066,
+    58.4934
+  ],
+  "stichproben": [
+    {
+      "stiftabstand_mm": 60,
+      "winkel_grad": 0,
+      "freiraum_mm": 28.426,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 60,
+      "winkel_grad": 30,
+      "freiraum_mm": 1.529,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 60,
+      "winkel_grad": 31,
+      "freiraum_mm": 0.515,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 60,
+      "winkel_grad": 32,
+      "freiraum_mm": 0.0,
+      "schnittvolumen_mm3": 13.012
+    },
+    {
+      "stiftabstand_mm": 60,
+      "winkel_grad": 45,
+      "freiraum_mm": 0.0,
+      "schnittvolumen_mm3": 904.779
+    },
+    {
+      "stiftabstand_mm": 60,
+      "winkel_grad": 58,
+      "freiraum_mm": 0.0,
+      "schnittvolumen_mm3": 13.012
+    },
+    {
+      "stiftabstand_mm": 60,
+      "winkel_grad": 59,
+      "freiraum_mm": 0.515,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 60,
+      "winkel_grad": 60,
+      "freiraum_mm": 1.529,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 60,
+      "winkel_grad": 90,
+      "freiraum_mm": 28.426,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 100,
+      "winkel_grad": 0,
+      "freiraum_mm": 56.711,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 100,
+      "winkel_grad": 30,
+      "freiraum_mm": 16.744,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 100,
+      "winkel_grad": 31,
+      "freiraum_mm": 15.585,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 100,
+      "winkel_grad": 32,
+      "freiraum_mm": 14.462,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 100,
+      "winkel_grad": 45,
+      "freiraum_mm": 6.0,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 100,
+      "winkel_grad": 58,
+      "freiraum_mm": 14.462,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 100,
+      "winkel_grad": 59,
+      "freiraum_mm": 15.585,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 100,
+      "winkel_grad": 60,
+      "freiraum_mm": 16.744,
+      "schnittvolumen_mm3": 0.0
+    },
+    {
+      "stiftabstand_mm": 100,
+      "winkel_grad": 90,
+      "freiraum_mm": 56.711,
+      "schnittvolumen_mm3": 0.0
+    }
+  ]
+}

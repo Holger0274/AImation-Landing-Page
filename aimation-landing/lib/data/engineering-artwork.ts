@@ -1,8 +1,12 @@
 import type { ArticleKey } from './engineering-articles';
 
+import { plateSvg, leverSvg } from './geometry-model';
+
 // Original vector illustrations, shared by article headers, interactive figures and social images.
 // No external assets, fonts, scripts or technical design data are embedded.
 export function engineeringArtworkSvg(kind: ArticleKey, variant = 0): string {
+  if (kind === 'bore') return plateSvg(4, true);
+  if (kind === 'sweep') return leverSvg(30, 60, true);
   const line = '#a7b6bc';
   const blue = '#60afff';
   const text = (x: number, y: number, value: string, size = 15, opacity = 1) => `<text x="${x}" y="${y}" fill="#faf9f7" opacity="${opacity}" font-size="${size}" font-family="monospace" letter-spacing="2">${value}</text>`;

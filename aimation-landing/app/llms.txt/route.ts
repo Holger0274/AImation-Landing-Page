@@ -1,9 +1,7 @@
+import { topics, topicPath } from '@/lib/data/blog-topics';
+import { blogIndex } from '@/lib/data/blog-index';
 import { reviewPath } from '@/lib/data/drawing-review';
-import { PLANT_LAYOUT_ARTICLE } from '@/lib/data/plant-layout-article';
-import { PRODUCT_DEVELOPMENT_ARTICLE } from '@/lib/data/product-development-article';
 import { ELECTRICAL_VIDEOS } from '@/lib/data/electrical-videos';
-import { VIDEO_ARTICLES } from '@/lib/data/video-articles';
-import { ENGINEERING_ARTICLES } from '@/lib/data/engineering-articles';
 import { NextResponse } from 'next/server';
 import { PRICING } from '@/lib/data/pricing';
 import { AGENTIC_ENGINEERING } from '@/lib/data/agentic-engineering';
@@ -75,12 +73,11 @@ ${ELECTRICAL_VIDEOS.map(video => `- [KI × Elektro ${video.number}: ${video.de.t
 
 ## Fachartikel zur technischen Produktentwicklung
 
-- [${PLANT_LAYOUT_ARTICLE.title}](${siteUrl}/blog/${PLANT_LAYOUT_ARTICLE.slug}): ${PLANT_LAYOUT_ARTICLE.description}
+- [Alle Fachartikel](${siteUrl}/blog)
 
-- [${PRODUCT_DEVELOPMENT_ARTICLE.title}](${siteUrl}/blog/${PRODUCT_DEVELOPMENT_ARTICLE.slug}): ${PRODUCT_DEVELOPMENT_ARTICLE.description} Redaktionelle Einordnung; eigenständige Demonstrationen, kein durchgehendes Kundenprojekt.
+${topics.map(topic => `### [${topic.name}](${siteUrl}${topicPath(topic)})
 
-${VIDEO_ARTICLES.map(article => `- [${article.title}](${siteUrl}/blog/${article.slug}): ${article.description} Eigene Video-Demonstrationen, Quellen und Grenzen im Artikel.`).join('\n')}
-${ENGINEERING_ARTICLES.map(article => `- [${article.title}](${siteUrl}/blog/${article.slug}): ${article.description} Fiktive interaktive Beispiele, fachliche Quellen im Artikel.`).join('\n')}
+${blogIndex.filter(a => topic.slugs.includes(a.slug)).map(a => `- [${a.title}](${siteUrl}/blog/${a.slug}): ${a.excerpt}`).join('\n')}`).join('\n\n')}
 
 ## Datenschutz
 

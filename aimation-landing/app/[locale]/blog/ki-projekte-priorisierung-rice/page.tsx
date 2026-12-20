@@ -64,10 +64,10 @@ export default async function RicePriorisierungPage({
               <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-[#f90093] text-magenta-light text-xs font-heading font-semibold">
                 KI-Strategie
               </span>
-              <time className="text-xs text-gray-400 font-inter" dateTime={published}>{germanDate(published)}</time>
+              <time className="text-xs text-gray-400 font-inter" dateTime={published}>Veröffentlicht am {germanDate(published)}</time>
               {updated && <time className="text-xs text-dim font-inter" dateTime={updated}>Aktualisiert am {germanDate(updated)}</time>}
               <span className="text-xs text-gray-400 font-inter">·</span>
-              <span className="text-xs text-gray-400 font-inter">11 Min. Lesezeit</span>
+              <span className="text-xs text-gray-400 font-inter">11 Min. Lesezeit · Fachartikel</span>
             </div>
 
             <h1
