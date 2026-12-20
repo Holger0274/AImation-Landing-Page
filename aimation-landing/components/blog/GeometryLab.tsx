@@ -52,7 +52,7 @@ export default function GeometryLab({ kind }: { kind: GeometryKey }) {
     <div className={s.views}>{[0, 30, 60, 90].map(angle =>
       <figure key={angle}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(leverSvg(angle, 60))} alt="" width={640} height={460} />
+        <img src={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(leverSvg(angle, 60))} alt={`Draufsicht auf Hebel und Stift bei ${angle} Grad`} width={640} height={460} />
         <figcaption><strong>{angle}°</strong><span>{mm(leverGap(angle, 60))} mm Luft</span></figcaption>
       </figure>)}</div>
     <div className={s.choice}>

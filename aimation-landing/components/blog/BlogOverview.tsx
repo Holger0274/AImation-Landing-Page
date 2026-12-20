@@ -10,7 +10,7 @@ import BlogSearch from './BlogSearch';
 import s from './blog-overview.module.css';
 
 type Topic = typeof topics[number];
-const intro = 'Wie lässt sich eine alte Zeichnung weiterverwenden? Wo spart KI Zeit bei der Prüfung? Holger Peschke zeigt Beispiele aus Konstruktion, Fertigung und Elektroplanung.';
+const intro = 'Wo spart KI Zeit in der Entwicklung? Holger Peschke zeigt Beispiele aus Konstruktion, Fertigung und Elektroplanung mit Videos und interaktiven Prüfungen.';
 const heading = 'KI in der technischen Produktentwicklung';
 export function blogOverviewMetadata(topic?: Topic) {
   return pageMetadata(topic ? topicPath(topic) : '/blog', 'de',

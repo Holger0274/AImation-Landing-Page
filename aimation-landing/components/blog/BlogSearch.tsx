@@ -38,7 +38,7 @@ export default function BlogSearch({ entries, topic }: { entries: BlogEntry[]; t
         return <article className={big ? s.lead : s.row} key={entry.slug}>
           <Link href={'/blog/' + entry.slug} prefetch={false}>
             <div className={s.picture}>
-              <Image src={entry.image} alt="" width={640} height={360} unoptimized priority={big} />
+              <Image src={entry.image.src} alt={entry.image.alt} width={640} height={360} unoptimized priority={big} />
             </div>
             <div className={s.copy}>
               <div className={s.meta}>{entry.topic}<span> · {entry.format}</span></div>

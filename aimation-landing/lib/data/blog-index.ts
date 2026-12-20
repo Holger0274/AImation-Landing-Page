@@ -96,15 +96,20 @@ const ARTICLES = [
 
 
 const editorial = new Map(Object.entries(illustrations));
-function preview(slug: string): string {
-  if (slug === 'prozessdokumentation-ki-transkript') return '/images/aimation-engineering.png';
+function preview(slug: string) {
   const post = ENGINEERING_ARTICLES.find(item => item.slug === slug);
-  if (post) return post.photo?.src ?? '/blog/' + slug + '/opengraph-image';
-  if (slug === PLANT_LAYOUT_ARTICLE.slug) return '/images/blog/' + slug + '/anlage.webp';
+  if (post?.photo) return post.photo;
+  if (slug === PLANT_LAYOUT_ARTICLE.slug) return {
+    src: '/images/blog/' + slug + '/anlage.webp',
+    alt: '3D-Aufstellung der Pumpenanlage mit zwei Behältern und Rohrleitungen',
+  };
   const video = VIDEO_ARTICLES.find(item => item.slug === slug);
-  if (video) return video.poster;
-  if (editorial.has(slug)) return '/images/articles/' + editorial.get(slug) + '.png';
-  return '/blog/' + slug + '/opengraph-image';
+  if (video) return { src: video.poster, alt: video.posterAlt };
+  // The text of title cards and the brand mark is already part of the link.
+  const src = slug === 'prozessdokumentation-ki-transkript' ? '/images/aimation-engineering.png'
+    : editorial.has(slug) ? '/images/articles/' + editorial.get(slug) + '.png'
+    : '/blog/' + slug + '/opengraph-image';
+  return { src, alt: '' };
 }
 
 export const blogIndex = ARTICLES.map(({ slug, title, excerpt, date, tag, readingTime }) => {
