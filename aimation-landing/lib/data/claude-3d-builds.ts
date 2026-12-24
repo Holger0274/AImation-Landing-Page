@@ -1,0 +1,152 @@
+import type { EngineeringArticle } from './engineering-articles';
+
+export const claudeSources = {
+  'claude-release': { label: 'Anthropic zur Einführung von Opus 5.6 und Sonnet 5.6', url: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6' },
+  'claude-builds': { label: 'Anthropic zu Claude 3D Builds', url: 'https://claude.com/resources/articles/claude-3d-builds' },
+  'claude-export': { label: 'Claude-Hilfe zu Bearbeitung und STEP-Export', url: 'https://support.claude.com/de/articles/19151300-erste-schritte-mit-claude-3d-builds' },
+  'solidworks-featureworks': { label: 'SOLIDWORKS zur Feature-Erkennung', url: 'https://help.solidworks.com/2025/german/SolidWorks/fworks/c_Overview_of_FeatureWorks.htm' },
+  'claude-transfers': { label: 'Anthropic, Datenschutzerklärung, Abschnitt 5', url: 'https://www.anthropic.com/legal/privacy' },
+  'claude-training': { label: 'Anthropic zum Modelltraining bei persönlichen Konten', url: 'https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training' },
+  'claude-commercial': { label: 'Anthropic zum Modelltraining bei Firmenprodukten', url: 'https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training' },
+  'tokenvergleich': { label: 'AImation, beide Eingabetexte und Tokenzahlen (JSON)', url: '/belege/architektur/tokenvergleich.json' },
+  'tokenizer': { label: 'OpenAI, Quellcode und Verwendung von tiktoken', url: 'https://github.com/openai/tiktoken' },
+  'nut-protokoll': { label: 'Musterprüfprotokoll mit beiden Skizzen öffnen (PDF, 1 Seite)', url: '/belege/architektur/pruefprotokoll-nuttiefe.pdf' },
+  'aimation-plate': { label: 'AImation, Montageplatte im CAD mit editierbaren Maßen', url: '/ai2cad/prompt-zu-cad' },
+};
+
+export const claudeBuildsArticle: EngineeringArticle = {
+  key: 'step',
+  slug: 'claude-3d-builds-step-cad',
+  date: '2026-12-24',
+  title: 'Claude 3D Builds liefert mir eine STEP-Datei. Und jetzt?',
+  shortTitle: 'Claude 3D Builds und die erste Änderung',
+  searchTitle: 'Claude 3D Builds für CAD, STEP und 3D-Druck',
+  photo: {
+    src: '/images/blog/claude-3d-builds/steckerhalter-3d-druck.webp',
+    alt: 'Schwarzer Stecker in einer magentafarbenen Halterung aus dem 3D-Drucker neben der Handskizze.',
+    caption: 'An die Rastnase muss ich mit dem Daumen kommen. Das probiere ich am liebsten am gedruckten Muster aus.',
+  },
+  tag: 'KI in der Konstruktion',
+  description: 'Von der Skizze zum 3D-Modell mit Claude 3D Builds. Wie Sie fehlende Maße erkennen und Annahmen im Prüfprotokoll festhalten. Mit Skizzen und PDF.',
+  lead: 'Ich habe Claude 3D Builds ausprobiert. Mir gefällt, wie schnell aus einer Skizze ein 3D-Modell wird. Wenn ich heute Abend noch eine Halterung auf dem 3D-Drucker ausprobieren wollte, würde ich sofort wieder damit arbeiten.',
+  answer: 'Die spannende Frage kommt morgen, wenn ein Kollege das Teil ändern soll. Er braucht die Skizze mit ihren Maßbezügen. Und er sollte wissen, weshalb die Halterung auf einer Seite kürzer ist. Das weiß womöglich nur der Monteur, der beim ersten Muster seinen Schraubenschlüssel absägen musste.',
+  visualTitle: '„Machen Sie die Platte rechts 10 mm länger.“',
+  visualIntro: 'Die Gegenplatte bleibt in der Maschine. Vergleichen Sie die beiden Varianten mit dem Ausgangsteil. Die Kreuze markieren die Gewinde der Gegenplatte, die Kreise die Bohrungen in der Adapterplatte.',
+  sections: [
+    { id: 'skizze', title: 'Von der Handskizze zum 3D-Druck mit Claude', paragraphs: [
+      { text: 'Am 21. Dezember 2026 hat Anthropic Claude Opus 5.6 und Sonnet 5.6 vorgestellt. Gleichzeitig kam Claude 3D Builds heraus. Das Werkzeug läuft direkt in Claude.', source: 'claude-release' },
+      { text: 'Sie können eine Handskizze fotografieren, ein paar Maße dazuschreiben und beschreiben, wofür Sie das Teil brauchen. Am Entwurf markieren Sie zum Beispiel die Stelle, an der noch Platz für ein Kabel fehlt. Für den nächsten Versuch ändern Sie das Maß direkt am Modell.', source: 'claude-builds' },
+      { text: 'Nehmen wir eine kleine Halterung für einen Stecker. Ich kann lange auf den Bildschirm schauen und überlegen, ob ich die Rastnase mit dem Daumen erreiche. Lieber würde ich das Teil einmal in die Hand nehmen. Dafür lade ich die 3MF-Datei in die Drucksoftware, prüfe die Einstellungen und drucke ein Muster. Genau für solche Fragen finde ich das Werkzeug gut.' },
+    ] },
+    { id: 'pruefprotokoll', title: 'Woher kommen die 4 mm im CAD-Modell?', paragraphs: [
+      { text: 'Stellen Sie sich vor, ein Kollege legt mir eine Skizze und das fertige CAD-Modell vor. Ich messe die Nut nach. Genau 4 mm tief. Dann suche ich die 4 auf dem Blatt. Da steht sie nirgends.' },
+      { text: 'Schauen Sie auf die Platte N01. Sie ist 80 mm lang, 40 mm breit und 12 mm dick. Die Nut beginnt 30 mm von links und ist 20 mm breit. Für die Tiefe fehlt die Angabe. Beide Querschnitte unten passen zur selben Draufsicht.',
+        figure: {
+          images: [
+            { src: '/images/blog/claude-3d-builds/nut-draufsicht.svg', width: 840, height: 700, alt: 'Draufsicht S1 der Platte N01. Die Nut ist 20 mm breit. Ein Fragezeichen markiert die fehlende Tiefe.' },
+            { src: '/images/blog/claude-3d-builds/nut-schnitte.svg', width: 840, height: 700, alt: 'Schnitt A-A durch die 12 mm dicke Platte. Im Entwurf M1 ist die Nut 4 mm tief, nach Vorgabe S2 muss sie 7 mm tief sein.' },
+          ],
+          caption: 'Von oben sehen beide Varianten gleich aus. Unter der Nut bleiben einmal 8 mm Material und einmal 5 mm.',
+          credit: 'AImation · Fiktives Beispiel N01',
+        } },
+      { text: 'Die 4 mm habe ich für dieses Beispiel frei gewählt. Wer die Nut modelliert, muss sich für eine Tiefe entscheiden oder die Bearbeitung unterbrechen. Ich wünsche mir an der Stelle eine Rückfrage. „Wie tief soll die Nut ab der Oberseite sein?“ Bis zur Antwort bleibt das Sollmaß offen.' },
+      { text: 'Claude 3D Builds kann Rückfragen stellen. Sie können am Modell messen und einen Belastungstest anfordern. In der Anleitung finde ich allerdings kein automatisch erzeugtes Prüfprotokoll, das jedes Maß auf die ursprüngliche Skizze oder eine bestätigte Ergänzung zurückführt.', source: 'claude-export' },
+      { text: 'Wenn ich die 4 mm im Modell nachmesse, bestätige ich zunächst nur, dass jemand 4 mm eingegeben hat. Erst die Konstruktion liefert im ergänzten Schnitt S2 die Vorgabe von 7 mm. Jetzt kann ich die Abweichung beziffern und nach der Korrektur am neuen Modellstand M2 erneut messen.' },
+      { text: 'In mein Prüfprotokoll gehören die Fundstelle, der Bezug, der Modellstand und der Befund. Wer den Wert bestätigt hat und wann, muss später ebenfalls nachvollziehbar sein.', source: 'nut-protokoll' },
+    ], table: { headers: ['Modellstand', 'Prüfprotokoll N01 · Tiefe ab Oberseite'], rows: [
+      ['M1 vor Rückfrage', 'Skizze S1 ohne Tiefenmaß. Die 4 mm im Modell sind eine Annahme. Prüfung offen.'],
+      ['M1 nach Rückfrage', 'Schnitt S2 fordert 7 mm. Im Modell stehen 4 mm. Die Nut ist 3 mm zu flach.'],
+      ['M2 nach Korrektur', 'Am Modell erneut gemessen, 7 mm. Das Nennmaß stimmt mit S2 überein. Die Bauteilfreigabe bleibt offen.'],
+    ] }, links: [{ label: 'Weitere Maße mit der Checkliste für technische Zeichnungen prüfen', href: '/checklisten/zeichnungspruefung' }] },
+    { id: 'step', title: 'Was beim STEP-Import in SOLIDWORKS fehlt', paragraphs: [
+      { text: 'In SOLIDWORKS würde ich im Modellbaum die Skizze für das Lochbild öffnen. Dann sehe ich, von welcher Kante der Kollege die Bohrung bemaßt hat. Vielleicht hängt das Maß sogar an einer Gleichung für die ganze Baureihe.' },
+      { text: 'Beim STEP-Export aus Claude 3D Builds bekomme ich die Geometrie ohne diese Entstehungsgeschichte. Ich kann den Körper ins CAD laden und die Bohrung messen. Die ursprüngliche parametrische Skizze mit ihren Beziehungen fehlt.', source: 'claude-export' },
+      { text: 'Deshalb spreche ich manchmal von „toten“ Daten. Natürlich kann ich an dem Körper weiterarbeiten. SOLIDWORKS kann mit FeatureWorks sogar einzelne Formelemente wiedererkennen. Nur verrät mir die erkannte Bohrung noch lange nicht, warum sie genau dort sitzt.', source: 'solidworks-featureworks' },
+      { text: 'Schauen Sie noch einmal auf die Platte oben. Bei 100 mm Länge kann ich die rechte Bohrung 80 mm von links oder 20 mm von rechts bemaßen. Beide Modelle liegen exakt aufeinander. Erst bei 110 mm Länge wird aus der zweiten Bemaßung ein Problem. Die Bohrung wandert auf 90 mm. Das Gewinde bleibt bei 80 mm.' },
+      { text: 'Der entscheidende Satz im Änderungsauftrag war also „Die Gegenplatte bleibt in der Maschine.“ Den hätte ich gern als festen Bezug im Modell. Sonst muss der nächste Kollege ihn irgendwo in einem Chat wiederfinden.' },
+    ], links: [{ label: 'Die Adapterplatte und ihre vier Bohrungen im CAD vergleichen', href: '/blog/alte-zeichnung-in-cad-umwandeln' }] },
+    { id: 'werksnorm', title: 'Warum die Montage den Schlüssel absägen musste', paragraphs: [
+      { text: 'Zurück zur Steckerhalterung. Sie zeigen dem Monteur den Entwurf. Er schaut kurz drauf und sagt „Die Lasche muss kürzer. Sonst komme ich nachher mit dem Schlüssel nicht mehr dazwischen.“ Auf der Werkbank passt alles. Erst wenn der Seitendeckel montiert ist, fehlt der Platz.' },
+      { text: 'Woher weiß er das? In seiner Schublade liegt noch der abgesägte Schlüssel vom ersten Muster.',
+        figure: {
+          images: [{ src: '/images/blog/claude-3d-builds/werkzeugzugang-montage.webp', width: 1280, height: 720,
+            alt: 'Ein abgesägter Maulschlüssel sitzt auf einer Sechskantschraube direkt neben einer Gehäusewand.' }],
+          caption: 'Die Schraube passt. Für den Schwenkweg des Schlüssels fehlt der Platz.',
+          credit: 'KI-Illustration',
+        } },
+      { text: 'Genau hier liegt für mich der Wettbewerbsvorteil eines Maschinenbauers. Welche Schraube er verwendet, sieht jeder, der die Maschine öffnet. Welche drei Montagefolgen seine Leute verworfen haben und warum die vierte funktioniert, steht oft in keiner Zeichnung.' },
+      { text: 'Es ist verführerisch, Claude einfach ein Foto zu schicken und die Geschichte dazuzuschreiben. Damit hätte ich gerade das Wissen weitergegeben, für das meine Kollegen mehrere Muster bauen mussten. Ich würde den Monteur lieber bitten, mir die kritische Stellung zu zeigen. Daraus kann die Konstruktion eine Regel für die nächste Baureihe machen.' },
+    ] },
+    { id: 'upload', title: 'Datenschutz bei Claude beginnt vor dem Upload', paragraphs: [
+      { text: 'Ich würde im Projekt zuerst klären, ob ich diese Unterlagen überhaupt an einen externen Dienst übermitteln darf. Die Frage nach dem Modelltraining kommt für mich erst danach. Sobald ich die Zeichnung an Claude geschickt habe, hat sie die Firma verlassen. Das kann ich mit einer Einstellung im Konto nachträglich nicht rückgängig machen.',
+        figure: {
+          images: [{ src: '/images/blog/claude-3d-builds/kundenzeichnung-smartphone.webp', width: 1280, height: 720,
+            alt: 'Ein Konstrukteur fotografiert die technische Zeichnung einer Welle. Auch das gedrehte Bauteil liegt im Bild.' }],
+          caption: 'Auf dem Handy ist auch die Welle zu sehen. Darf der Empfänger beides sehen?',
+          credit: 'KI-Illustration',
+        } },
+      { text: 'Claude 3D Builds benötigt die Codeausführung in der Cloud. Selbst beim Weitergeben des Ergebnisses lohnt ein zweiter Blick. Anthropic weist darauf hin, dass ein STEP-Export noch Daten bereits gelöschter Teile enthalten kann. Eine vertrauliche Baugruppe würde ich deshalb gar nicht erst als Vorlage für ein öffentliches Beispiel verwenden.', source: 'claude-export' },
+      { text: 'Auch eine Verarbeitung ausschließlich in Europa würde ich bei einem persönlichen Konto nicht voraussetzen. Anthropic beschreibt für personenbezogene Daten Übermittlungen in die USA oder in andere Länder außerhalb des Europäischen Wirtschaftsraums und des Vereinigten Königreichs. Über den konkreten Serverstandort einer einzelnen CAD-Datei sagt das nichts aus.', source: 'claude-transfers' },
+      { text: 'Bei persönlichen Konten wie Pro und Max können Chats ins Modelltraining einfließen, wenn Sie die Modellverbesserung erlauben. Auch freiwilliges Feedback kann den zugehörigen Gesprächsverlauf einschließen. Für sicherheitsrelevante Prüfungen beschreibt Anthropic eigene Regeln.', source: 'claude-training' },
+      { text: 'Für Firmenprodukte wie Claude Enterprise und die API schließt Anthropic die Trainingsnutzung standardmäßig aus. Wer etwa ausdrücklich Feedback gibt, kann Inhalte dafür freigeben. Welche Daten Ihr Unternehmen über welchen Dienst senden darf, müssen Sie für das konkrete Projekt klären.', source: 'claude-commercial' },
+      { text: 'Beim Know-how-Schutz geht es auch um Konstruktionsdaten ohne Personenbezug. Streichen Sie den Kundennamen und den Namen des Zeichners aus dem Schriftfeld. Die Lage der Bohrungen, der Bauraum und die Schnittstelle zum nächsten Bauteil stehen immer noch auf dem Blatt. Genau darin kann das Know-how des Kunden stecken.' },
+    ], links: [{ label: 'Welche Entwicklungsdaten im Unternehmen bleiben können', href: '/blog/ki-entwicklungsdaten-on-premises-cloud-deutschland-eu' }] },
+    { id: 'aimation', title: 'Wie wir bei AImation CAD-Modelle mit KI erstellen', paragraphs: [
+      { text: 'Auch in unserer AI2CAD-Demo mit der Wellenskizze kommt eine STEP-Datei aufs Handy zurück. Für diese Datei gilt dieselbe Einschränkung. Der interessante Teil läuft vorher auf unserem eigenen Server. Dort baut der CAD-Agent die Welle im CAD-System auf.',
+        figure: {
+          images: [
+            { src: '/videos/ai2cad/skizze-papier.webp', width: 820, height: 543, alt: 'Bemaßte Handskizze der abgestuften Welle mit zwei Passfedernuten.' },
+            { src: '/videos/ai2cad/skizze-modell.webp', width: 730, height: 372, alt: 'Die Welle im 3D-Modell mit den beiden Nuten auf unterschiedlichen Absätzen.' },
+          ],
+          caption: 'Aus der Bleistiftskizze entsteht die Welle im CAD. Vergleichen Sie die Lage der beiden Passfedernuten.',
+          credit: 'Originalbilder aus der AI2CAD-Demo',
+        } },
+      { text: 'Wie sich ein Modell später ändern lässt, sehen Sie an einer anderen Aufgabe. Der Agent baut eine Montageplatte von 180 × 120 × 12 mm in sieben Modellierschritten auf. Die Maße bleiben im CAD editierbar. Für eine Baureihe würde ich dieses Modell zusammen mit den gültigen Konstruktionsregeln im Projekt aufbewahren.', source: 'aimation-plate' },
+      { text: 'Wie wichtig die Kontrolle am fertigen Modell ist, habe ich an einer anderen Welle gesehen. Die Gesamtlänge von 262 mm stimmte. Ein Absatz war 2 mm zu lang, ein anderer 2 mm zu kurz. In unserer vorläufigen Auswertung erfüllten 19 von 20 Läufen das Maßkriterium. Für mich war der eine Ausreißer der interessanteste.', source: 'wellen-pruefserie' },
+    ], links: [{ label: 'Vom Handyfoto zur Welle auf dem eigenen CAD-Server', href: '/ai2cad/handskizze-zu-cad' }] },
+    { id: 'architektur', title: 'Welche Architektur braucht KI in der Konstruktion?', paragraphs: [
+      { text: 'Bei AImation trennen wir die Arbeit des Sprachmodells von der Prüfung am CAD-Modell. Der Agent kann in FreeCAD einen Entwurf aufbauen. Der Prüfstand liest die entstandene Geometrie aus und vergleicht sie mit den hinterlegten Sollwerten. Die Konstruktion entscheidet über die Freigabe.' },
+      { text: 'Gemeinsam mit dem Monteur würde ich die Erfahrung in einem Satz festhalten. „Bei montiertem Seitendeckel muss sich die hintere Schraube mit dem ungekürzten Serienschlüssel anziehen lassen.“ Dazu gehören die betroffene Variante, die Werkzeugnummer und der Grund für die Regel. Die Konstruktion prüft und genehmigt den Eintrag. So bleibt aus einem Gespräch eine prüfbare Vorgabe im Unternehmen.' },
+      { text: 'So würde ich den nächsten Änderungsauftrag durch das System schicken.' },
+    ], table: { headers: ['Schritt', 'Was im Unternehmen passiert'], rows: [
+      ['Projekt öffnen', 'Der Auftrag verweist auf Bauteil und Revision. Die Rechte des Mitarbeiters begrenzen den Zugriff auf Zeichnungen und Versuche.'],
+      ['Regeln auswählen', 'Die interne Suche liefert die gültige Werksnorm und die freigegebene Montageregel für diese Variante. Bei widersprüchlichen Ständen fragt der Agent nach.'],
+      ['Modell ändern', 'Das Sprachmodell schlägt die Änderung vor. Die CAD-Schnittstelle setzt sie an einer Arbeitskopie um. Die Originaldaten bleiben im Versionssystem.'],
+      ['Werkzeugweg prüfen', 'Die Geometrieprüfung bewegt die hinterlegte Werkzeugkontur am montierten Deckel vorbei. Fehlen Kontur oder Drehweg, bleibt der Befund offen.'],
+      ['Entscheidung sichern', 'Die Konstruktion dokumentiert Modellstand, Regelversion, Prüfergebnis und Freigabe im Projekt. Die Montage erhält den neuen Stand.'],
+    ] } },
+    { id: 'tokens', title: 'Wie sich bei einer CAD-Änderung Tokens sparen lassen', paragraphs: [
+      { text: 'Zurück zur Adapterplatte. Für die Lage der rechten Bohrungen braucht das Sprachmodell die gültige Regel zum Lochbild. Was beim Temperaturversuch mit dem Kabel passiert ist, geht es bei dieser Frage nichts an.' },
+      { text: 'Wir haben denselben Änderungsauftrag zweimal als Text vorbereitet. Einmal mit allen sechs Einträgen einer erfundenen Projektakte, einmal nur mit der von Hand ausgewählten Regel K17. Beide Texte enthalten die Vorgabe „80 mm von der linken Anlagekante“. Die Bohrungsposition lässt sich also in beiden Fällen bestimmen.', source: 'tokenvergleich' },
+      { text: 'Tokens sind die Einheiten, in die ein Sprachmodell den Text zerlegt. Wir haben die Eingaben lokal mit tiktoken und der Kodierung o200k_base gezählt. Der Vergleich misst nur die Textmenge. Wie viele Tokens Claude 3D Builds intern verbraucht oder was ein kompletter Auftrag kostet, lässt sich daraus nicht ableiten.', source: 'tokenizer' },
+      { text: 'Im Betrieb würde ich die passenden Abschnitte über die interne Suche auswählen lassen. Dabei darf die Ausnahme für eine einzelne Baureihe nicht verloren gehen. Deshalb gehört neben die Tokenzahl immer ein zweiter Messwert. Wie viele Änderungen bestehen die fachliche Prüfung beim ersten Anlauf?' },
+    ] },
+    { id: 'modellwechsel', title: 'Wie gelingt der Modellwechsel ohne Anthropic?', paragraphs: [
+      { text: 'Die Abhängigkeit von einem Anbieter beginnt für mich mit dem Satz „Das haben wir Claude doch letzte Woche schon erklärt.“ Wenn der einzige Vermerk zur kürzeren Lasche im Chat steht, hilft mir ein Ordner voller STEP-Dateien beim Wechsel wenig.' },
+      { text: 'In einer eigenen Anwendung würde ich das Sprachmodell (Large Language Model, kurz LLM) über eine eigene Schnittstelle anbinden. Regeln, CAD-Befehle und Prüffälle bleiben in der Hand des Unternehmens. Damit lässt sich das LLM austauschen. Die in Claude 3D Builds eingebauten Werkzeuge von Anthropic ziehen bei einem Anbieterwechsel allerdings nicht mit.' },
+      { text: 'Ob ein Modellwechsel funktioniert, würde ich mit drei Aufträgen prüfen. Bleibt das Lochbild bei 80 mm? Fragt das neue Modell nach, wenn zwei gültig markierte Regeln einander widersprechen? Meldet es den Werkzeugweg als offen, wenn die Kontur fehlt? Erst wenn diese Antworten und die gemessene Geometrie stimmen, würde ich das zweite Modell für diese Aufgaben zulassen.' },
+    ] },
+    { id: 'betrieb', title: 'On-Premises oder Rechenzentrum einer Hochschule?', paragraphs: [
+      { text: 'Soll eine Zeichnung im Werk bleiben, können wir die Bildauswertung, die Suche, ein lokal betreibbares Sprachmodell und das CAD im Firmennetz betreiben. Dann entfällt für diesen Ablauf die Übermittlung an einen externen Modelldienst. Bei Ollama zum Beispiel lassen sich die Cloud-Funktionen ausdrücklich abschalten.', source: 'ollama-lokal' },
+      { text: 'Ein eigener Server allein reicht mir als Auskunft nicht. Wer kann die Protokolle lesen? Wo liegen die Sicherungskopien? Was passiert bei einer Störung? Ich würde mit der IT an einer erfundenen Zeichnung prüfen, ob der gesamte Ablauf auch bei gesperrtem Internetzugang funktioniert. Den Zugriff auf reale Projekte prüfen wir gesondert.' },
+      { text: 'Für einen Versuch mit hohem Rechenbedarf würde ich auch bei einer deutschen Hochschule anfragen. Ob ihr Rechenzentrum externe Projekte annimmt, ist vorab zu klären. Selbst bei einem Standort in Deutschland verlassen die Daten das Unternehmen. Wer darf sie einsehen, wo liegen die Kopien und wann werden sie gelöscht? Schreibt der Kunde den Betrieb im eigenen Werk vor, scheidet dieser Weg aus.' },
+      { text: 'Bei der nächsten KI-Vorführung würde ich dem Anbieter die Adapterplatte mit den vier Bohrungen geben. Dann soll ein zweiter Konstrukteur mit einem anderen Sprachmodell die Platte verlängern. Den Satz mit der Gegenplatte würde ich nur dem ersten Kollegen sagen. Dann sehen Sie, ob das Wissen im Unternehmen bleibt oder mit dem Kollegen nach Hause geht.' },
+    ] },
+  ],
+  faqs: [
+    { question: 'Wie dokumentiere ich fehlende Maße im Prüfprotokoll?', answer: 'Lässt sich der Wert aus den übrigen Angaben eindeutig berechnen, gehört der Rechenweg ins Prüfprotokoll. Andernfalls bleibt das Sollmaß offen. Kennzeichnen Sie einen vorläufigen Modellwert als Annahme, lassen Sie die Konstruktion die Vorgabe bestätigen und messen Sie am korrigierten Modell nach.' },
+    { question: 'Kann ich Claude 3D Builds On-Premises betreiben?', answer: 'Anthropic beschreibt für 3D Builds eine notwendige Codeausführung in der Cloud. Ein lokaler CAD-Ablauf mit einem dafür geeigneten Sprachmodell und einer eigenen Werkzeuganbindung ist eine separate Lösung.' },
+    { question: 'Was muss beim Wechsel des Sprachmodells erhalten bleiben?', answer: 'Das Unternehmen braucht die bearbeitbaren CAD-Dateien, die gültigen Regeln mit Quellen, die Werkzeuganbindung und die Testfälle. Prüfen Sie beim Wechsel auch, ob das neue Modell bei fehlenden Angaben zuverlässig nachfragt.' },
+    { question: 'Erzeugt Claude 3D Builds ein parametrisches CAD-Modell für SOLIDWORKS?', answer: 'Beim STEP-Export erhalten Sie die Geometrie ohne den ursprünglichen Feature-Baum. SOLIDWORKS kann einzelne Formelemente erkennen. Welche Maße bei einer Änderung voneinander abhängen sollen, muss die Konstruktion prüfen und bei Bedarf neu festlegen.' },
+    { question: 'Kann ich in Claude 3D Builds selbst Maße ändern?', answer: 'Ja. Sie können einen Wert am Bauteil ändern oder Claude eine Änderung beschreiben. Beim Export als STEP kommt die Geometrie im Zielsystem an. Die ursprünglichen Skizzen und Maßbeziehungen bekommen Sie dabei nicht mit.' },
+    { question: 'Welche Datei nehme ich für den 3D-Druck?', answer: 'Claude 3D Builds bietet 3MF und STL an. Eine 3MF-Datei kann auch Druckeinstellungen und Farben enthalten. Öffnen Sie die Datei im Slicer Ihres Druckers und prüfen Sie die Ausrichtung, das Material und die nötigen Stützen.' },
+    { question: 'Reicht es, das Modelltraining auszuschalten?', answer: 'Die Einstellung betrifft die spätere Verwendung der Inhalte. Für die Bearbeitung übermitteln Sie Ihre Eingabe weiterhin an den Anbieter. Prüfen Sie vorab, ob Ihr Unternehmen den Dienst für genau diese Zeichnung und dieses Kundenprojekt freigegeben hat.' },
+  ],
+  sourceNote: 'Die Einschätzung zu Claude 3D Builds beruht auf meinem eigenen Ausprobieren. Die Adapterplatte ist ein Rechenbeispiel. Die Platte N01 mit ihrem Prüfprotokoll, der gekürzte Schlüssel, die Projektakte und die Regel K17 sind fiktiv. Die angenommenen 4 mm sind kein beobachteter Fehler von Claude. Die Architektur für die Halterung und der Modellwechsel sind Prüfvorschläge. Die verlinkten AI2CAD-Filme zeigen unsere eigenen Versuche mit einem angebundenen CAD-System.',
+  sources: [...Object.keys(claudeSources), 'wellen-pruefserie', 'ollama-lokal'],
+  related: [
+    { label: 'Warum wir ein KI-Modell im CAD nachmessen', href: '/blog/ki-cad-modell-zeichnung-deterministisch-pruefen' },
+    { label: 'Wie Sie eine Baugruppe auf Montierbarkeit prüfen', href: '/blog/cad-baugruppe-ki-montierbarkeit-pruefen' },
+  ],
+  contact: { title: 'Welche Zeichnung muss bei Ihnen im Haus bleiben?', text: 'Beschreiben Sie uns im kostenlosen Erstgespräch, wie Ihr Team heute vom Entwurf zur nächsten Variante kommt. Die Originalzeichnung können Sie im Haus lassen.' },
+};

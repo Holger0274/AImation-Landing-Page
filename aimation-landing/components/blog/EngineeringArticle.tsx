@@ -1,7 +1,9 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { VIDEO_ARTICLES, type VideoArticle } from '@/lib/data/video-articles';
+import TokenComparison from './TokenComparison';
 import ArchitecturePath from './ArchitecturePath';
 import EvidenceDataset from './EvidenceDataset';
 import { SchematicResults, ShaftResults } from './ArchitectureEvidence';
@@ -71,9 +73,20 @@ export default function EngineeringArticle({ article }: { article: Article | Vid
         </header>
         <section className={s.visualSection} aria-labelledby="visual-title"><p className="technical-label">{journey ? 'Die Entwicklung im Zusammenhang' : videoArticle ? 'Der Ablauf im Bild' : 'Selbst ausprobieren'}</p><h2 id="visual-title">{article.visualTitle}</h2><p className={s.visualIntro}>{article.visualIntro}</p>{videoArticle?.evidence === 'cad' && <ShaftResults />}{videoArticle?.evidence === 'electrical' && <SchematicResults />}{'journey' in article ? <DevelopmentJourney article={article} /> : 'key' in article ? <EngineeringExplainer kind={article.key} /> : <VideoWalkthrough article={article} />}</section>
         <div className={s.bodyLayout}>
-          <nav className={s.contents} aria-label="Inhaltsverzeichnis"><p>In diesem Artikel</p><ol>{article.sections.map((section, index) => <li key={section.id}><a href={`#${section.id}`}><span>0{index + 1}</span>{section.title}</a></li>)}</ol><a href="#fragen">Häufige Fragen</a><a href="#quellen">Quellen</a></nav>
+          <nav className={s.contents} aria-label="Inhaltsverzeichnis"><p>In diesem Artikel</p><ol>{article.sections.map((section, index) => <li key={section.id}><a href={`#${section.id}`}><span>{String(index + 1).padStart(2, '0')}</span>{section.title}</a></li>)}</ol><a href="#fragen">Häufige Fragen</a><a href="#quellen">Quellen</a></nav>
           <div className={s.prose}>
-            {article.sections.map(section => <section id={section.id} key={section.id}><h2>{section.title}</h2>{section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph.text}{paragraph.source && <> <a href={ARTICLE_SOURCES[paragraph.source].url} target="_blank" rel="noopener noreferrer">{ARTICLE_SOURCES[paragraph.source].label}</a>.</>}</p>)}{section.id === 'anschluss' && videoArticle?.evidence && <ArchitecturePath domain={videoArticle.evidence} />}{section.table && <div className={s.tableWrap} tabIndex={0} role="region" aria-label={`Vergleich: ${section.title}`}><table><thead><tr>{section.table.headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead><tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.map((cell, i) => i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{cell}</td>)}</tr>)}</tbody></table></div>}{section.links && <nav className={s.sectionLinks} aria-label={`Vertiefung: ${section.title}`}>{section.links.map(link => <Link href={link.href} key={link.href}>{link.label}<ArrowUpRight size={17} aria-hidden="true" /></Link>)}</nav>}</section>)}
+            {article.sections.map(section => <section id={section.id} key={section.id}><h2>{section.title}</h2>{section.paragraphs.map(({ text, source, figure }, index) => (
+              <Fragment key={index}>
+                <p>{text}{source && <> <a href={ARTICLE_SOURCES[source].url} target="_blank" rel="noopener noreferrer">{ARTICLE_SOURCES[source].label}</a>.</>}</p>
+                {source === 'tokenvergleich' && <TokenComparison />}
+                {figure && <figure className={s.articleFigure}>
+                  <div>{figure.images.map(image => (
+                    <Image key={image.src} src={image.src} alt={image.alt} width={image.width} height={image.height} unoptimized />
+                  ))}</div>
+                  <figcaption>{figure.caption} <small>{figure.credit}</small></figcaption>
+                </figure>}
+              </Fragment>
+            ))}{section.id === 'anschluss' && videoArticle?.evidence && <ArchitecturePath domain={videoArticle.evidence} />}{section.table && <div className={s.tableWrap} tabIndex={0} role="region" aria-label={`Vergleich: ${section.title}`}><table><thead><tr>{section.table.headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead><tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.map((cell, i) => i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{cell}</td>)}</tr>)}</tbody></table></div>}{section.links && <nav className={s.sectionLinks} aria-label={`Vertiefung: ${section.title}`}>{section.links.map(link => <Link href={link.href} key={link.href}>{link.label}<ArrowUpRight size={17} aria-hidden="true" /></Link>)}</nav>}</section>)}
             <section id="fragen"><h2>Häufige Fragen</h2><FaqAccordion items={article.faqs} /></section>
             <section id="quellen" className={s.sources}><h2>Quellen und Einordnung</h2><p>{article.sourceNote ?? 'Die Quellen stützen die beschriebenen Grundlagen. Die fiktiven Beispiele und Vorschläge für einen Pilot sind eine redaktionelle Übertragung auf die technische Produktentwicklung durch AImation. Sie sind keine Messergebnisse aus Kundenprojekten.'}</p><ul>{article.sources.map(id => <li key={id}><a href={ARTICLE_SOURCES[id].url} target="_blank" rel="noopener noreferrer">{ARTICLE_SOURCES[id].label}<ArrowUpRight size={15} aria-hidden="true" /></a></li>)}</ul><p>Quellen geprüft am {dateLabel}.</p></section>
             <aside className={s.related} aria-label="Passende Beispiele und Angebote"><h2>Vom Artikel zu Ihrem Ablauf</h2>{article.related.map(link => <Link href={link.href} key={link.href}>{link.label}<ArrowUpRight size={18} aria-hidden="true" /></Link>)}</aside>

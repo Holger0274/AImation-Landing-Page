@@ -1,5 +1,5 @@
 import { topics, topicPath } from '@/lib/data/blog-topics';
-import { geometryArticles } from '@/lib/data/geometry-articles';
+import { ENGINEERING_ARTICLES } from '@/lib/data/engineering-articles';
 import { VIDEO_ARTICLES } from '@/lib/data/video-articles';
 import { PLANT_LAYOUT_ARTICLE } from '@/lib/data/plant-layout-article';
 import { reviewImage, reviewPath } from '@/lib/data/drawing-review';
@@ -34,7 +34,10 @@ const escapeXml = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, 
 
 // List original, visible assets, never resized /_next URLs, decorative frames or logos.
 const articleImages = new Map<string, readonly string[]>([
-  ...geometryArticles.map(article => ['/blog/' + article.slug, article.photo ? [article.photo.src] : []] as const),
+  ...ENGINEERING_ARTICLES.map(article => ['/blog/' + article.slug, [
+    ...(article.photo ? [article.photo.src] : []),
+    ...article.sections.flatMap(section => section.paragraphs.flatMap(p => p.figure?.images.map(image => image.src) ?? [])),
+  ]] as const),
   ...VIDEO_ARTICLES.map(article => [
     '/blog/' + article.slug,
     [article.poster, ...article.steps.flatMap(step => step.frame ? [step.frame.image] : [])],

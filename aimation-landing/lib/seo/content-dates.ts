@@ -4,7 +4,9 @@ import { topics, topicPath } from '@/lib/data/blog-topics';
 // Each language has its own date. Omit URLs without a reliable change date.
 const contentDates: Readonly<Record<string, string | undefined>> = {
   ...Object.fromEntries(topics.map(topic => [topicPath(topic), '2026-12-20'])),
-  '/blog': '2026-12-20',
+  '/blog': '2026-12-24',
+  '/blog/themen/cad-fertigung': '2026-12-24',
+  '/blog/claude-3d-builds-step-cad': '2026-12-24',
   '/blog/alte-zeichnung-in-cad-umwandeln': '2026-12-20',
   '/blog/kollisionspruefung-hebel-schwenkbereich': '2026-12-20',
   '/blog/ki-projekte-priorisierung-rice': '2026-12-19',

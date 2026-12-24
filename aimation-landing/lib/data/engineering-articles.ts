@@ -1,7 +1,13 @@
+import { claudeBuildsArticle, claudeSources } from './claude-3d-builds';
 import { geometryArticles, type GeometryKey } from './geometry-articles';
 import { developmentDataArticle } from './development-data-article';
 
-export type ArticleKey = GeometryKey | 'requirements' | 'knowledge' | 'changes' | 'hosting';
+export type ArticleKey = GeometryKey | 'step' | 'requirements' | 'knowledge' | 'changes' | 'hosting';
+export interface ArticleFigure {
+  images: { src: string; alt: string; width: number; height: number }[];
+  caption: string;
+  credit: string;
+}
 export interface EngineeringArticle {
   key: ArticleKey; slug: string; title: string; shortTitle: string; tag: string; description: string;
   date?: string; sourceNote?: string;
@@ -9,11 +15,12 @@ export interface EngineeringArticle {
   searchTitle?: string;
   contact?: { title: string; text: string };
   lead: string; answer: string; visualTitle: string; visualIntro: string;
-  sections: { id: string; title: string; paragraphs: { text: string; source?: string }[]; links?: { label: string; href: string }[]; table?: { headers: string[]; rows: string[][] } }[];
+  sections: { id: string; title: string; paragraphs: { text: string; source?: string; figure?: ArticleFigure }[]; links?: { label: string; href: string }[]; table?: { headers: string[]; rows: string[][] } }[];
   faqs: { question: string; answer: string }[]; sources: string[]; related: { label: string; href: string }[];
 }
 export const ARTICLE_DATE = '2026-10-31';
 export const ARTICLE_SOURCES: Record<string, { label: string; url: string }> = {
+  ...claudeSources,
   'bore-data': { label: 'AImation · CAD-Protokoll der neun Bohrungspositionen (JSON)', url: '/belege/geometrie/bohrung.json' },
   'sweep-data': { label: 'AImation · CAD-Protokoll der beiden Stiftpositionen (JSON)', url: '/belege/geometrie/hebel.json' },
   'occt-cut': { label: 'Open CASCADE · Differenz zweier Körper', url: 'https://dev.opencascade.org/doc/refman/html/class_b_rep_algo_a_p_i___cut.html' },
@@ -61,6 +68,7 @@ export const ARTICLE_SOURCES: Record<string, { label: string; url: string }> = {
   }
 };
 export const ENGINEERING_ARTICLES: EngineeringArticle[] = [
+  claudeBuildsArticle,
   ...geometryArticles,
   developmentDataArticle,
   {

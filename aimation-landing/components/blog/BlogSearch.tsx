@@ -14,7 +14,7 @@ export default function BlogSearch({ entries, topic }: { entries: BlogEntry[]; t
   const [query, setQuery] = useState('');
   const words = normalize(query).split(' ').filter(Boolean);
   const items = words.length ? entries.filter(entry => {
-    const line = normalize([entry.title, entry.excerpt, entry.slug, entry.tag, entry.topic, entry.format].join(' '));
+    const line = normalize([entry.title, entry.excerpt, entry.headings, entry.slug, entry.tag, entry.topic, entry.format].join(' '));
     return words.every(w => line.includes(w));
   }) : entries;
   const feature = !topic && !words.length;

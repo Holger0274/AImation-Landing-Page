@@ -14,9 +14,15 @@ const hosting = [
   { label: 'EU-Modelldienst', title: 'Die Übungsaufgabe geht an den EU-Dienst.', text: 'Auch hier erhält der Dienst ausschließlich die freigegebenen Wartungsblätter des Musterlüfters. Wo die Anfrage verarbeitet wird, hängt von der gebuchten Bereitstellung ab.' },
 ];
 
+const step = [
+  { label: 'Ausgangsteil', title: '100 mm lang, alle vier Bohrungen passen', text: 'Die rechten Bohrungsmitten liegen 80 mm von links und 20 mm von rechts entfernt. Im STEP-Modell messen Sie beides. Welche Kante soll bei einer Änderung den Ausschlag geben?' },
+  { label: '80 mm von links', title: 'Das Lochbild bleibt an Ort und Stelle', text: 'Der schraffierte Streifen kommt rechts hinzu. Die Bohrungen liegen weiterhin über den Gewinden. Von der rechten Kante bis zur Bohrungsmitte sind es jetzt 30 mm.' },
+  { label: '20 mm von rechts', title: 'Die Schrauben treffen die Gewinde nicht mehr', text: 'Die rechten Bohrungen wandern mit der Außenkante auf 90 mm. Die Gewinde der Gegenplatte bleiben bei 80 mm. Der Versatz beträgt 10 mm.' },
+];
+
 type ExampleKey = Exclude<ArticleKey, GeometryKey>;
 const figureNotes: Record<ExampleKey, { title: string; text: string }[]> = {
-  hosting,
+  hosting, step,
   requirements: [
     { title: 'Die offene Angabe sichtbar machen.', text: 'Zeichnung und Anforderung gehören zusammen. Die Markierung verweist auf den ausgewählten Prüfausschnitt.' },
     { title: 'Zwei Vorgaben, eine Rückfrage.', text: 'Die beiden Anforderungs-IDs bleiben gemeinsam sichtbar. Das Fachteam klärt, ob dieselbe Variante gemeint ist.' },
@@ -58,7 +64,7 @@ export default function EngineeringExplainer({ kind }: { kind: ArticleKey }) {
 function ChoiceExample({ kind }: { kind: ExampleKey }) {
   const [selected, setSelected] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  const options = kind === 'requirements' ? requirements : kind === 'knowledge' ? knowledge : kind === 'hosting' ? hosting : changes;
+  const options = { requirements, knowledge, hosting, changes, step }[kind];
   const itemId = `explainer-${kind}`;
   return <div className={s.explainer}>
     <div className={s.consoleHeader}><span>AImation / {kind === 'requirements' ? 'Anforderungsprüfung' : kind === 'knowledge' ? 'Quellenprüfung' : kind === 'hosting' ? 'Datenweg' : 'Änderungsprüfung'}</span><span>Interaktives Beispiel</span></div>

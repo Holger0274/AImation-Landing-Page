@@ -13,6 +13,7 @@ const nextConfig = {
   // OG image handlers read these originals at runtime. Keep the file list narrow:
   // the full video library must not be bundled into serverless functions.
   outputFileTracingIncludes: {
+    '/*/blog/claude-3d-builds-step-cad/opengraph-image': ['public/images/blog/claude-3d-builds/steckerhalter-3d-druck.webp'],
     '/*/blog/cad-baugruppe-ki-montierbarkeit-pruefen/opengraph-image': ['public/videos/ai2cad/baugruppe.webp'],
     '/*/blog/technische-zeichnung-ki-masse-pruefen/opengraph-image': ['public/videos/ai2cad/zeichnung-lagersitz.webp'],
     '/*/blog/ki-schaltplan-regelwerk-projektpruefung/opengraph-image': ['public/videos/elektrik/schaltplan.webp'],

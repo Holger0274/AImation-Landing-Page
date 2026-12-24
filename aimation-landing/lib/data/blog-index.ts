@@ -117,9 +117,14 @@ export const blogIndex = ARTICLES.map(({ slug, title, excerpt, date, tag, readin
   if (!topic) throw new Error('Thema fehlt für ' + slug);
   const updated = contentDate('/blog/' + slug);
   const video = slug === PLANT_LAYOUT_ARTICLE.slug || VIDEO_ARTICLES.some(item => item.slug === slug);
-  const interactive = slug === PRODUCT_DEVELOPMENT_ARTICLE.slug || ENGINEERING_ARTICLES.some(item => item.slug === slug);
+  const engineering = ENGINEERING_ARTICLES.find(item => item.slug === slug);
+  const interactive = slug === PRODUCT_DEVELOPMENT_ARTICLE.slug || !!engineering;
+  const headings = engineering ? [
+    ...engineering.sections.map(section => section.title),
+    ...engineering.faqs.map(faq => faq.question),
+  ].join(' ') : '';
   const format = video ? 'Fachartikel mit Video' : interactive ? 'Interaktives Beispiel' : 'Fachartikel';
-  return { slug, title, excerpt, date, tag, format, readingTime, topic: topic.name, image: preview(slug),
+  return { slug, title, excerpt, headings, date, tag, format, readingTime, topic: topic.name, image: preview(slug),
     updated: updated && updated > date ? updated : undefined };
 
 });

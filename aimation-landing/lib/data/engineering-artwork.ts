@@ -19,7 +19,33 @@ export function engineeringArtworkSvg(kind: ArticleKey, variant = 0): string {
     <path d="M70 160l220 112 214-128M270 35v50M260 80h35M286 226v46M275 249h47" fill="none" stroke="${line}" opacity=".4"/>
   </g>`;
   let drawing = '';
-  if (kind === 'hosting') {
+  if (kind === 'step' && variant === -1) {
+    // The cover separates the plate from its mating part. The controls show plan views.
+    drawing = `<g transform="translate(255 100)">
+      ${plate(0,200,true)}
+      ${plate(0,0)}
+      ${[[125,164],[267,80],[300,249],[443,165]].map(([x,y]) =>
+        `<path d="M${x} ${y}v200" stroke="${blue}" stroke-width="3" stroke-dasharray="8 8"/>
+         <path d="M${x-13} ${y+200}h26M${x} ${y+187}v26" stroke="${blue}" stroke-width="3"/>`).join('')}
+    </g>`;
+  } else if (kind === 'step') {
+    // Top view, 7 SVG units per mm. Thread centres stay on the original plate.
+    const length = variant === 0 ? 100 : 110;
+    const bore = variant === 2 ? 90 : 80;
+    const dimension = (mm: number, y: number, end: number) => `
+      <path d="M0 ${end}V${y}H${mm * 7}V${end}M-10 ${y + 10}l20-20M${mm * 7 - 10} ${y + 10}l20-20" fill="none" stroke="${line}" stroke-width="3"/>
+      ${text(mm * 3.5 - 72, y - 18, mm + ' mm', 41)}`;
+    drawing = `<g transform="translate(115 165)">
+      <rect width="${length * 7}" height="420" fill="url(#metal)" stroke="#faf9f7" stroke-width="4"/>
+      ${length > 100 ? `<rect x="700" width="70" height="420" fill="url(#hatch)" stroke="${blue}" stroke-width="2"/>` : ''}
+      ${[105,315].map(y => `
+        <path d="M-25 ${y}h820" stroke="${line}" stroke-width="2" stroke-dasharray="24 8 4 8" opacity=".55"/>
+        ${[140,bore * 7].map(x => `<circle cx="${x}" cy="${y}" r="35" fill="#071013" stroke="#faf9f7" stroke-width="5"/>`).join('')}
+        ${[140,560].map(x => `<path d="M${x-21} ${y}h42M${x} ${y-21}v42" stroke="${blue}" stroke-width="7"/>`).join('')}`).join('')}
+      ${dimension(length, -70, -10)}
+      ${dimension(bore, 525, 375)}
+    </g>`;
+  } else if (kind === 'hosting') {
     const local = variant === 0;
     const destination = ['WERKSNETZ', 'DEUTSCHLAND', 'EU-ZONE'][variant];
     const model = ['EIGENER SERVER', 'MIETSERVER', 'MODELLDIENST'][variant];
@@ -74,6 +100,6 @@ export function engineeringArtworkSvg(kind: ArticleKey, variant = 0): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#334249"/><stop offset=".48" stop-color="#19262c"/><stop offset="1" stop-color="#0c171c"/></linearGradient><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M-3 3l6-6M0 12L12 0M9 15l6-6" stroke="#60afff" stroke-opacity=".6"/></pattern></defs>${grid}${dots}${drawing}</svg>`;
 }
 
-export function engineeringArtworkUri(kind: ArticleKey, variant = 0): string {
+export function engineeringArtworkUri(kind: ArticleKey, variant = kind === 'step' ? -1 : 0): string {
   return `data:image/svg+xml;base64,${btoa(engineeringArtworkSvg(kind, variant))}`;
 }

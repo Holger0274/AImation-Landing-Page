@@ -3,7 +3,7 @@ export const topics = [
     id: 'cad-fertigung', name: 'CAD & Fertigung',
     title: 'KI in der Konstruktion und Fertigung',
     intro: 'Wie wird aus einer alten Zeichnung ein bearbeitbares CAD-Modell? Die Beispiele zeigen, welche Angaben für Modell, Zeichnung und CNC-Programm nötig sind.',
-    slugs: ['alte-zeichnung-in-cad-umwandeln', 'cad-am-handy-workstation', 'zeichnungsableitung-3d-modell-technische-zeichnung', 'ki-cnc-drehprogramm-cad-cam', 'ki-cad-zukunft-jetzt-starten'],
+    slugs: ['claude-3d-builds-step-cad', 'alte-zeichnung-in-cad-umwandeln', 'cad-am-handy-workstation', 'zeichnungsableitung-3d-modell-technische-zeichnung', 'ki-cnc-drehprogramm-cad-cam', 'ki-cad-zukunft-jetzt-starten'],
   },
   {
     id: 'pruefung-simulation', name: 'Prüfung & Simulation',
