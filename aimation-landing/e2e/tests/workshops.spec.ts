@@ -1,0 +1,77 @@
+import { expect, test } from '@playwright/test';
+import { workshops, workshopPath } from '../../lib/data/workshops';
+
+for (const lang of ['de', 'en'] as const) {
+  const prefix = lang === 'en' ? '/en' : '';
+  test(`Inhouse workshops and enquiry forms (${lang})`, async ({ page }) => {
+    test.setTimeout(90000);
+    await page.route('**/api/lead', route => route.abort());
+    await page.goto(prefix || '/');
+    const main = page.locator('main');
+    const fits = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await fits();
+    const regional = prefix + '/ki-beratung-bamberg';
+    await main.locator(`a[href="${regional}"]`).first().click();
+    await expect(page).toHaveURL(new RegExp(regional + '$'));
+    await expect(main.locator('h1')).toContainText('Bamberg');
+    await fits();
+    await expect(main.locator('header a[href*="/schulungen/"]')).toHaveCount(workshops.length);
+    const training = prefix + '/ki-schulungen-mittelstand';
+    await main.locator(`a[href="${training}"]`).first().click();
+    await expect(main.locator('#kurse a[href*="/schulungen/"]')).toHaveCount(workshops.length);
+    await fits();
+    const courses = main.locator('#kurse a[href*="/schulungen/"]');
+    await expect(courses.first()).toBeInViewport();
+    if (page.viewportSize()!.width >= 1024) await expect(courses.last()).toBeInViewport();
+    for (const [index, workshop] of workshops.entries()) {
+      await expect(courses.nth(index)).toContainText(workshop[lang].name);
+      await expect(courses.nth(index)).toHaveAttribute('href', prefix + workshopPath(workshop.slug));
+    }
+    await expect(main.locator('figure .image-origin-label')).toBeVisible();
+    const dialog = page.getByRole('dialog');
+    await page.waitForLoadState('load');
+    const jump = main.locator('a[href="#kurse"]');
+    if (await jump.isVisible()) await jump.click();
+    async function checkSample() {
+      const sample = main.locator('#lernprobe');
+      const choices = sample.getByRole('button', { pressed: false });
+      await expect(sample).not.toContainText(/Welcher Baustein|Which building block/);
+      await choices.nth(1).click();
+      await expect(sample.getByRole('status')).toContainText(lang === 'de' ? 'Wir prüfen' : 'We will check');
+      await sample.getByRole('button', { name: /Antwort vom Lager|Read the warehouse/ }).click();
+      await expect(sample.locator('figure strong')).toHaveCount(2);
+      await choices.first().click();
+      await expect(sample.getByRole('status')).toContainText(lang === 'de' ? 'Teillieferung' : 'split delivery');
+      await sample.getByRole('button', { name: /Noch einmal|Try again/ }).click();
+      await expect(choices).toHaveCount(2);
+    }
+    await checkSample();
+    await main.locator('#kurse button').click();
+    await expect(dialog.locator('textarea')).toHaveValue('');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    for (const workshop of workshops) {
+      const path = prefix + workshopPath(workshop.slug);
+      await page.goto(path);
+      await expect(main.locator('h1')).toBeVisible();
+      if (workshop.slug === 'microsoft-365-copilot') {
+        await checkSample();
+      } else {
+        await main.locator('aside details summary').click();
+        await expect(main.locator('aside details p')).toBeVisible();
+        if (['ki-technische-produktentwicklung', 'excel-mit-copilot', 'copilot-studio-agenten', 'ki-workflows-automatisieren'].includes(workshop.slug)) {
+          await expect(main.locator('aside figure')).toBeVisible();
+        }
+      }
+      await fits();
+      await main.locator('a[href="#kontakt"]').first().click();
+      await expect(dialog.locator('textarea')).toHaveValue(new RegExp(workshop[lang].name));
+      await dialog.locator('textarea').fill('Test');
+      await dialog.locator('[type="submit"]').scrollIntoViewIfNeeded();
+      await expect(dialog.locator('[type="submit"]')).toBeInViewport();
+      expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+    }
+  });
+}

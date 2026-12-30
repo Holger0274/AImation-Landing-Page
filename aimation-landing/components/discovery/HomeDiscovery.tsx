@@ -88,7 +88,7 @@ export default function HomeDiscovery({ en }: { en: boolean }) {
           <p>{en ? 'We test one workflow against your current process. You receive a test log, a time comparison and a list of open issues.' : 'Wir testen eine Aufgabe im direkten Vergleich. Sie bekommen das Prüfprotokoll, den Zeitvergleich und eine Liste der offenen Punkte.'}</p>
         </li>
       </ol>
-      <div className={styles.footLinks}><Link href="/zusammenarbeit#pilot" className="engineering-text-link">{en ? 'What happens in four weeks?' : 'Was passiert in vier Wochen?'}<ArrowUpRight size={17} aria-hidden="true" /></Link><Link href="/zusammenarbeit" className="engineering-text-link">{en ? 'Complete process, prices and implementation' : 'Vollständiger Ablauf, Preise und Umsetzung'}<ArrowUpRight size={17} aria-hidden="true" /></Link><Link href="/ki-schulungen-mittelstand" className="engineering-text-link">{en ? 'Book training independently' : 'Schulung unabhängig davon buchen'}<ArrowUpRight size={17} aria-hidden="true" /></Link></div>
+      <div className={styles.footLinks}><Link href="/zusammenarbeit#pilot" className="engineering-text-link">{en ? 'What happens in four weeks?' : 'Was passiert in vier Wochen?'}<ArrowUpRight size={17} aria-hidden="true" /></Link><Link href="/zusammenarbeit" className="engineering-text-link">{en ? 'Complete process, prices and implementation' : 'Vollständiger Ablauf, Preise und Umsetzung'}<ArrowUpRight size={17} aria-hidden="true" /></Link><Link href="/ki-schulungen-mittelstand" className="engineering-text-link">{en ? 'AI and Copilot training' : 'KI- und Copilot-Schulungen'}<ArrowUpRight size={17} aria-hidden="true" /></Link></div>
     </div></section>
   </>;
 }

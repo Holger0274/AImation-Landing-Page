@@ -1,4 +1,5 @@
 import { reviewPath } from '@/lib/data/drawing-review';
+import { workshops, workshopPath } from '@/lib/data/workshops';
 import { ELECTRICAL_PATH, ELECTRICAL_VIDEOS } from '@/lib/data/electrical-videos';
 import { DISCOVERY_PAGES } from '@/lib/data/discovery';
 import { AI2CAD_VIDEOS, AI2CAD_PATH } from '@/lib/data/ai2cad';
@@ -11,9 +12,9 @@ export const ENGLISH_PATHS = new Set([
   ...DEMO_VIDEOS.map(video => video.path),
   reviewPath, '/ai2cad', ELECTRICAL_PATH, ...ELECTRICAL_VIDEOS.map(video => video.path),
   ...AI2CAD_VIDEOS.map(chapter => `${AI2CAD_PATH}/${chapter.slug}`),
-  '/', '/ki-schulungen-mittelstand', '/facts/aimation', '/facts/holger-peschke',
+  '/', '/ki-beratung-bamberg', '/ki-schulungen-mittelstand', '/facts/aimation', '/facts/holger-peschke',
   '/use-cases/excel-powerpoint-berichte',
-  '/ki-produktentwicklung', '/ki-betriebssystem', '/schulungen/microsoft-365-copilot',
+  '/ki-produktentwicklung', '/ki-betriebssystem', ...workshops.map(w => workshopPath(w.slug)),
   '/use-cases/variantenmanagement', '/use-cases/skillmatrix-entwicklung',
   '/use-cases/projektsteuerung-entwicklung',
 ]);

@@ -1,0 +1,87 @@
+import Image from 'next/image';
+import WorkshopList from '@/components/pages/WorkshopList';
+import w from '@/components/pages/Workshops.module.css';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import TopicPage, { topicStyles as s } from '@/components/pages/TopicPage';
+import { localizedPath } from '@/lib/seo/locales';
+import { pageMetadata } from '@/lib/seo/metadata';
+import { reviewPath } from '@/lib/data/drawing-review';
+
+const path = '/ki-beratung-bamberg';
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params;
+  const en = locale === 'en';
+  return pageMetadata(path, locale,
+    en ? 'AI consulting in Bamberg for engineering teams | AImation' : 'KI-Beratung Bamberg für Entwicklung und Konstruktion | AImation',
+    en ? 'Holger Peschke advises engineering teams in Bamberg and Franconia. Explore drawing reviews and in-house training in AI and Microsoft 365 Copilot.'
+       : 'Holger Peschke berät Entwicklungsteams in Bamberg und Franken. Prüfen Sie eine Zeichnung oder planen Sie eine Inhouse-Schulung zu KI und Microsoft 365 Copilot.');
+}
+
+export default async function Bamberg({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const en = locale === 'en';
+  const t = await getTranslations('founderIntro');
+  const options = [
+    { href: '/ki-schulungen-mittelstand', label: en ? 'Compare AI workshops' : 'KI-Schulungen vergleichen' },
+    { href: '/schulungen/ki-von-anfang-an', label: en ? 'AI from the very beginning' : 'KI von Anfang an, ohne Vorkenntnisse' },
+    { href: '/schulungen/microsoft-365-copilot', label: en ? 'Microsoft 365 Copilot training' : 'Microsoft 365 Copilot-Schulung' },
+    { href: '/zusammenarbeit', label: en ? 'Choose a project with an AI roadmap' : 'Ein Projekt mit der KI-Landkarte auswählen' },
+  ];
+  return <TopicPage locale={locale} path={path} label={en ? 'AI consulting in Bamberg' : 'KI-Beratung Bamberg'}
+    kicker={en ? 'Design engineering and office work' : 'Entwicklung, Konstruktion und Büro'}
+    detailLabel={en ? 'See two examples' : 'Zwei Beispiele ansehen'}
+    title={en ? 'AI consulting in Bamberg and' : 'KI-Beratung in Bamberg und'} accent={en ? 'Franconia' : 'Franken'}
+    intro={en
+      ? 'I’m Holger Peschke. From Bamberg, I advise companies across Franconia on AI in engineering and office work. We can test a drawing check on one of your parts or practise following up on meetings in Copilot.'
+      : 'Ich bin Holger Peschke. Von Bamberg aus berate ich Firmen in Franken zum Einsatz von KI. In der Konstruktion testen wir die Zeichnungsprüfung an einem Ihrer Bauteile. Im Büro üben wir zum Beispiel, wie Sie mit Copilot eine Besprechung nachbereiten.'}
+    facts={['Holger Peschke', en ? '20 years in automotive engineering' : '20 Jahre Automobilentwicklung', 'AImation · Sutte 19 · 96049 Bamberg']}
+    visual={<section className={`${s.plate} ${w.regional}`}>
+      <h2>{en ? 'AI training for your' : 'KI-Schulungen für Ihr'} <span className="highlight">{en ? 'team' : 'Team'}</span></h2>
+      <WorkshopList en={en} compact />
+      <a href={localizedPath('/ki-schulungen-mittelstand', locale)} className="engineering-text-link">{en ? 'Compare all workshops' : 'Alle Schulungen vergleichen'} →</a>
+    </section>}
+    cta={en ? 'Discuss your task' : 'Aufgabe besprechen'}
+    faqs={en ? [
+      { question: 'Can you run a workshop at our site in Coburg?', answer: 'Yes. For in-house training in Upper or Lower Franconia, send the location, the roles involved and one example of a task. I interview your staff before designing the exercises.' },
+      { question: 'Can we book just the training?', answer: 'Yes. Once we agree on the content, duration and format, you receive a fixed price independent of the number of participants.' },
+      { question: 'Do we need to send a CAD model?', answer: 'A description is enough for the first conversation. We can use the AImation sample shaft until you decide which files may be used.' },
+    ] : [
+      { question: 'Kommen Sie für einen Workshop auch zu uns nach Coburg?', answer: 'Ja. Für eine Inhouse-Schulung in Oberfranken oder Unterfranken nennen Sie mir Ihren Standort, die beteiligten Abteilungen und eine typische Aufgabe. In Interviews mit Ihren Mitarbeitern kläre ich vorab, welche Übungen und welches Tempo passen.' },
+      { question: 'Können wir die Schulung einzeln buchen?', answer: 'Ja. Sobald Inhalt, Dauer und Format feststehen, erhalten Sie einen Festpreis. Die Teilnehmerzahl ändert den Preis nicht.' },
+      { question: 'Müssen wir ein CAD-Modell schicken?', answer: 'Für das Erstgespräch genügt eine Beschreibung. Bis Sie geklärt haben, welche Dateien Sie verwenden dürfen, können wir an der Beispielwelle von AImation arbeiten.' },
+    ]}
+    related={options}
+    closing={{ title: en ? 'Talk to Holger Peschke' : 'Ihr Gespräch mit Holger Peschke', description: en ? 'Tell me where your team works and which task comes up every week. The initial call is free.' : 'Schreiben Sie mir, wo Ihr Team arbeitet und welche Aufgabe jede Woche wiederkommt. Das Erstgespräch ist kostenlos.' }}>
+    <div className="engineering-wrap">
+      <section id="einblick" className={`${s.section} ${s.split}`}>
+        <div>
+          <p className={s.eyebrow}>{en ? 'Design engineering' : 'Konstruktion'}</p>
+          <h2>{en ? <>The length was <span className="highlight">right.</span> Two dimensions were wrong.</> : <>Die <span className="highlight">Gesamtlänge</span> stimmte. Zwei Maße waren falsch.</>}</h2>
+          <p>{en ? 'In our W01 shaft trial, two sections measured 26 and 22 mm instead of 24 mm each. The errors cancelled out over the full 262 mm. Which dimensions would your team check before release?' : 'Im Versuch mit der Welle W01 waren zwei Absätze 26 und 22 mm lang. Beide sollten 24 mm messen. Auf 262 mm Gesamtlänge hoben sich die Fehler auf. Welche Maße prüft Ihr Team vor der Freigabe einzeln?'}</p>
+          <a href={localizedPath(reviewPath, locale)} className="engineering-text-link mt-5 min-h-11">{en ? 'Try the drawing checklist' : 'Checkliste zur Zeichnungsprüfung ausprobieren'} →</a>
+        </div>
+        <div>
+          <p className={s.eyebrow}>{en ? 'Office and sales' : 'Büro und Vertrieb'}</p>
+          <h2>{en ? <>What can sales <span className="highlight">promise?</span></> : <>Was darf der Vertrieb <span className="highlight">zusagen?</span></>}</h2>
+          <p>{en ? 'In a Copilot workshop, sales and dispatch work on the same enquiry. One team drafts a reply. The other checks the quantities and delivery dates against the order before anyone sends it.' : 'In der Copilot-Schulung bearbeiten Vertrieb und Disposition dieselbe Anfrage. Eine Gruppe formuliert die Antwort. Die andere vergleicht Mengen und Termine mit dem Auftrag. Erst dann entscheidet der Vertrieb, was er dem Kunden schreibt.'}</p>
+          <a href={localizedPath('/schulungen/microsoft-365-copilot', locale)} className="engineering-text-link mt-5 min-h-11">{en ? 'Try the Copilot exercise' : 'Zur Übung mit Copilot'} →</a>
+        </div>
+      </section>
+      <section className={`${s.section} ${s.split}`}>
+        <figure className="relative max-w-[360px] overflow-hidden rounded-lg">
+          <Image src="/images/about-holger-office-ai-edited-v2.webp" alt={t('imageAlt')} width={360} height={360} />
+          <figcaption className="image-origin-label">{t('imageOrigin')}</figcaption>
+        </figure>
+        <div className="self-center">
+          <p className={s.eyebrow}>Holger Peschke · AImation</p>
+          <h2>{en ? 'Your training in ' : 'Ihre Schulung in '}<span className="highlight">{en ? 'Franconia' : 'Franken'}</span></h2>
+          <p>{en ? 'I visit teams in Bamberg, Coburg and across Upper and Lower Franconia. Before the workshop, I interview your staff about their daily tasks. If some colleagues rarely use a computer, we allow time to go through the first steps together.' : 'Ich komme zu Ihnen nach Bamberg, Coburg und in ganz Oberfranken und Unterfranken. In Interviews vor der Schulung zeigen mir Ihre Mitarbeiter, woran sie arbeiten. Für Kollegen, die selten am Computer sitzen, plane ich Zeit für die ersten Schritte ein.'}</p>
+          <a href={localizedPath('/ueber-holger-peschke', locale)} className="engineering-text-link mt-5 min-h-11">{en ? 'About Holger Peschke' : 'Über Holger Peschke'} →</a>
+        </div>
+      </section>
+    </div>
+  </TopicPage>;
+}

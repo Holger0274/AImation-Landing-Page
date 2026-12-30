@@ -1,0 +1,76 @@
+import WorkshopSchema from '@/components/pages/WorkshopSchema';
+import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
+import TopicPage, { TopicSteps, topicStyles as s } from '@/components/pages/TopicPage';
+import WorkshopInterviews from '@/components/pages/WorkshopInterviews';
+import WorkshopExercise from '@/components/pages/WorkshopExercise';
+import { workshops, workshopPages, workshopPath } from '@/lib/data/workshops';
+import { lessons } from '@/lib/data/workshop-lessons';
+import { reviewPath } from '@/lib/data/drawing-review';
+import { pageMetadata } from '@/lib/seo/metadata';
+
+type Props = { params: Promise<{ locale: string; course: string }> };
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return workshopPages.map(({ slug }) => ({ course: slug }));
+}
+
+function courseInfo(course: string, locale: string) {
+  const item = workshopPages.find(w => w.slug === course);
+  if (!item) notFound();
+  const lang = locale === 'en' ? 'en' : 'de';
+  return { slug: item.slug, path: workshopPath(item.slug), ...item[lang], ...lessons[item.slug][lang] };
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { course, locale } = await params;
+  const info = courseInfo(course, locale);
+  return pageMetadata(info.path, locale, info.title + ' | AImation', info.task + (locale === 'en' ? ' In-house training across Germany.' : ' Inhouse-Schulung in ganz Deutschland.'));
+}
+
+export default async function WorkshopPage({ params }: Props) {
+  const { course, locale } = await params;
+  setRequestLocale(locale);
+  const en = locale === 'en';
+  const info = courseInfo(course, locale);
+  const next = workshops.find(w => w.slug === info.next)!;
+  const parent = { href: '/ki-schulungen-mittelstand', label: en ? 'AI training' : 'KI-Schulungen' };
+  return <><WorkshopSchema locale={locale} path={info.path} />
+  <TopicPage locale={locale} path={info.path} label={info.name} parent={parent}
+    kicker={en ? 'In-house training shaped by staff interviews' : 'Inhouse-Schulung mit Interviews vorab'}
+    detailLabel={en ? 'Sample agenda' : 'Beispielablauf ansehen'}
+    title={info.heading} accent={info.accent} intro={info.intro}
+    visual={<WorkshopExercise en={en} slug={info.slug} exercise={info.exercise} />}
+    facts={[info.level, en ? 'In-house across Germany' : 'Inhouse in ganz Deutschland', en ? 'Fixed price per team' : 'Festpreis für Ihr Team']}
+    cta={en ? 'Plan your workshop' : 'Eigene Schulung planen'}
+    closing={{
+      title: en ? 'Which task should we practise?' : 'Welche Aufgabe möchten Sie üben?',
+      description: en ? 'Tell Holger Peschke where your team works, which tools you use and what you want to practise. Leave out confidential details.' : 'Nennen Sie Holger Peschke Ihren Standort, das Werkzeug und eine typische Aufgabe. Vertrauliche Unterlagen brauchen Sie dafür nicht.',
+    }}
+    faqs={[
+      { question: en ? 'What do we need to get started?' : 'Was braucht Ihr Team für den Einstieg?', answer: info.prerequisite },
+      { question: en ? 'Can we use our own examples?' : 'Können wir eigene Beispiele mitbringen?', answer: en ? 'Yes. Describe a recurring task. We use examples approved by your company or prepare fictional material for the exercise.' : 'Ja. Beschreiben Sie eine wiederkehrende Aufgabe. Wir üben mit Unterlagen, die Ihr Unternehmen freigegeben hat, oder bereiten dafür fiktive Beispiele vor.' },
+      { question: en ? 'What does in-house training cost?' : 'Was kostet die Inhouse-Schulung?', answer: en ? 'Once we agree on the content, duration and format, you receive a fixed price independent of participant count.' : 'Wir stimmen Inhalt, Dauer und Format mit Ihnen ab. Danach erhalten Sie einen Festpreis, unabhängig von der Teilnehmerzahl.' },
+    ]}
+    related={[
+      ...(info.slug === 'ki-technische-produktentwicklung' ? [
+        { href: reviewPath, label: en ? 'Drawing review checklist' : 'Checkliste zur Zeichnungsprüfung' },
+        { href: '/ki-produktentwicklung', label: en ? 'AI applications in engineering' : 'KI-Anwendungen in der Produktentwicklung' },
+      ] : []),
+      { href: workshopPath(next.slug), label: next[en ? 'en' : 'de'].name },
+      { href: parent.href, label: en ? 'All AI workshops' : 'Alle KI-Schulungen' },
+      { href: '/ki-beratung-bamberg', label: en ? 'Training in Franconia' : 'Schulungen in Franken' },
+    ]}>
+    <div className="engineering-wrap">
+      <section id="einblick" className={`${s.section} ${s.split}`}>
+        <div>
+          <p className={s.eyebrow}>{en ? 'Workshop' : 'In der Schulung'}</p>
+          <h2>{en ? <>What your team could <span className="highlight">practise</span></> : <>So könnte Ihr <span className="highlight">Team</span> üben</>}</h2>
+          <p>{info.outcome}</p>
+        </div>
+        <TopicSteps steps={info.steps} />
+      </section>
+    </div>
+    <WorkshopInterviews locale={locale} />
+  </TopicPage></>;
+}

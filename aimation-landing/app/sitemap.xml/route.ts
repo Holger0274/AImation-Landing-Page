@@ -1,4 +1,5 @@
 import { topics, topicPath } from '@/lib/data/blog-topics';
+import { workshopPages, workshopPath } from '@/lib/data/workshops';
 import { ENGINEERING_ARTICLES } from '@/lib/data/engineering-articles';
 import { VIDEO_ARTICLES } from '@/lib/data/video-articles';
 import { PLANT_LAYOUT_ARTICLE } from '@/lib/data/plant-layout-article';
@@ -55,6 +56,7 @@ export async function GET() {
   const pages = [...new Set([
     ...await discoverPages(path.join(process.cwd(), 'app', '[locale]')),
     ...topics.map(topicPath),
+    ...workshopPages.map(w => workshopPath(w.slug)),
     ...AI2CAD_VIDEOS.map(chapter => `${AI2CAD_PATH}/${chapter.slug}`),
     ...DEMO_VIDEOS.map(video => video.path), ...ELECTRICAL_VIDEOS.map(video => video.path),
   ])].sort();

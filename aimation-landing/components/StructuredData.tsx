@@ -191,7 +191,7 @@ export function ServiceSchema({ siteUrl = 'https://www.aimation.de' }: Organizat
           "@type": "Service",
           "@id": `${siteUrl}/#service-schulungen`,
           "name": "KI-Schulungen für Unternehmen",
-          "description": "KI-Schulung für Entwicklungsteams: Grundlagen, Recherche, Office-Aufgaben und Automatisierung. Mit Lernpfaden und Übungen für die eigene Arbeit.",
+          "description": "Inhouse-Schulungen für Microsoft 365 Copilot und KI in der technischen Produktentwicklung. Vorab führen wir Interviews mit Ihrem Team.",
           "provider": {
             "@type": "Organization",
             "@id": `${siteUrl}/#organization`
@@ -207,15 +207,6 @@ export function ServiceSchema({ siteUrl = 'https://www.aimation.de' }: Organizat
           "audience": {
             "@type": "Audience",
             "audienceType": "Kleine und mittlere Unternehmen (10-1000 Mitarbeiter)"
-          },
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "KI-Schulungsmodule",
-            "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Generative KI verstehen", "description": "Grundlagen der KI für Entscheider und Mitarbeiter" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Microsoft Copilot Training", "description": "Praktischer Umgang mit Microsoft 365 Copilot" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Prompt Engineering", "description": "Fortgeschrittene Prompt-Techniken für Teams" } }
-            ]
           }
         }
       },

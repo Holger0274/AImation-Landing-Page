@@ -38,8 +38,11 @@ try {
       ?? card.match(/>(\d+) von \d+ Modulen fertig/)?.[1];
     check(start >= 0 && foundCount === count, `Lernreihe oder Modulzahl abweichend: ${title}`);
   }
-  const lesson = read(resolve(learning, 'Schulungen/microsoft-365-copilot/modul-1-kickoff-ki-grundlagen/1-2-grundlagen-des-promptens/veredelung/bloecke.md'));
-  check(['Rolle', 'Ziel', 'Kontext', 'Format'].every(part => lesson.includes(part)), 'Die Quelle der Prompting-Lernprobe hat sich geändert.');
+  const lesson = read(resolve(learning, 'Schulungen/microsoft-365-copilot/praxisbeispiele/stadtwerke-lindenau/index.html'));
+  const sample = read(resolve(app, 'components/visuals/LearningSample.tsx'));
+  for (const detail of ['SWL-26-17', '12 Besucherstühle', '8. Dezember', '4. Dezember', 'Sechs Stühle']) {
+    check(lesson.includes(detail) && sample.includes(detail), `Copilot-Übung mit Praxisfall 01 abgleichen: ${detail}`);
+  }
   const courseIds = courseEntries.map(match => match[1]);
   for (const match of paths.matchAll(/course: '([^']+)'/g)) check(courseIds.includes(match[1]), `Unbekannter Kursverweis: ${match[1]}`);
 

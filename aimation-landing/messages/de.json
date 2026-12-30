@@ -683,6 +683,8 @@
     "telefonLabel": "Telefon (optional)",
     "telefonPlaceholder": "+49 123 456789",
     "herausforderungLabel": "Welche Aufgabe kostet Ihr Team Zeit? (optional)",
+    "trainingLabel": "Was soll Ihr Team nach der Schulung selbst können? (optional)",
+    "trainingPlaceholder": "Wir möchten Kundenanfragen bearbeiten. Einige im Team haben noch nie mit KI gearbeitet.",
     "herausforderungPlaceholder": "Zum Beispiel prüfen wir bei jeder Variante dieselben Maße.",
     "herausforderungHint": "Ein Satz reicht. Bitte lassen Sie vertrauliche Projektdaten weg.",
     "datenschutzLabel": "Ich habe die",

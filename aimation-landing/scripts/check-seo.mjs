@@ -107,6 +107,31 @@ for (const entry of entries) {
   rendered.set(pathname, { html, links, meta, schemas, destinations, title: titles[0][1] });
   console.log(`OK ${pathname}`);
 }
+for (const prefix of ['', '/en']) {
+  const home = rendered.get(prefix || '/');
+  const training = prefix + '/ki-schulungen-mittelstand';
+  const local = prefix + '/ki-beratung-bamberg';
+  assert(home.destinations.has(local) && home.destinations.has(training), 'missing home links to training or Bamberg');
+  assert(rendered.get(local).destinations.has(training), 'missing regional training link');
+  const courses = paths.filter(path => path.startsWith(prefix + '/schulungen/'));
+  assert(courses.length >= 8, 'missing workshop pages');
+  const catalogue = rendered.get(training).schemas.find(s => s['@type'] === 'ItemList' && s.numberOfItems === courses.length);
+  assert(catalogue, 'missing workshop catalogue');
+  const entries = catalogue.itemListElement.map(entry => entry.item);
+  assert.deepEqual(entries.map(c => normalize(c.url)).sort(), [...courses].sort(), 'course schema / sitemap mismatch');
+  for (const course of courses) {
+    assert(rendered.get(training).destinations.has(course), 'missing course link to ' + course);
+    const page = rendered.get(course);
+    const schema = page.schemas.find(s => s['@type'] === 'Course');
+    assert.deepEqual(schema, { '@context': 'https://schema.org', ...entries.find(c => normalize(c.url) === course) }, 'course mismatch ' + course);
+    assert(page.destinations.has(training), 'missing return link from ' + course);
+    assert(page.html.includes('Interviews') || page.html.includes('interviews'), 'missing interview information on ' + course);
+  }
+}
+const bamberg = rendered.get('/ki-beratung-bamberg');
+assert.equal(bamberg.title, 'KI-Beratung Bamberg für Entwicklung und Konstruktion | AImation');
+const intro = bamberg.html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>\s*<p\b[^>]*>([\s\S]*?)<\/p>/);
+assert(intro && intro.slice(1).every(block => ['KI', 'Bamberg', 'Franken'].every(word => block.includes(word))), 'missing regional context');
 const distances = new Map([['/', 0]]);
 for (const [from, distance] of distances) {
   for (const target of rendered.get(from).destinations) {

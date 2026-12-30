@@ -6,7 +6,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import * as Dialog from '@radix-ui/react-dialog';
 import { X, Loader2 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { usePathname } from '@/i18n/navigation';
+import { workshops, workshopPath } from '@/lib/data/workshops';
 import { trackEvent } from '@/lib/analytics';
 
 const leadFormSchema = z.object({
@@ -29,6 +31,10 @@ interface LeadFormModalProps {
 export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const t = useTranslations('leadForm');
+  const path = usePathname();
+  const en = useLocale() === 'en';
+  const workshop = workshops.find(w => workshopPath(w.slug) === path);
+  const training = workshop || path === '/ki-schulungen-mittelstand';
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const [submitError, setSubmitError] = useState(false);
   const [receipt, setReceipt] = useState<'sent' | 'saved' | null>(null);
@@ -40,6 +46,9 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
     reset,
   } = useForm<LeadFormData>({
     resolver: zodResolver(leadFormSchema),
+    defaultValues: workshop ? { herausforderung: en
+      ? `We are interested in “${workshop.en.name}”.`
+      : `Uns interessiert das Thema „${workshop.de.name}“.` } : undefined,
   });
 
   const onSubmit = async (data: LeadFormData) => {
@@ -183,7 +192,7 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                     htmlFor="herausforderung"
                     className="block text-sm font-medium text-ink mb-2"
                   >
-                    {t('herausforderungLabel')}
+                    {training ? t('trainingLabel') : t('herausforderungLabel')}
                   </label>
                   <textarea
                     id="herausforderung"
@@ -193,7 +202,7 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                     {...register('herausforderung')}
                     rows={3}
                     className="w-full px-4 py-3 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-[#f90093] focus:border-transparent transition-all resize-none text-ink bg-surface"
-                    placeholder={t('herausforderungPlaceholder')}
+                    placeholder={training ? t('trainingPlaceholder') : t('herausforderungPlaceholder')}
                   />
                   {errors.herausforderung && (
                     <p id="herausforderung-error" role="alert" className="mt-1 text-sm text-red-300">

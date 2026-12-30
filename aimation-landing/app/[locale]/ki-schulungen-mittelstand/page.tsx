@@ -1,3 +1,4 @@
+import WorkshopSchema from '@/components/pages/WorkshopSchema';
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo/metadata';
 import Header from '@/components/layout/Header';
@@ -14,8 +15,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aimation.de';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const en = locale === 'en';
-  const title = en ? 'AI training for engineering teams | AImation' : 'KI-Schulungen für technische Unternehmen | AImation';
-  const description = en ? 'Six learning series from AI foundations to Microsoft 365 Copilot. In-house workshops based on your tasks, with supporting learning materials.' : 'KI-Schulungen für technische Unternehmen: sechs Lernreihen von Grundlagen bis Copilot. Inhouse-Workshops an Ihren Aufgaben, mit begleitendem Lernmaterial.';
+  const title = en ? 'In-house AI training for companies in Germany | AImation' : 'KI-Schulungen für Unternehmen in Deutschland | AImation';
+  const description = en ? 'In-house training in Microsoft 365 Copilot, AI in technical product development and ChatGPT. Holger Peschke plans exercises based on staff interviews.' : 'Inhouse-Schulungen zu Microsoft 365 Copilot, KI in der technischen Produktentwicklung und ChatGPT. Holger Peschke plant die Übungen nach Interviews mit Ihrem Team.'
   return pageMetadata('/ki-schulungen-mittelstand', locale, title, description);
 }
 
@@ -29,6 +30,7 @@ export default async function KiSchulungenRoute({ params }: { params: Promise<{ 
   ];
   return (
     <>
+      <WorkshopSchema locale={locale} path="/ki-schulungen-mittelstand" />
       <FAQPageSchema faqs={getTrainingFaqs(locale === 'en')} />
       <BreadcrumbSchema items={breadcrumbs} siteUrl={siteUrl} />
       <Header />

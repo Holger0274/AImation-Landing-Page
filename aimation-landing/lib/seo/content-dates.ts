@@ -1,9 +1,12 @@
 import { topics, topicPath } from '@/lib/data/blog-topics';
+import { workshops, workshopPath } from '@/lib/data/workshops';
 
 // Only record verified editorial changes. A rebuild or a new footer is not a revision.
 // Each language has its own date. Omit URLs without a reliable change date.
 const contentDates: Readonly<Record<string, string | undefined>> = {
   ...Object.fromEntries(topics.map(topic => [topicPath(topic), '2026-12-20'])),
+  ...Object.fromEntries(['/ki-beratung-bamberg', '/ki-schulungen-mittelstand', ...workshops.map(w => workshopPath(w.slug))]
+    .flatMap(path => [path, '/en' + path]).map(path => [path, '2026-12-30'])),
   '/blog': '2026-12-24',
   '/blog/themen/cad-fertigung': '2026-12-24',
   '/blog/claude-3d-builds-step-cad': '2026-12-24',

@@ -6,6 +6,8 @@ const generatedImages = new Set([
   'requests.webp', 'searching.webp', 'research.webp', 'competition.webp',
   'reporting-v2.png', 'requests-v2.png', 'competition-v2.png',
   'competition-office-v3.png',
+  'ki-schulung-interview.webp', // ImageGen
+  'ki-schichtwechsel.webp', // Higgsfield SOUL 2
 ].map(name => `/images/editorial/${name}`));
 
 export default function ImageOriginLabel({ src, en = false }: { src: string; en?: boolean }) {

@@ -683,6 +683,8 @@
     "telefonLabel": "Phone (optional)",
     "telefonPlaceholder": "+44 20 1234 5678",
     "herausforderungLabel": "Which task takes up your team’s time? (optional)",
+    "trainingLabel": "What should your team be able to do after the workshop? (optional)",
+    "trainingPlaceholder": "We want to handle customer enquiries. Some of us have never used AI.",
     "herausforderungPlaceholder": "For example, we check the same dimensions for every new variant.",
     "herausforderungHint": "One sentence is enough. Please leave out confidential project details.",
     "datenschutzLabel": "I have read the",

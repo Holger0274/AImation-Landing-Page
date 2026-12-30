@@ -10,10 +10,11 @@ import TechnicalAtmosphere from '@/components/visuals/TechnicalAtmosphere';
 export type TopicFAQ = { question: string; answer: string };
 export { styles as topicStyles };
 
-export default function TopicPage({ locale, path, label, title, accent, intro, visual, facts, children, faqs, cta, related, parent, closing }: {
+export default function TopicPage({ locale, path, label, title, accent, intro, visual, facts, children, faqs, cta, related, parent, closing, kicker, detailLabel }: {
   locale: string; path: string; label: string; title: string; accent: string; intro: string;
   visual: ReactNode; facts: string[]; children: ReactNode; faqs: TopicFAQ[]; cta: string;
   related: { href: string; label: string }[]; parent?: { href: string; label: string };
+  kicker?: string; detailLabel?: string;
   closing?: { title: string; description: string };
 }) {
   const en = locale === 'en';
@@ -31,8 +32,8 @@ export default function TopicPage({ locale, path, label, title, accent, intro, v
           <span aria-current="page">{label}</span>
         </nav>
         <section className={styles.hero}>
-          <div><p className={styles.eyebrow}>AImation / {label}</p><h1>{title} <span className="highlight">{accent}</span></h1><p className={styles.intro}>{intro}</p>
-            <div className={styles.heroActions}><a href="#einblick" className="engineering-text-link">{en ? 'Explore the details' : 'Den Einblick ansehen'} ↓</a><a href="#kontakt" className="engineering-text-link">{cta} ↗</a></div>
+          <div><div className={styles.eyebrow}>AImation / {kicker ?? label}</div><h1>{title} <span className="highlight">{accent}</span></h1><p className={styles.intro}>{intro}</p>
+            <div className={styles.heroActions}><a href="#einblick" className="engineering-text-link">{detailLabel ?? (en ? 'Explore the details' : 'Den Einblick ansehen')} ↓</a><a href="#kontakt" className="engineering-text-link">{cta} ↗</a></div>
           </div>
           {visual}
         </section>

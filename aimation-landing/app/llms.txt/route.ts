@@ -1,3 +1,4 @@
+import { workshops, workshopPath } from '@/lib/data/workshops';
 import { topics, topicPath } from '@/lib/data/blog-topics';
 import { blogIndex } from '@/lib/data/blog-index';
 import { reviewPath } from '@/lib/data/drawing-review';
@@ -38,6 +39,14 @@ KI-Beratung, Schulung und Umsetzung für die technische Produktentwicklung im DA
 - ${PRICING.begleitung.label}: ${PRICING.begleitung.price}, ${PRICING.begleitung.duration}
 - [${PRICING.schulung.label}](${siteUrl}/ki-schulungen-mittelstand): ${PRICING.schulung.description}, ${PRICING.schulung.priceLabel}
 
+## KI-Schulungen für Unternehmen in Deutschland
+
+Holger Peschke führt vorab Interviews mit den Mitarbeitern. Die Aufgaben, Vorkenntnisse und Werkzeuge bestimmen das Programm. Die folgenden Beispiele lassen sich kombinieren.
+
+${workshops.map(w => `- [${w.de.name}](${siteUrl}${workshopPath(w.slug)}): ${w.de.task}`).join('\n')}
+
+- [KI-Beratung in Bamberg und Franken](${siteUrl}/ki-beratung-bamberg): Beratung für Entwicklung und Konstruktion sowie Inhouse-Schulungen für Unternehmen in Oberfranken und Unterfranken.
+
 ## Vertiefende Einstiege
 
 - [Entwicklungswerkstatt](${siteUrl}/entwicklungswerkstatt): Vollständige CAD-/FEM-Videos, Anwendungsvideos und eigene Werkzeuge. Dokumentierte Entwicklungsstände, keine Kundenergebnisse.
@@ -55,7 +64,6 @@ ${DEMO_VIDEOS.map(video => `- [${video.name}: Video-Demo](${siteUrl}${video.path
 - [AI2CAD, AI2CAE und AI2CAM: Konstruktion, Montageanleitungen, FEM und CNC mit LLM](${siteUrl}${AI2CAD_PATH}): Ein Large Language Model steuert in den CAD-Entwicklungsdemos ein CAD-System, ohne manuelle Mausklicks im CAD. Es setzt Parameter, modelliert Montageplatte und Welle, schlägt Konstruktionskorrekturen vor und erstellt eine technische Zeichnung. Teil 8 zeigt die Baugruppenkonstruktion aus einer Zeichnung: 15 Positionen, 31 Teile, bestätigte Stückliste und Zusammenbau vorbereiteter Einzelteile. Drei Verschraubungen bleiben zur Sichtprüfung offen. Teil 9 setzt diese Baugruppe in eine Muster-Montageanleitung mit 14 Schritten und 45 Modellbildern um; sechs Annahmen und eine fehlende Passfeder bleiben zur fachlichen Klärung offen. Teil 6 und 7 zeigen eigenständige Patent- und CNC-Beispiele. Das fünfte Video zeigt AI2CAE: LLM-gesteuerte FEM-Berechnung unter 1.500 N, drei Netzfeinheiten und Vergleich mit der Handrechnung. Rückfragen und Freigaben erfolgen im Dialog. Keine generelle CAD-Kompatibilität oder Fertigungsfreigabe zugesichert.
 ${AI2CAD_VIDEOS.map(chapter => `- [${chapter.kind} ${chapter.number}: ${chapter.de.title}](${siteUrl}${AI2CAD_PATH}/${chapter.slug}): ${'context' in chapter.de ? chapter.de.context + ' ' : ''}${chapter.de.description} ${chapter.de.check}`).join('\n')}
 - [KI in der technischen Produktentwicklung](${siteUrl}/ki-produktentwicklung): Aufgaben entlang der Entwicklung, Use-Case-Katalog, Anwendungsdemos und fachliche Prüfschritte.
-- [Microsoft 365 Copilot Schulung](${siteUrl}/schulungen/microsoft-365-copilot): neun Module aus vorhandenen Lernmaterialien, interaktive Lernprobe und Voraussetzungen für ein abgestimmtes Inhouse-Format.
 - [Variantenmanagement mit VariantHub](${siteUrl}/use-cases/variantenmanagement): mit KI entwickelter Prototyp mit deterministischer Regelprüfung. KI-Regelvorschläge sind geplant.
 - [Skillmatrix für Entwicklungsteams](${siteUrl}/use-cases/skillmatrix-entwicklung): Demo zur Kompetenzabdeckung und Wissensplanung mit fiktiven Daten, keine Leistungsbewertung von Personen.
 - [Projektsteuerung mit dem PM Demonstrator](${siteUrl}/use-cases/projektsteuerung-entwicklung): Proof of Concept mit fiktiven Daten, KI-Risiko-Radar und Berichtsentwurf im Video. Produktiver Umfang ist separat zu prüfen.
