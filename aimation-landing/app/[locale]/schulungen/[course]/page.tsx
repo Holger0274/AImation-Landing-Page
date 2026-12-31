@@ -1,3 +1,4 @@
+import { trainingLocationFaq } from '@/lib/data/faqs-ki-schulungen';
 import CopilotModules from '@/components/pages/CopilotModules';
 import WorkshopSchema from '@/components/pages/WorkshopSchema';
 import { notFound } from 'next/navigation';
@@ -42,13 +43,14 @@ export default async function WorkshopPage({ params }: Props) {
     detailLabel={en ? 'Sample agenda' : 'Beispielablauf ansehen'}
     title={info.heading} accent={info.accent} intro={info.intro}
     visual={<WorkshopExercise en={en} slug={info.slug} exercise={info.exercise} />}
-    facts={[info.level, en ? 'In-house across Germany' : 'Inhouse in ganz Deutschland', en ? 'Fixed price per team' : 'Festpreis für Ihr Team']}
+    facts={[info.level, en ? 'Based in Bamberg · On-site across Germany' : 'Aus Bamberg · Inhouse in ganz Deutschland', en ? 'Fixed price per team' : 'Festpreis für Ihr Team']}
     cta={info.slug === 'eu-ai-act-datenschutz' ? (en ? 'Request EU AI Act training' : 'EU AI Act Schulung anfragen') : (en ? 'Plan your workshop' : 'Eigene Schulung planen')}
     closing={{
       title: en ? 'Which task should we practise?' : 'Welche Aufgabe möchten Sie üben?',
       description: en ? 'Tell Holger Peschke where your team works, which tools you use and what you want to practise. Leave out confidential details.' : 'Nennen Sie Holger Peschke Ihren Standort, das Werkzeug und eine typische Aufgabe. Vertrauliche Unterlagen brauchen Sie dafür nicht.',
     }}
     faqs={[
+      trainingLocationFaq(en),
       { question: en ? 'What do we need to get started?' : 'Was braucht Ihr Team für den Einstieg?', answer: info.prerequisite },
       { question: en ? 'Can we use our own examples?' : 'Können wir eigene Beispiele mitbringen?', answer: en ? 'Yes. Describe a recurring task. We use examples approved by your company or prepare fictional material for the exercise.' : 'Ja. Beschreiben Sie eine wiederkehrende Aufgabe. Wir üben mit Unterlagen, die Ihr Unternehmen freigegeben hat, oder bereiten dafür fiktive Beispiele vor.' },
       { question: en ? 'What does in-house training cost?' : 'Was kostet die Inhouse-Schulung?', answer: en ? 'Once we agree on the content, duration and format, you receive a fixed price independent of participant count.' : 'Wir stimmen Inhalt, Dauer und Format mit Ihnen ab. Danach erhalten Sie einen Festpreis, unabhängig von der Teilnehmerzahl.' },
@@ -60,7 +62,7 @@ export default async function WorkshopPage({ params }: Props) {
       ] : []),
       { href: workshopPath(next.slug), label: next[en ? 'en' : 'de'].name },
       { href: parent.href, label: en ? 'All AI workshops' : 'Alle KI-Schulungen' },
-      { href: '/ki-beratung-bamberg', label: en ? 'Training in Franconia' : 'Schulungen in Franken' },
+      { href: '/ki-beratung-bamberg', label: en ? 'On-site training in Bamberg and Franconia' : 'KI-Schulungen in Bamberg und Franken' },
     ]}>
     <div className="engineering-wrap">
       <section id="einblick" className={`${s.section} ${s.split}`}>

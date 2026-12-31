@@ -4,10 +4,15 @@ import w from '@/components/pages/Workshops.module.css';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import TopicPage, { topicStyles as s } from '@/components/pages/TopicPage';
 import { localizedPath } from '@/lib/seo/locales';
-import { pageMetadata } from '@/lib/seo/metadata';
+import { pageMetadata, SITE_URL } from '@/lib/seo/metadata';
 import { reviewPath } from '@/lib/data/drawing-review';
 
 const path = '/ki-beratung-bamberg';
+const regions = [
+  { de: 'Oberfranken', en: 'Upper Franconia', cities: ['Bamberg', 'Coburg', 'Bayreuth'] },
+  { de: 'Unterfranken', en: 'Lower Franconia', cities: ['Schweinfurt', 'Würzburg'] },
+  { de: 'Mittelfranken', en: 'Middle Franconia', cities: ['Nürnberg', 'Fürth', 'Erlangen'] },
+] as const;
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
@@ -15,8 +20,8 @@ export async function generateMetadata({ params }: Props) {
   const en = locale === 'en';
   return pageMetadata(path, locale,
     en ? 'AI consulting in Bamberg for engineering teams | AImation' : 'KI-Beratung Bamberg für Entwicklung und Konstruktion | AImation',
-    en ? 'Holger Peschke advises engineering teams in Bamberg and Franconia. Explore drawing reviews and in-house training in AI and Microsoft 365 Copilot.'
-       : 'Holger Peschke berät Entwicklungsteams in Bamberg und Franken. Prüfen Sie eine Zeichnung oder planen Sie eine Inhouse-Schulung zu KI und Microsoft 365 Copilot.');
+    en ? 'AI consulting in Bamberg and Franconia. On-site AI and Microsoft 365 Copilot training in Coburg, Schweinfurt, Nuremberg and throughout Germany.'
+       : 'KI-Beratung in Bamberg und Franken. Holger Peschke bietet KI-Schulungen und Microsoft 365 Copilot-Workshops vor Ort in Coburg, Schweinfurt und Nürnberg an.');
 }
 
 export default async function Bamberg({ params }: Props) {
@@ -30,6 +35,17 @@ export default async function Bamberg({ params }: Props) {
     { href: '/schulungen/microsoft-365-copilot', label: en ? 'Microsoft 365 Copilot training' : 'Microsoft 365 Copilot-Schulung' },
     { href: '/zusammenarbeit', label: en ? 'Choose a project with an AI roadmap' : 'Ein Projekt mit der KI-Landkarte auswählen' },
   ];
+  const service = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': SITE_URL + localizedPath(path, locale) + '#schulungen-in-franken',
+    name: en ? 'On-site AI and Microsoft 365 Copilot training in Franconia' : 'KI-Schulungen und Microsoft 365 Copilot-Workshops in Franken',
+    provider: { '@id': SITE_URL + '/#localbusiness' },
+    areaServed: regions.flatMap(region => [
+      { '@type': 'AdministrativeArea', name: region.de },
+      ...region.cities.map(name => ({ '@type': 'City', name })),
+    ]),
+  };
   return <TopicPage locale={locale} path={path} label={en ? 'AI consulting in Bamberg' : 'KI-Beratung Bamberg'}
     kicker={en ? 'Design engineering and office work' : 'Entwicklung, Konstruktion und Büro'}
     detailLabel={en ? 'See two examples' : 'Zwei Beispiele ansehen'}
@@ -55,6 +71,7 @@ export default async function Bamberg({ params }: Props) {
     ]}
     related={options}
     closing={{ title: en ? 'Talk to Holger Peschke' : 'Ihr Gespräch mit Holger Peschke', description: en ? 'Tell me where your team works and which task comes up every week. The initial call is free.' : 'Schreiben Sie mir, wo Ihr Team arbeitet und welche Aufgabe jede Woche wiederkommt. Das Erstgespräch ist kostenlos.' }}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service).replace(/</g, '\\u003c') }} />
     <div className="engineering-wrap">
       <section id="einblick" className={`${s.section} ${s.split}`}>
         <div>
@@ -70,17 +87,29 @@ export default async function Bamberg({ params }: Props) {
           <a href={localizedPath('/schulungen/microsoft-365-copilot', locale)} className="engineering-text-link mt-5 min-h-11">{en ? 'Try the Copilot exercise' : 'Zur Übung mit Copilot'} →</a>
         </div>
       </section>
-      <section className={`${s.section} ${s.split}`}>
-        <figure className="relative max-w-[360px] overflow-hidden rounded-lg">
+      <section id="schulungen-in-franken" className={`${s.section} ${s.split} scroll-mt-24`}>
+        <div className="self-center">
+          <p className={s.eyebrow}>Holger Peschke · AImation</p>
+          <h2>{en ? 'AI and Copilot training in ' : 'KI- und Copilot-Schulungen in '}<span className="highlight">{en ? 'Franconia' : 'Franken'}</span></h2>
+          <p>{en
+            ? 'I’m based in Bamberg and travel to your workplace throughout Germany. Here are some examples of places in Franconia where you can book an in-house workshop.'
+            : 'Von Bamberg aus komme ich direkt zu Ihnen in den Betrieb. Ich schule Teams deutschlandweit, zum Beispiel an diesen Orten in Franken.'}</p>
+          <dl className="my-5 border-b border-line">
+            {regions.map(region => <div key={region.de} className="grid gap-1 border-t border-line py-3 sm:grid-cols-[10rem_1fr]">
+              <dt className="font-medium">{en ? region.en : region.de}</dt>
+              <dd className="text-muted">{region.cities.join(' · ')}</dd>
+            </div>)}
+          </dl>
+          <p>{en
+            ? 'Suppose design in Coburg and testing in Bamberg share a project. I interview both teams. Together we compare the email thread with the Teams transcript and record who agreed to check the part and by when.'
+            : 'Angenommen, die Konstruktion in Coburg und der Versuch in Bamberg arbeiten am selben Bauteil. Ich führe Interviews mit beiden Teams. Im Copilot-Workshop prüfen wir dann am E-Mail-Verlauf und am Teams-Transkript, wer welche Messung bis wann zugesagt hat.'}</p>
+          <a href={localizedPath('/ki-schulungen-mittelstand', locale) + '#praxisfall'} className="engineering-text-link mt-5 min-h-11">{en ? 'Try the design review example' : 'Zur Übung mit Copilot'} →</a><br />
+          <a href={localizedPath('/ueber-holger-peschke', locale)} className="engineering-text-link mt-5 min-h-11">{en ? 'About Holger Peschke' : 'Über Holger Peschke'} →</a>
+        </div>
+        <figure className="relative w-full max-w-[360px] place-self-center min-[901px]:order-first overflow-hidden rounded-lg">
           <Image src="/images/about-holger-office-ai-edited-v2.webp" alt={t('imageAlt')} width={360} height={360} />
           <figcaption className="image-origin-label">{t('imageOrigin')}</figcaption>
         </figure>
-        <div className="self-center">
-          <p className={s.eyebrow}>Holger Peschke · AImation</p>
-          <h2>{en ? 'Your training in ' : 'Ihre Schulung in '}<span className="highlight">{en ? 'Franconia' : 'Franken'}</span></h2>
-          <p>{en ? 'I visit teams in Bamberg, Coburg and across Upper and Lower Franconia. Before the workshop, I interview your staff about their daily tasks. If some colleagues rarely use a computer, we allow time to go through the first steps together.' : 'Ich komme zu Ihnen nach Bamberg, Coburg und in ganz Oberfranken und Unterfranken. In Interviews vor der Schulung zeigen mir Ihre Mitarbeiter, woran sie arbeiten. Für Kollegen, die selten am Computer sitzen, plane ich Zeit für die ersten Schritte ein.'}</p>
-          <a href={localizedPath('/ueber-holger-peschke', locale)} className="engineering-text-link mt-5 min-h-11">{en ? 'About Holger Peschke' : 'Über Holger Peschke'} →</a>
-        </div>
       </section>
     </div>
   </TopicPage>;

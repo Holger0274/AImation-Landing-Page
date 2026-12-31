@@ -103,7 +103,7 @@ export default function WorkshopPlanner({ en }: { en: boolean }) {
       <p>{en ? 'Before the workshop, I ask your colleagues to show me a real task. We can start with the first click, plan different exercises for each group or combine topics.' : 'In den Interviews zeigen mir Ihre Mitarbeiter eine eigene Aufgabe. Wer selten am Computer sitzt, übt mit mir ab dem ersten Klick. Wir können Themen kombinieren oder die Gruppe aufteilen.'}</p>
       <div>
         <p><strong>{en ? 'One fixed price for your team.' : 'Ein Festpreis für Ihr Team.'}</strong> {en ? 'We agree on content, duration and format. The price is independent of headcount.' : 'Wir vereinbaren Inhalt, Dauer und Format. Die Teilnehmerzahl ändert den Preis nicht.'}</p>
-        <Link href="/ki-beratung-bamberg" className="engineering-text-link">{en ? 'In Bamberg, Coburg and Franconia' : 'Vor Ort in Bamberg, Coburg und ganz Franken'} <ArrowUpRight size={16} aria-hidden="true"/></Link>
+        <Link href="/ki-beratung-bamberg#schulungen-in-franken" className="engineering-text-link">{en ? 'In Bamberg, Coburg and Franconia' : 'Vor Ort in Bamberg, Coburg und ganz Franken'} <ArrowUpRight size={16} aria-hidden="true"/></Link>
       </div>
     </div>
   </section>;

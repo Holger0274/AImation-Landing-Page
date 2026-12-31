@@ -16,7 +16,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const en = locale === 'en';
   const title = en ? 'In-house AI training for companies in Germany | AImation' : 'KI-Schulungen für Unternehmen in Deutschland | AImation';
-  const description = en ? 'In-house training in Microsoft 365 Copilot, AI in technical product development and ChatGPT. Holger Peschke plans exercises based on staff interviews.' : 'Inhouse-Schulungen zu Microsoft 365 Copilot, KI in der technischen Produktentwicklung und ChatGPT. Holger Peschke plant die Übungen nach Interviews mit Ihrem Team.'
+  const description = en
+    ? 'On-site AI training in Bamberg, Coburg, Franconia and across Germany. Staff interviews shape your Microsoft 365 Copilot and engineering workshops.'
+    : 'KI-Schulungen in Bamberg, Coburg, ganz Franken und deutschlandweit. Microsoft 365 Copilot und KI in der Produktentwicklung, nach Interviews mit Ihrem Team.';
   return pageMetadata('/ki-schulungen-mittelstand', locale, title, description);
 }
 

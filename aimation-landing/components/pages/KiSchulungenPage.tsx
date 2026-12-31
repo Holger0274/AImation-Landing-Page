@@ -29,7 +29,7 @@ export default function KiSchulungenPage() {
       </nav>
       <div className={s.layout}>
         <div className={s.intro}>
-          <p className="technical-label">{l('Inhouse · deutschlandweit', 'In-house · across Germany')}</p>
+          <p className="technical-label">{l('Inhouse · Bamberg, Franken und deutschlandweit', 'In-house · Bamberg, Franconia and across Germany')}</p>
           <h1>{l('KI-Schulungen für ', 'AI training for ')}<span className="highlight">{l('Unternehmen', 'companies')}</span></h1>
           <p>{l('Ich bin Holger Peschke. Vor jeder Schulung frage ich Ihr Team, was es täglich aufhält. In kurzen Interviews zeigen mir Ihre Mitarbeiter die Arbeitsschritte. Daraus entwickle ich Ihre Übungen.', 'I’m Holger Peschke. I start with a short staff survey about daily frustrations. In interviews, your colleagues show me the steps involved. I turn those steps into exercises.')}</p>
           <div className={s.actions}>

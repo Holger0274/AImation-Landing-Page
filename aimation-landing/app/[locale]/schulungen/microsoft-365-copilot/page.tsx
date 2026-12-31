@@ -1,3 +1,4 @@
+import { trainingLocationFaq } from '@/lib/data/faqs-ki-schulungen';
 import CopilotModules from '@/components/pages/CopilotModules';
 import WorkshopSchema from '@/components/pages/WorkshopSchema';
 import { setRequestLocale } from 'next-intl/server';
@@ -32,9 +33,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     detailLabel={en ? 'Try the learning sample' : 'Kundenmail prüfen'}
     title={en ? 'Microsoft 365 Copilot training for' : 'Microsoft 365 Copilot Schulung für'} accent={en ? 'beginners' : 'Einsteiger'}
     intro={en ? 'A customer asks for earlier delivery. Copilot drafts a polite reply that promises too much. Practise checking it against the original quote. Before the workshop, I interview your team to choose similar tasks from your business.' : 'Ein Kunde bittet um frühere Lieferung. Copilot formuliert eine freundliche Antwort und sagt zu viel zu. Sie üben, den Entwurf am Angebot zu prüfen. Welche Fälle wir in Ihrer Firma bearbeiten, kläre ich vorab in Interviews mit Ihrem Team.'}
-    facts={['Holger Peschke · AImation', en ? 'In-house across Germany' : 'Inhouse in ganz Deutschland', en ? 'Fixed price for your team' : 'Festpreis für Ihr Team']}
+    facts={['Holger Peschke · AImation', en ? 'Based in Bamberg · On-site across Germany' : 'Aus Bamberg · Inhouse in ganz Deutschland', en ? 'Fixed price for your team' : 'Festpreis für Ihr Team']}
     visual={<div className={s.plate}><p className={`${s.eyebrow} flex items-center gap-3`}><WorkshopIcon slug="microsoft-365-copilot" size={32}/>Microsoft 365 Copilot</p><h2>{en ? 'Can we deliver four days earlier?' : 'Können wir vier Tage früher liefern?'}</h2><div className={s.plateRows}>{examples.map(([app, title, text]) => <div key={title}><OfficeIcon app={app}/><div><strong>{title}</strong><p>{text}</p></div></div>)}</div></div>}
-    faqs={faqs} cta={en ? 'Request Copilot training' : 'Copilot-Schulung anfragen'}
+    faqs={[...faqs, trainingLocationFaq(en)]} cta={en ? 'Request Copilot training' : 'Copilot-Schulung anfragen'}
     closing={{
       title: en ? 'Bring a task from your team' : 'Ihre Inhouse-Schulung mit Copilot',
       description: en ? 'AImation is based in Bamberg and offers training throughout Germany. Tell us where your team works and what they want to practise. We agree on a fixed price independent of participant count.' : 'Von Bamberg aus bietet AImation Schulungen in ganz Deutschland an. Nennen Sie uns Ihren Standort und eine Aufgabe. Nach Abstimmung von Inhalt, Dauer und Format erhalten Sie einen Festpreis, unabhängig von der Teilnehmerzahl.',
@@ -43,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       { href: '/ki-schulungen-mittelstand', label: en ? 'All AI workshops' : 'Alle KI-Schulungen' },
       { href: '/schulungen/copilot-fortgeschrittene', label: en ? 'Advanced Copilot' : 'Copilot für Fortgeschrittene' },
       { href: '/schulungen/copilot-studio-agenten', label: en ? 'Build AI agents' : 'KI-Agenten erstellen' },
-      { href: '/ki-beratung-bamberg', label: en ? 'Training in Franconia' : 'Schulung in Bamberg und Franken' },
+      { href: '/ki-beratung-bamberg', label: en ? 'On-site training in Bamberg and Franconia' : 'KI-Schulungen in Bamberg und Franken' },
       { href: '/use-cases/excel-powerpoint-berichte', label: en ? 'The reporting workflow' : 'Der Berichtsprozess im Detail' },
       { href: '/ki-produktentwicklung', label: en ? 'AI in product development' : 'KI in der Produktentwicklung' },
     ]}>

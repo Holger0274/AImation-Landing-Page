@@ -113,6 +113,15 @@ for (const prefix of ['', '/en']) {
   const local = prefix + '/ki-beratung-bamberg';
   assert(home.destinations.has(local) && home.destinations.has(training), 'missing home links to training or Bamberg');
   assert(rendered.get(local).destinations.has(training), 'missing regional training link');
+  const regional = rendered.get(local);
+  const service = regional.schemas.find(s => s['@type'] === 'Service' && s['@id']?.endsWith('#schulungen-in-franken'));
+  assert(service && regional.html.includes('id="schulungen-in-franken"'), 'missing regional service');
+  assert.equal(service.provider['@id'], regional.schemas.find(s => s['@type']?.includes('LocalBusiness'))?.['@id']);
+  for (const name of ['Oberfranken', 'Unterfranken', 'Mittelfranken', 'Bamberg', 'Coburg', 'Schweinfurt', 'Nürnberg']) {
+    assert(service.areaServed.some(area => area.name === name), 'missing service area ' + name);
+    if (!prefix) assert(regional.html.includes(name), 'missing region in German page ' + name);
+  }
+  assert(rendered.get(training).html.includes(local + '#schulungen-in-franken'), 'missing regional anchor link');
   const courses = paths.filter(path => path.startsWith(prefix + '/schulungen/'));
   const legacyExcel = await get(prefix + '/schulungen/excel-mit-copilot');
   assert.equal(legacyExcel.response.status, 308);
@@ -130,6 +139,9 @@ for (const prefix of ['', '/en']) {
     const page = rendered.get(course);
     const schema = page.schemas.find(s => s['@type'] === 'Course');
     assert.deepEqual(schema, { '@context': 'https://schema.org', ...entries.find(c => normalize(c.url) === course) }, 'course mismatch ' + course);
+    assert(page.destinations.has(local), 'missing regional link from ' + course);
+    const faq = page.schemas.find(s => s['@type'] === 'FAQPage');
+    assert(faq.mainEntity.some(entry => ['Bamberg','Coburg', prefix ? 'Germany' : 'bundesweit'].every(place => entry.acceptedAnswer.text.includes(place))), 'missing training locations ' + course);
     assert(page.destinations.has(training), 'missing return link from ' + course);
     assert(page.html.includes('Interviews') || page.html.includes('interviews'), 'missing interview information on ' + course);
   }
@@ -200,7 +212,7 @@ for (const route of topicRoutes.flatMap(route => [route, '/en' + route])) {
   assert(page, `${route}: missing from sitemap`);
   assert.equal([...page.html.matchAll(/<h1\b/g)].length, 1, `${route}: h1 count`);
   const faq = page.schemas.find((s) => s['@type'] === 'FAQPage');
-  assert.equal(faq?.mainEntity.length, route.includes('ki-betriebssystem') ? 5 : route.includes('microsoft-365-copilot') ? 4 : 3, `${route}: FAQ count`);
+  assert.equal(faq?.mainEntity.length, /ki-betriebssystem|microsoft-365-copilot/.test(route) ? 5 : 3, `${route}: FAQ count`);
   const visible = page.html.replace(/<script\b[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '');
   for (const question of faq.mainEntity) {
     assert(visible.includes(question.name), 'FAQ question is not SSR visible');

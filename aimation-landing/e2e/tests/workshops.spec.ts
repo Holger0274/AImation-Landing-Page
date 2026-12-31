@@ -17,7 +17,13 @@ for (const lang of ['de', 'en'] as const) {
     await expect(main.locator('h1')).toContainText('Bamberg');
     await fits();
     await expect(main.locator('header a[href*="/schulungen/"]')).toHaveCount(workshops.length);
+    const region = main.locator('#schulungen-in-franken');
+    await expect(region.locator('dl dt')).toHaveCount(3);
+    await expect(region).toContainText('Coburg');
+    await expect(region).toContainText('Schweinfurt');
+    await expect(region).toContainText('Nürnberg');
     const training = prefix + '/ki-schulungen-mittelstand';
+    await expect(region.locator('a[href*="#praxisfall"]')).toHaveAttribute('href', training + '#praxisfall');
     await main.locator(`a[href="${training}"]`).first().click();
     await expect(main.locator('#kurse a[href*="/schulungen/"]')).toHaveCount(workshops.length);
     await fits();
@@ -58,6 +64,7 @@ for (const lang of ['de', 'en'] as const) {
     await checkSample();
     await main.locator('a[href="#programm"]').click();
     const planner = main.locator('#programm');
+    await expect(planner.locator('a[href*="#schulungen-in-franken"]')).toHaveAttribute('href', regional + '#schulungen-in-franken');
     const tasks = planner.locator('input[name="workshop-task"]');
     const levels = planner.locator('input[name="workshop-level"]');
     await expect(tasks).toHaveCount(scenarios.length);

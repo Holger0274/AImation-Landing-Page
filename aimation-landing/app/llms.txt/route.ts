@@ -41,11 +41,11 @@ KI-Beratung, Schulung und Umsetzung für die technische Produktentwicklung im DA
 
 ## KI-Schulungen für Unternehmen in Deutschland
 
-Holger Peschke führt vorab Interviews mit den Mitarbeitern. Die Aufgaben, Vorkenntnisse und Werkzeuge bestimmen das Programm. Die folgenden Beispiele lassen sich kombinieren.
+Holger Peschke bietet Inhouse-Schulungen von Bamberg aus in ganz Deutschland an. Vor der Schulung befragt er das Team und führt Interviews mit den Mitarbeitern. Die Aufgaben, Vorkenntnisse und Werkzeuge bestimmen das Programm. Die folgenden Beispiele lassen sich kombinieren.
 
 ${workshops.map(w => `- [${w.de.name}](${siteUrl}${workshopPath(w.slug)}): ${w.de.task}`).join('\n')}
 
-- [KI-Beratung in Bamberg und Franken](${siteUrl}/ki-beratung-bamberg): Beratung für Entwicklung und Konstruktion sowie Inhouse-Schulungen für Unternehmen in Oberfranken und Unterfranken.
+- [KI-Beratung in Bamberg und Franken](${siteUrl}/ki-beratung-bamberg): Beratung für Entwicklung und Konstruktion sowie KI- und Microsoft 365 Copilot-Schulungen vor Ort in Oberfranken, Unterfranken und Mittelfranken, etwa in Coburg, Schweinfurt und Nürnberg.
 
 ## Vertiefende Einstiege
 
