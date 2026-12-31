@@ -46,6 +46,47 @@ for (const lang of ['de', 'en'] as const) {
       await expect(choices).toHaveCount(2);
     }
     await checkSample();
+    await main.locator('a[href="#programm"]').click();
+    const planner = main.locator('#programm');
+    const tasks = planner.locator('input[name="workshop-task"]');
+    const levels = planner.locator('input[name="workshop-level"]');
+    await expect(tasks).toHaveCount(6);
+    await expect(levels).toHaveCount(3);
+    const pickTask = async (index: number) => {
+      const picker = planner.locator('select');
+      if (await picker.isVisible()) await picker.selectOption({ index });
+      else await tasks.nth(index).check();
+    };
+    const paths = new Set<string>();
+    for (let i = 0; i < await tasks.count(); i++) {
+      await pickTask(i);
+      const exercises = new Set<string>();
+      for (const level of await levels.all()) {
+        await level.check();
+        const course = planner.locator('h3 a');
+        const href = await course.getAttribute('href');
+        paths.add(href!);
+        const exercise = await planner.locator('[aria-live] p').innerText();
+        exercises.add(exercise);
+        expect(exercise.length + (await course.innerText()).length).toBeLessThan(350);
+        await fits();
+      }
+      expect(exercises.size).toBe(3);
+    }
+    expect(paths).toEqual(new Set(workshops.map(item => prefix + workshopPath(item.slug))));
+    await pickTask(2);
+    await levels.nth(1).check();
+    const title = await planner.locator('h3 a').innerText();
+    await planner.locator('button').click();
+    const draft = await dialog.locator('textarea').inputValue();
+    expect(draft).toContain(title.trim());
+    expect(draft).toContain(await planner.locator('[aria-live] p').innerText());
+    expect(draft).toContain(lang === 'de' ? 'Gemischtes Team' : 'Mixed team');
+    expect(draft.length).toBeLessThan(500);
+    await dialog.locator('textarea').fill('Test');
+    await expect(dialog.locator('textarea')).toHaveValue('Test');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
     await main.locator('#kurse button').click();
     await expect(dialog.locator('textarea')).toHaveValue('');
     await page.keyboard.press('Escape');

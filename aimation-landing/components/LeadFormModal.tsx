@@ -25,10 +25,11 @@ type LeadFormData = z.infer<typeof leadFormSchema>;
 
 interface LeadFormModalProps {
   isOpen: boolean;
+  draft?: string;
   onClose: () => void;
 }
 
-export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
+export default function LeadFormModal({ isOpen, onClose, draft }: LeadFormModalProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const t = useTranslations('leadForm');
   const path = usePathname();
@@ -46,7 +47,7 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
     reset,
   } = useForm<LeadFormData>({
     resolver: zodResolver(leadFormSchema),
-    defaultValues: workshop ? { herausforderung: en
+    defaultValues: draft ? { herausforderung: draft } : workshop ? { herausforderung: en
       ? `We are interested in “${workshop.en.name}”.`
       : `Uns interessiert das Thema „${workshop.de.name}“.` } : undefined,
   });
@@ -131,7 +132,7 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                       <span className="text-magenta-light">{t('headlineHighlight')}</span>
                     </Dialog.Title>
                     <Dialog.Description className="text-muted font-body">
-                      {t('subline')}
+                      {draft ? (en ? 'Your selection is in the message below. Edit it before sending.' : 'Ihr Vorschlag steht im Nachrichtenfeld. Sie können ihn vor dem Senden ändern.') : t('subline')}
                     </Dialog.Description>
                   </>
                 )}
@@ -200,7 +201,7 @@ export default function LeadFormModal({ isOpen, onClose }: LeadFormModalProps) {
                     aria-describedby={errors.herausforderung ? 'herausforderung-error' : undefined}
                   maxLength={500}
                     {...register('herausforderung')}
-                    rows={3}
+                    rows={draft ? 6 : 3}
                     className="w-full px-4 py-3 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-[#f90093] focus:border-transparent transition-all resize-none text-ink bg-surface"
                     placeholder={training ? t('trainingPlaceholder') : t('herausforderungPlaceholder')}
                   />

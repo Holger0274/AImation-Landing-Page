@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import ImageOriginLabel from '@/components/ui/ImageOriginLabel';
+import WorkshopPlanner from './WorkshopPlanner';
 import WorkshopList from './WorkshopList';
 import s from './Workshops.module.css';
 
@@ -35,8 +36,8 @@ export default function KiSchulungenPage() {
           <p>{l('Ich bin Holger Peschke. Vor jeder Schulung führe ich Interviews mit Ihren Mitarbeitern. Sie zeigen mir, wie sie eine Kundenmail bearbeiten oder eine Zeichnung prüfen. Daraus stelle ich Ihr Programm zusammen.', 'I’m Holger Peschke. Before each workshop, I interview your staff. They show me how they handle a customer email or check a drawing. I build your programme around those tasks.')}</p>
           <div className={s.actions}>
             <a href="#kurse" className="engineering-text-link">{l('Alle Kurse', 'All courses')} ↓</a>
+            <a href="#programm" className="engineering-text-link">{l('Passenden Kurs finden', 'Find your course')} ↓</a>
             <a href="#lernprobe" className="engineering-text-link">{l('Copilot-Übung testen', 'Try the Copilot exercise')} ↓</a>
-            <a href="#programm" className="engineering-text-link">{l('Ihr eigenes Programm', 'Your own programme')} ↓</a>
           </div>
         </div>
         <section id="kurse" className={s.catalogue} aria-labelledby="course-heading">
@@ -55,24 +56,8 @@ export default function KiSchulungenPage() {
         </figure>
       </div>
     </header>
+    <WorkshopPlanner en={en}/>
     <LearningSample />
-
-    <section id="programm" className={`engineering-wrap ${s.story}`}>
-      <div className="section-intro">
-        <p className="technical-label">{l('Ihr Trainer · Holger Peschke', 'Your trainer · Holger Peschke')}</p>
-        <h2>{l('Ihr Team bestimmt das ', 'Your team sets the ')}<span className="highlight">{l('Tempo', 'pace')}</span></h2>
-        <p>{l('Wer selten am Computer sitzt, öffnet mit mir in Ruhe den Chat und schreibt die erste Frage. Wer Copilot schon täglich nutzt, kann mit denselben Unterlagen einen eigenen Agenten bauen. Bei Bedarf teilen wir die Gruppe auf.', 'If you rarely use a computer, we take our time opening the chat and writing your first question. Daily Copilot users can build an agent with the same documents. We can split the group if needed.')}</p>
-        <Link href="/ki-beratung-bamberg" className="engineering-text-link mt-5 min-h-11">
-          {l('Vor Ort in Bamberg, Coburg und ganz Franken', 'On site in Bamberg, Coburg and Franconia')} <ArrowUpRight size={17} aria-hidden="true"/>
-        </Link>
-      </div>
-      <div className="training-price">
-        <span className="technical-label">{l('Inhouse-Schulung', 'In-house training')}</span>
-        <strong>{l('Festpreis für Ihr Team', 'Fixed price for your team')}</strong>
-        <p>{l('Nach den Interviews stimmen wir Inhalt, Dauer und Format ab. Sie erhalten einen Festpreis. Die Zahl der Teilnehmer ändert daran nichts.', 'After the interviews, we agree on the content, duration and format. The price is fixed regardless of how many people attend.')}</p>
-        <button className="engineering-text-link" onClick={openLeadForm}>{l('Eigenes Programm besprechen', 'Discuss your programme')}<ArrowUpRight size={17} aria-hidden="true"/></button>
-      </div>
-    </section>
     <section className={`engineering-wrap ${s.story}`} id="lernreihen">
       <div className="section-intro">
         <p className="technical-label">{l('Lernportal', 'Learning portal')}</p>

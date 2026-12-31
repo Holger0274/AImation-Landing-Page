@@ -14,6 +14,7 @@ const LeadFormModal = dynamic(() => import('@/components/LeadFormModal'), {
 
 interface LeadFormContextValue {
   openLeadForm: () => void;
+  openTrainingEnquiry: (draft: string) => void;
 }
 
 const LeadFormContext = createContext<LeadFormContextValue | null>(null);
@@ -33,11 +34,16 @@ export function useLeadForm() {
  * siehe aimation-website-specs/2026-07-18_spec-01-technik-fixes.md Punkt 6.
  */
 export default function LeadFormProvider({ children }: { children: ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [dialog, setDialog] = useState<{ draft?: string } | null>(null);
 
   const openLeadForm = useCallback(() => {
     void trackEvent('contact-open');
-    setIsOpen(true);
+    setDialog({});
+  }, []);
+
+  const openTrainingEnquiry = useCallback((draft: string) => {
+    void trackEvent('contact-open');
+    setDialog({ draft });
   }, []);
 
   useEffect(() => {
@@ -53,10 +59,10 @@ export default function LeadFormProvider({ children }: { children: ReactNode }) 
   }, [openLeadForm]);
 
   return (
-    <LeadFormContext.Provider value={{ openLeadForm }}>
+    <LeadFormContext.Provider value={{ openLeadForm, openTrainingEnquiry }}>
       <MotionConfig reducedMotion="user">
       {children}
-      {isOpen && <LeadFormModal isOpen onClose={() => setIsOpen(false)} />}
+      {dialog && <LeadFormModal isOpen draft={dialog.draft} onClose={() => setDialog(null)} />}
       </MotionConfig>
     </LeadFormContext.Provider>
   );
