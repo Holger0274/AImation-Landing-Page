@@ -1,4 +1,4 @@
-import type { WorkshopSlug } from '@/lib/data/workshops';
+import type { WorkshopTopic } from '@/lib/data/workshop-plans';
 import s from './WorkshopDiagram.module.css';
 
 function Shaft({ en }: { en: boolean }) {
@@ -37,9 +37,25 @@ function Quantities({ en }: { en: boolean }) {
   </figure>;
 }
 
-export default function WorkshopDiagram({ slug, en }: { slug: WorkshopSlug; en: boolean }) {
+export default function WorkshopDiagram({ slug, en }: { slug: WorkshopTopic; en: boolean }) {
   if (slug === 'ki-technische-produktentwicklung') return <Shaft en={en}/>;
-  if (slug === 'excel-mit-copilot') return <Quantities en={en}/>;
+  if (slug === 'ki-von-anfang-an') return <figure className={s.diagram}>
+    <figcaption>{en ? 'Sample chat · First message' : 'Beispielchat · Ihre erste Nachricht'}</figcaption>
+    <p className="ml-6 rounded-lg bg-surface-raised p-3">{en ? 'Write a handover note. Spare parts on the left shelf. Tomorrow’s delivery is unconfirmed.' : 'Schreib eine Schichtnotiz. Ersatzteile im Regal links. Lieferung morgen noch offen.'}</p>
+    <p className="mt-4 text-sm text-muted">{en ? 'Reply' : 'Antwort'}</p>
+    <p className="mt-1">{en ? 'The spare parts are on the left shelf. Tomorrow’s delivery is still unconfirmed.' : 'Die Ersatzteile liegen im Regal links. Die Lieferung für morgen ist noch offen.'}</p>
+  </figure>;
+  if (slug === 'vibe-coding-apps-dashboards') return <figure className={s.diagram}>
+    <figcaption>{en ? 'Prototype · 2 marked overdue' : 'Prototyp · 2 als überfällig markiert'}</figcaption>
+    <table className="w-full text-left text-sm">
+      <thead><tr><th>{en ? 'Job' : 'Auftrag'}</th><th>{en ? 'Due' : 'Frist'}</th><th>Status</th></tr></thead>
+      <tbody>{[10, 11, 12].map((day, i) => <tr key={day} className="border-t border-line">
+        <th scope="row" className="py-2">W0{i+1}</th><td>{en ? day+' May' : day+'. Mai'}</td>
+        <td>{i === 1 ? en ? 'Done' : 'Erledigt' : en ? 'Open' : 'Offen'}</td>
+      </tr>)}</tbody>
+    </table>
+  </figure>;
+  if (slug === 'excel') return <Quantities en={en}/>;
   if (slug !== 'ki-workflows-automatisieren' && slug !== 'copilot-studio-agenten') return null;
   const agent = slug === 'copilot-studio-agenten';
   const labels = agent

@@ -8,7 +8,7 @@ const contentDates: Readonly<Record<string, string | undefined>> = {
   '/ki-schulungen-mittelstand': '2026-12-31',
   '/en/ki-schulungen-mittelstand': '2026-12-31',
   ...Object.fromEntries(['/ki-beratung-bamberg', ...workshops.map(w => workshopPath(w.slug))]
-    .flatMap(path => [path, '/en' + path]).map(path => [path, '2026-12-30'])),
+    .flatMap(path => [path, '/en' + path]).map(path => [path, /\/(copilot-studio-agenten|ki-workflows-automatisieren)$/.test(path) ? '2026-12-30' : '2026-12-31'])),
   '/blog': '2026-12-24',
   '/blog/themen/cad-fertigung': '2026-12-24',
   '/blog/claude-3d-builds-step-cad': '2026-12-24',

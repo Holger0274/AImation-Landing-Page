@@ -30,6 +30,11 @@ const nextConfig = {
   transpilePackages: ['@lobehub/icons'],
   async redirects() {
     return [
+      ...['', '/en'].map(prefix => ({
+        source: prefix + '/schulungen/excel-mit-copilot',
+        destination: prefix + '/schulungen/copilot-fortgeschrittene#excel',
+        permanent: true,
+      })),
       { source: '/en/impressum', destination: '/impressum', permanent: true },
       { source: '/en/datenschutz', destination: '/datenschutz', permanent: true },
       { source: '/en/blog/:slug', destination: '/blog/:slug', permanent: false },

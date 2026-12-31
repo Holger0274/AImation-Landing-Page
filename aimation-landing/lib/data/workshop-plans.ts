@@ -6,8 +6,10 @@ export const experience = [
   { de: 'Viel Praxis', en: 'Experienced' },
 ] as const;
 
+export type WorkshopTopic = WorkshopSlug | 'excel' | 'teams';
+
 type Scenario = {
-  course: WorkshopSlug;
+  course: WorkshopTopic;
   de: [task: string, beginner: string, mixed: string, experienced: string];
   en: [task: string, beginner: string, mixed: string, experienced: string];
 };
@@ -30,34 +32,29 @@ export const scenarios: Scenario[] = [
     ],
   },
   {
-    course: 'excel-mit-copilot',
+    course: 'teams',
+    de: ['Aufgaben aus Teams-Transkripten ableiten', 'Wir lesen ein kurzes Transkript. Wer misst W01 nach und bis wann? Sie vergleichen die Antwort von Copilot mit Bens Zusage.', 'Sie prüfen zu zweit das Protokoll und die letzte Mail. Aus Bens Zusage machen Sie eine Aufgabe mit Frist.', 'Sie gleichen den E-Mail-Thread mit dem Transkript ab und prüfen jede Aufgabe an der Quelle. Bei einer offenen Freigabe bleibt das Datum leer.'],
+    en: ['Extract tasks from Teams transcripts', 'Read the transcript. Who checks W01 and by when? Compare the reply with Ben’s words.', 'Check the transcript and latest email together. Turn Ben’s promise into an action with a deadline.', 'Cross-check the thread against the transcript. Trace each task to a source and leave unconfirmed dates blank.'],
+  },
+  {
+    course: 'excel',
     de: [
-      'Auftragslisten in Excel prüfen',
-      'Sie zählen die Teile in drei Zeilen und vergleichen Ihre Rechnung mit der Excel-Summe. Wir fragen Copilot, weshalb Auftrag A zweimal erscheint.',
-      'Eine Gruppe prüft die Auftragsnummern. Die andere lässt sich von Copilot eine Formel vorschlagen. Sie testen gemeinsam, ob zwei echte Positionen erhalten bleiben.',
-      'Sie bauen mit Copilot eine Kontrolle für doppelte Exportzeilen. Dann testen Sie zwei Fälle mit gleicher Auftragsnummer und unterschiedlichen Positionen.',
+      'Von Excel zur PowerPoint-Folie',
+      'Sie zählen die Teile in drei Zeilen und prüfen die Summe auf der PowerPoint-Folie. Wir fragen Copilot, weshalb Auftrag A zweimal erscheint.',
+      'Eine Gruppe prüft die Auftragsnummern. Die andere lässt sich von Copilot eine Formel vorschlagen. Sie prüfen die Summe auf der PowerPoint-Folie.',
+      'Sie bauen mit Copilot eine Kontrolle für doppelte Exportzeilen. Erstellen Sie eine PowerPoint-Folie, auf der sich die korrigierte Summe bis zur Position zurückverfolgen lässt.',
     ],
     en: [
-      'Check orders in Excel',
-      'Count the parts in three rows and compare your total with Excel. We ask Copilot why order A appears twice.',
-      'One group checks order numbers. The other asks Copilot for a formula. Together you check that two valid lines are preserved.',
-      'Use Copilot to build a check for duplicate export rows. Test two cases with the same order number and different line items.',
+      'From Excel to PowerPoint',
+      'Count the parts in three rows and check the number on the slide. We ask Copilot why order A appears twice.',
+      'One group checks order numbers. The other asks Copilot for a formula. Check the total on your PowerPoint slide together.',
+      'Use Copilot to build a check for duplicate export rows. Make a PowerPoint slide tracing the corrected total to its line items.',
     ],
   },
   {
-    course: 'ki-technische-produktentwicklung',
-    de: [
-      'Zeichnung und CAD-Modell vergleichen',
-      'Wir lesen die Maßangaben an der Welle W01. Sie lassen die KI die vier Werte in einer Tabelle gegenüberstellen und prüfen jedes Maß am Original.',
-      'Die Konstruktion misst die Absätze im CAD. Der Versuch prüft den Bericht der KI. Gemeinsam halten Sie fest, warum die Gesamtlänge allein für die Freigabe nicht reicht.',
-      'Sie prüfen, ob die KI gegenläufige Maßabweichungen erkennt. Dann ändern Sie den Zeichnungsstand und testen, ob der Prüfbericht noch auf die richtige Quelle verweist.',
-    ],
-    en: [
-      'Compare drawings and CAD models',
-      'Read the dimensions on shaft W01 together. Ask AI to tabulate the four values and check each one against the original.',
-      'Designers measure the shaft in CAD. Test engineers check the AI report. Together you document why the total length alone cannot establish conformity.',
-      'Test whether AI spots two deviations that cancel each other out. Change the drawing revision and check that the report cites the correct source.',
-    ],
+    course: 'ki-von-anfang-an',
+    de: ['Zum ersten Mal KI ausprobieren', 'Ich zeige Ihnen, wo Sie klicken. Dann schreiben Sie eine kurze Notiz und bitten die KI, sie zu kürzen.', 'Sie schreiben gemeinsam eine Schichtnotiz. Eine Person tippt, die andere prüft den Lagerort. Dann wechseln Sie.', 'Sie helfen einem Kollegen bei seiner ersten Frage. Sie lassen ihn selbst ausprobieren, wie er die Antwort kürzen kann.'],
+    en: ['Try AI for the first time', 'I show you where to click. Write a note and ask AI to shorten it.', 'Work in pairs. One person types, the other checks the shelf location. Swap roles.', 'Help a colleague ask a first question and let them try shortening the reply.'],
   },
   {
     course: 'copilot-studio-agenten',
@@ -92,22 +89,53 @@ export const scenarios: Scenario[] = [
   {
     course: 'ki-im-buero',
     de: [
-      'Mit ChatGPT eine Übergabe schreiben',
+      'Übergabe mit ChatGPT oder Claude',
       'Ich zeige Ihnen, wo Sie Ihre erste Frage eintippen. Aus zwei Stichpunkten machen Sie mit ChatGPT eine kurze Notiz für die nächste Schicht.',
-      'Ein Kollege schreibt die Übergabe mit ChatGPT. Ein anderer liest sie aus Sicht der nächsten Schicht. Ist der Lagerort klar? Was bleibt offen?',
+      'Ein Kollege schreibt die Übergabe mit ChatGPT oder Claude. Ein anderer liest sie aus Sicht der nächsten Schicht. Ist der Lagerort klar? Was bleibt offen?',
       'Sie entwickeln eine Vorlage für wiederkehrende Übergaben und testen sie mit einer fehlenden Lieferbestätigung. Die offene Frage muss im Text erhalten bleiben.',
     ],
     en: [
-      'Write a handover with ChatGPT',
+      'Handovers with ChatGPT or Claude',
       'I show you where to type your first question. Turn two bullet points into a short handover note with ChatGPT.',
       'One colleague drafts a handover with ChatGPT. Another reads it as the incoming shift. Is the storage location clear? What is still open?',
       'Build a reusable handover template and test it with a missing delivery confirmation. The uncertainty must stay in the note.',
     ],
   },
+  {
+    course: 'ki-technische-produktentwicklung',
+    de: [
+      'Zeichnung und CAD-Modell vergleichen',
+      'Wir lesen die Maßangaben an der Welle W01. Sie lassen die KI die vier Werte in einer Tabelle gegenüberstellen und prüfen jedes Maß am Original.',
+      'Die Konstruktion misst die Absätze im CAD. Der Versuch prüft den Bericht der KI. Gemeinsam halten Sie fest, warum die Gesamtlänge allein für die Freigabe nicht reicht.',
+      'Sie prüfen, ob die KI gegenläufige Maßabweichungen erkennt. Dann ändern Sie den Zeichnungsstand und testen, ob der Prüfbericht noch auf die richtige Quelle verweist.',
+    ],
+    en: [
+      'Compare drawings and CAD models',
+      'Read the dimensions on shaft W01 together. Ask AI to tabulate the four values and check each one against the original.',
+      'Designers measure the shaft in CAD. Test engineers check the AI report. Together you document why the total length alone cannot establish conformity.',
+      'Test whether AI spots two deviations that cancel each other out. Change the drawing revision and check that the report cites the correct source.',
+    ],
+  },
+  {
+    course: 'ki-fuer-fuehrungskraefte',
+    de: ['Ein KI-Projekt auswählen', 'Sie rechnen den wöchentlichen Aufwand für Protokolle und Prüfberichte aus. Wo lohnt sich ein Versuch?', 'Sie vergleichen Aufwand und Fehlerfolgen. Gemeinsam legen Sie fest, wer die KI-Entwürfe prüfen soll.', 'Sie definieren ein Abbruchkriterium für den Pilotversuch und ermitteln den Zeitgewinn einschließlich Nacharbeit.'],
+    en: ['Choose an AI project', 'Calculate weekly time spent on minutes and inspections. Which pilot looks promising?', 'Compare the effort and impact of mistakes. Agree who checks AI drafts.', 'Define a stop criterion and calculate the time saved including rework.'],
+  },
+  {
+    course: 'eu-ai-act-datenschutz',
+    de: ['EU AI Act und Datenschutz anwenden', 'Welche Angaben braucht die Aufgabenliste? Streichen Sie die Krankmeldung aus einem fiktiven Transkript, bevor Sie mit KI arbeiten.', 'Assistenz und Entwicklung prüfen dasselbe Protokoll. Sie legen je Aufgabe fest, welche Angaben gebraucht werden.', 'Sie testen die internen Regeln an einem Grenzfall. Wer entscheidet, wenn das Protokoll vertrauliche Personaldaten enthält?'],
+    en: ['Apply the EU AI Act and data protection', 'Remove a sick note from a sample transcript before creating the task list.', 'Assistants and engineers review one record and choose the details needed for each task.', 'Test your policy on a borderline case. Who decides if the transcript contains confidential personnel data?'],
+  },
+  {
+    course: 'vibe-coding-apps-dashboards',
+    de: ['Eine App mit Dashboard bauen', 'Sie beschreiben die Prüfliste in eigenen Worten. Mit KI bauen Sie die erste Ansicht und zählen die offenen Aufträge nach.', 'Ein Kollege entwirft den Filter, ein anderer prüft ihn an drei Aufträgen. Zählt die App erledigte Fälle mit?', 'Sie ergänzen die Ansicht um einen Filter nach Zuständigkeit und testen die Zählung mit fehlenden und doppelten Einträgen.'],
+    en: ['Build an app with a dashboard', 'Describe your list, build a first view with AI and count open jobs by hand.', 'One person drafts a filter, another tests three orders. Does the app count completed jobs?', 'Add an owner filter and check totals with missing and duplicate entries.'],
+  },
 ];
 
-export function recommendedCourse(course: WorkshopSlug, level: number): WorkshopSlug {
-  if (course === 'microsoft-365-copilot' && level === 2) return 'copilot-fortgeschrittene';
-  if (course === 'ki-im-buero' && level === 0) return 'ki-von-anfang-an';
+export function recommendedCourse(course: WorkshopTopic, level: number): WorkshopSlug {
+  if (course === 'microsoft-365-copilot' || course === 'teams' || course === 'excel') {
+    return level === 2 ? 'copilot-fortgeschrittene' : 'microsoft-365-copilot';
+  }
   return course;
 }

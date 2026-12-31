@@ -114,7 +114,13 @@ for (const prefix of ['', '/en']) {
   assert(home.destinations.has(local) && home.destinations.has(training), 'missing home links to training or Bamberg');
   assert(rendered.get(local).destinations.has(training), 'missing regional training link');
   const courses = paths.filter(path => path.startsWith(prefix + '/schulungen/'));
-  assert(courses.length >= 8, 'missing workshop pages');
+  const legacyExcel = await get(prefix + '/schulungen/excel-mit-copilot');
+  assert.equal(legacyExcel.response.status, 308);
+  assert.equal(legacyExcel.response.headers.get('location'), prefix + '/schulungen/copilot-fortgeschrittene#excel');
+  assert.equal(courses.length, 10, 'expected ten workshops');
+  for (const slug of ['eu-ai-act-datenschutz','ki-fuer-fuehrungskraefte','vibe-coding-apps-dashboards']) {
+    assert(courses.includes(prefix + '/schulungen/' + slug), 'missing workshop ' + slug);
+  }
   const catalogue = rendered.get(training).schemas.find(s => s['@type'] === 'ItemList' && s.numberOfItems === courses.length);
   assert(catalogue, 'missing workshop catalogue');
   const entries = catalogue.itemListElement.map(entry => entry.item);

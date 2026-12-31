@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { scenarios } from '../../lib/data/workshop-plans';
 import { workshops, workshopPath } from '../../lib/data/workshops';
 
 for (const lang of ['de', 'en'] as const) {
@@ -20,6 +21,8 @@ for (const lang of ['de', 'en'] as const) {
     await main.locator(`a[href="${training}"]`).first().click();
     await expect(main.locator('#kurse a[href*="/schulungen/"]')).toHaveCount(workshops.length);
     await fits();
+    await expect(main.locator('#vorgehen li')).toHaveCount(3);
+    await expect(main.locator('#vorgehen')).toContainText('Interviews');
     const courses = main.locator('#kurse a[href*="/schulungen/"]');
     await expect(courses.first()).toBeInViewport();
     if (page.viewportSize()!.width >= 1024) await expect(courses.last()).toBeInViewport();
@@ -27,7 +30,14 @@ for (const lang of ['de', 'en'] as const) {
       await expect(courses.nth(index)).toContainText(workshop[lang].name);
       await expect(courses.nth(index)).toHaveAttribute('href', prefix + workshopPath(workshop.slug));
     }
-    await expect(main.locator('figure .image-origin-label')).toBeVisible();
+    await expect(main.locator('img[src*="ki-schulung-interview"]')).toHaveCount(0);
+    const example = main.locator('#praxisfall');
+    const tabs = example.locator('button[aria-pressed]');
+    await expect(tabs).toHaveCount(3);
+    await tabs.nth(1).click();
+    await expect(example.locator('dl')).toContainText('09:14');
+    await tabs.nth(2).click();
+    await expect(example.locator('dl')).toContainText(lang === 'de' ? 'Ben · Freitag' : 'Ben · Friday');
     const dialog = page.getByRole('dialog');
     await page.waitForLoadState('load');
     const jump = main.locator('a[href="#kurse"]');
@@ -50,7 +60,7 @@ for (const lang of ['de', 'en'] as const) {
     const planner = main.locator('#programm');
     const tasks = planner.locator('input[name="workshop-task"]');
     const levels = planner.locator('input[name="workshop-level"]');
-    await expect(tasks).toHaveCount(6);
+    await expect(tasks).toHaveCount(scenarios.length);
     await expect(levels).toHaveCount(3);
     const pickTask = async (index: number) => {
       const picker = planner.locator('select');
@@ -74,7 +84,7 @@ for (const lang of ['de', 'en'] as const) {
       expect(exercises.size).toBe(3);
     }
     expect(paths).toEqual(new Set(workshops.map(item => prefix + workshopPath(item.slug))));
-    await pickTask(2);
+    await pickTask(scenarios.findIndex(item => item.course === 'ki-technische-produktentwicklung'));
     await levels.nth(1).check();
     const title = await planner.locator('h3 a').innerText();
     await planner.locator('button').click();
@@ -95,12 +105,19 @@ for (const lang of ['de', 'en'] as const) {
       const path = prefix + workshopPath(workshop.slug);
       await page.goto(path);
       await expect(main.locator('h1')).toBeVisible();
+      if (['microsoft-365-copilot','copilot-fortgeschrittene'].includes(workshop.slug)) {
+        for (const app of ['Outlook', 'Teams', 'Excel', 'PowerPoint']) await expect(main.locator('#kurs-copilot')).toContainText(app);
+      }
+      if (workshop.slug === 'ki-von-anfang-an') {
+        await expect(main.locator('#einblick a')).toHaveAttribute('href', prefix + '/schulungen/eu-ai-act-datenschutz');
+      }
+      if (workshop.slug === 'copilot-fortgeschrittene') await expect(main.locator('#excel figure')).toBeVisible();
       if (workshop.slug === 'microsoft-365-copilot') {
         await checkSample();
       } else {
         await main.locator('aside details summary').click();
         await expect(main.locator('aside details p')).toBeVisible();
-        if (['ki-technische-produktentwicklung', 'excel-mit-copilot', 'copilot-studio-agenten', 'ki-workflows-automatisieren'].includes(workshop.slug)) {
+        if (['ki-technische-produktentwicklung', 'copilot-studio-agenten', 'ki-workflows-automatisieren'].includes(workshop.slug)) {
           await expect(main.locator('aside figure')).toBeVisible();
         }
       }

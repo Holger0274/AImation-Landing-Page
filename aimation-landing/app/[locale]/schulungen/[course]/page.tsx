@@ -1,3 +1,4 @@
+import CopilotModules from '@/components/pages/CopilotModules';
 import WorkshopSchema from '@/components/pages/WorkshopSchema';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
@@ -42,7 +43,7 @@ export default async function WorkshopPage({ params }: Props) {
     title={info.heading} accent={info.accent} intro={info.intro}
     visual={<WorkshopExercise en={en} slug={info.slug} exercise={info.exercise} />}
     facts={[info.level, en ? 'In-house across Germany' : 'Inhouse in ganz Deutschland', en ? 'Fixed price per team' : 'Festpreis für Ihr Team']}
-    cta={en ? 'Plan your workshop' : 'Eigene Schulung planen'}
+    cta={info.slug === 'eu-ai-act-datenschutz' ? (en ? 'Request EU AI Act training' : 'EU AI Act Schulung anfragen') : (en ? 'Plan your workshop' : 'Eigene Schulung planen')}
     closing={{
       title: en ? 'Which task should we practise?' : 'Welche Aufgabe möchten Sie üben?',
       description: en ? 'Tell Holger Peschke where your team works, which tools you use and what you want to practise. Leave out confidential details.' : 'Nennen Sie Holger Peschke Ihren Standort, das Werkzeug und eine typische Aufgabe. Vertrauliche Unterlagen brauchen Sie dafür nicht.',
@@ -67,9 +68,18 @@ export default async function WorkshopPage({ params }: Props) {
           <p className={s.eyebrow}>{en ? 'Workshop' : 'In der Schulung'}</p>
           <h2>{en ? <>What your team could <span className="highlight">practise</span></> : <>So könnte Ihr <span className="highlight">Team</span> üben</>}</h2>
           <p>{info.outcome}</p>
+          {info.slug === 'ki-von-anfang-an' && <a className="engineering-text-link mt-5 min-h-11" href={(en ? '/en' : '') + workshopPath('eu-ai-act-datenschutz')}>
+            {en ? 'Book EU AI Act and data protection separately' : 'EU AI Act und Datenschutz einzeln buchen'} →
+          </a>}
+          {info.slug === 'eu-ai-act-datenschutz' && <div className={s.note}>
+            <p>{en ? 'Official sources for the exercises' : 'Rechtsgrundlagen für die Übungen'}</p>
+            <a className="engineering-text-link min-h-11" href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4">{en ? 'AI literacy under Article 4' : 'KI-Kompetenz nach Artikel 4 der KI-Verordnung'} ↗</a><br />
+            <a className="engineering-text-link min-h-11" href={'https://eur-lex.europa.eu/eli/reg/2016/679/oj/' + (en ? 'eng' : 'deu') + '#art_5'}>{en ? 'Data minimisation under GDPR Article 5' : 'Datenminimierung nach Artikel 5 DSGVO'} ↗</a>
+          </div>}
         </div>
         <TopicSteps steps={info.steps} />
       </section>
+      {info.slug === 'copilot-fortgeschrittene' && <CopilotModules en={en} advanced />}
     </div>
     <WorkshopInterviews locale={locale} />
   </TopicPage></>;

@@ -4,13 +4,13 @@ import { useState } from 'react';
 import { ArrowUpRight, Check, ChevronDown, ChevronRight, PackageOpen, Truck } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useLeadForm } from '@/components/LeadFormProvider';
-import { experience, recommendedCourse, scenarios } from '@/lib/data/workshop-plans';
-import { workshops, workshopPath, type WorkshopSlug } from '@/lib/data/workshops';
+import { experience, recommendedCourse, scenarios, type WorkshopTopic } from '@/lib/data/workshop-plans';
+import { workshops, workshopPath } from '@/lib/data/workshops';
 import WorkshopDiagram from '@/components/visuals/WorkshopDiagram';
 import WorkshopIcon, { OfficeIcon } from './WorkshopIcon';
 import s from './WorkshopPlanner.module.css';
 
-function Example({ course, en }: { course: WorkshopSlug; en: boolean }) {
+function Example({ course, en }: { course: WorkshopTopic; en: boolean }) {
   if (course === 'microsoft-365-copilot') {
     return <figure className={s.dates}>
       <figcaption>{en ? 'Requested and quoted dates' : 'Kundenwunsch und Angebot'}</figcaption>
@@ -26,6 +26,16 @@ function Example({ course, en }: { course: WorkshopSlug; en: boolean }) {
       <figcaption>{en ? 'Notes for the next shift' : 'Notizen für die nächste Schicht'}</figcaption>
       <div className={s.note}><PackageOpen aria-hidden="true"/>{en ? 'Spare parts on left shelf' : 'Ersatzteile im Regal links'}</div>
       <div className={s.note}><Truck aria-hidden="true"/>{en ? 'Tomorrow’s delivery still open' : 'Lieferung für morgen noch offen'}</div>
+    </figure>;
+  }
+  if (course === 'teams' || course === 'eu-ai-act-datenschutz' || course === 'ki-fuer-fuehrungskraefte') {
+    const [label, first, second] = course === 'teams'
+      ? en ? ['Teams transcript', 'Anna · Hold the release.', 'Ben · I’ll check W01 by Friday.'] : ['Teams-Transkript', 'Anna · Wir warten mit der Freigabe.', 'Ben · Ich prüfe W01 bis Freitag.']
+      : course === 'eu-ai-act-datenschutz'
+        ? en ? ['Sample transcript', 'Lea is off sick.', 'Ben checks W01 by Friday.'] : ['Fiktives Transkript', 'Lea ist krank.', 'Ben prüft W01 bis Freitag.']
+        : en ? ['Weekly workload', 'Minutes · 10 × 15 min', 'Inspections · 2 × 60 min'] : ['Aufwand pro Woche', 'Protokolle · 10 × 15 Min.', 'Prüfberichte · 2 × 60 Min.'];
+    return <figure className={s.dates}><figcaption>{label}</figcaption>
+      <div className={s.note}>{first}</div><div className={s.note}>{second}</div>
     </figure>;
   }
   return <WorkshopDiagram slug={course} en={en}/>;

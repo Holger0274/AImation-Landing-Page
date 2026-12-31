@@ -26,7 +26,7 @@ export default async function Bamberg({ params }: Props) {
   const t = await getTranslations('founderIntro');
   const options = [
     { href: '/ki-schulungen-mittelstand', label: en ? 'Compare AI workshops' : 'KI-Schulungen vergleichen' },
-    { href: '/schulungen/ki-von-anfang-an', label: en ? 'AI from the very beginning' : 'KI von Anfang an, ohne Vorkenntnisse' },
+    { href: '/schulungen/ki-von-anfang-an', label: en ? 'Get comfortable with AI' : 'KI ohne Berührungsängste' },
     { href: '/schulungen/microsoft-365-copilot', label: en ? 'Microsoft 365 Copilot training' : 'Microsoft 365 Copilot-Schulung' },
     { href: '/zusammenarbeit', label: en ? 'Choose a project with an AI roadmap' : 'Ein Projekt mit der KI-Landkarte auswählen' },
   ];

@@ -1,6 +1,6 @@
 'use client';
-import Image from 'next/image';
-import ImageOriginLabel from '@/components/ui/ImageOriginLabel';
+import { TrainingProcess } from './WorkshopInterviews';
+import WorkshopCase from './WorkshopCase';
 import WorkshopPlanner from './WorkshopPlanner';
 import WorkshopList from './WorkshopList';
 import s from './Workshops.module.css';
@@ -9,7 +9,6 @@ import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import { useLeadForm } from '@/components/LeadFormProvider';
-import EuAiActNotice from '@/components/sections/EuAiActNotice';
 import SharedFaqAccordion from '@/components/ui/FaqAccordion';
 import { getTrainingFaqs } from '@/lib/data/faqs-ki-schulungen';
 
@@ -21,7 +20,6 @@ export default function KiSchulungenPage() {
   const lang = en ? 'en' : 'de';
   const l = (de: string, english: string) => en ? english : de;
   const { openLeadForm } = useLeadForm();
-  const photo = '/images/editorial/ki-schulung-interview.webp';
 
   return <main id="main-content" className="bg-ground atmosphere-page">
     <header className="training-hero engineering-wrap">
@@ -33,10 +31,11 @@ export default function KiSchulungenPage() {
         <div className={s.intro}>
           <p className="technical-label">{l('Inhouse · deutschlandweit', 'In-house · across Germany')}</p>
           <h1>{l('KI-Schulungen für ', 'AI training for ')}<span className="highlight">{l('Unternehmen', 'companies')}</span></h1>
-          <p>{l('Ich bin Holger Peschke. Vor jeder Schulung führe ich Interviews mit Ihren Mitarbeitern. Sie zeigen mir, wie sie eine Kundenmail bearbeiten oder eine Zeichnung prüfen. Daraus stelle ich Ihr Programm zusammen.', 'I’m Holger Peschke. Before each workshop, I interview your staff. They show me how they handle a customer email or check a drawing. I build your programme around those tasks.')}</p>
+          <p>{l('Ich bin Holger Peschke. Vor jeder Schulung frage ich Ihr Team, was es täglich aufhält. In kurzen Interviews zeigen mir Ihre Mitarbeiter die Arbeitsschritte. Daraus entwickle ich Ihre Übungen.', 'I’m Holger Peschke. I start with a short staff survey about daily frustrations. In interviews, your colleagues show me the steps involved. I turn those steps into exercises.')}</p>
           <div className={s.actions}>
             <a href="#kurse" className="engineering-text-link">{l('Alle Kurse', 'All courses')} ↓</a>
             <a href="#programm" className="engineering-text-link">{l('Passenden Kurs finden', 'Find your course')} ↓</a>
+            <a href="#vorgehen" className="engineering-text-link">{l('Ablauf', 'Process')} ↓</a>
             <a href="#lernprobe" className="engineering-text-link">{l('Copilot-Übung testen', 'Try the Copilot exercise')} ↓</a>
           </div>
         </div>
@@ -47,15 +46,16 @@ export default function KiSchulungenPage() {
             <button type="button" className="engineering-button" onClick={openLeadForm}>
               {l('Schulung anfragen', 'Request training')}<ArrowUpRight size={18} aria-hidden="true"/>
             </button>
-            <span>{l('Alle Themen lassen sich kombinieren.', 'You can combine any of these topics.')}</span>
+            <span>{l('Alle Kurse sind einzeln buchbar und kombinierbar.', 'Book courses individually or combine them.')}</span>
           </div>
         </section>
-        <figure className={s.photo}>
-          <Image src={photo} alt={l('Zwei Kollegen prüfen gemeinsam eine Aufgabe am Laptop in der Werkhalle.', 'Two colleagues reviewing a task on a laptop on the shop floor.')} fill unoptimized priority className="object-cover"/>
-          <ImageOriginLabel src={photo} en={en}/>
-        </figure>
+        <div id="vorgehen" className={s.process}>
+          <h2>{l('So entsteht Ihr Programm', 'How we plan your workshop')}</h2>
+          <TrainingProcess en={en}/>
+        </div>
       </div>
     </header>
+    <WorkshopCase en={en}/>
     <WorkshopPlanner en={en}/>
     <LearningSample />
     <section className={`engineering-wrap ${s.story}`} id="lernreihen">
@@ -77,7 +77,6 @@ export default function KiSchulungenPage() {
       ))}</div>
     </section>
     <section className="engineering-section"><div className="engineering-wrap"><div className="section-intro section-intro-wide"><h2>{l('Fragen zu Ihrer ', 'Questions about your ')}<span className="highlight">{l('Schulung', 'training')}</span></h2></div><SharedFaqAccordion items={getTrainingFaqs(en)}/></div></section>
-    <EuAiActNotice />
     <section className="engineering-section"><div className="engineering-wrap"><div className="section-intro section-intro-wide"><h2>{l('Was soll Ihr Team danach ', 'What should your team be able to ')}<span className="highlight">{l('können?', 'do?')}</span></h2><p>{l('Im kostenlosen Erstgespräch besprechen wir Ihre Aufgaben und den passenden Einstieg.', 'In the free initial call, we discuss your tasks and the right starting point.')}</p><button onClick={openLeadForm} className="engineering-button mt-8">{l('Kostenloses Erstgespräch anfragen', 'Request a free initial call')}<ArrowUpRight size={18} aria-hidden="true"/></button></div></div></section>
   </main>;
 }
