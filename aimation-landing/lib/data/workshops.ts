@@ -2,8 +2,8 @@
 export const workshops = [
   {
     slug: 'ki-von-anfang-an',
-    de: { name: 'KI ohne Berührungsängste', level: 'Auch mit wenig Computerpraxis', example: 'Erste Schritte am Computer, Datenschutz und EU AI Act', task: 'Sie öffnen den Chat, tippen Ihre erste Frage ein und ändern die Antwort Schritt für Schritt. Sie bestimmen das Tempo.' },
-    en: { name: 'Get comfortable with AI', level: 'Little computer experience needed', example: 'First steps, data protection and the EU AI Act', task: 'Open the chat, type your first question and refine the answer one step at a time. You set the pace.' },
+    de: { name: 'KI ohne Berührungsängste', level: 'Auch mit wenig Computerpraxis', example: 'Eine Kundenmail schreiben und persönliche Daten schützen', task: 'Schritt für Schritt eine Kundenmail mit KI schreiben, Daten schützen und falsche Zusagen erkennen. Ohne Vorkenntnisse.' },
+    en: { name: 'Get comfortable with AI', level: 'Little computer experience needed', example: 'Write a customer email and protect personal data', task: 'Write a customer email with AI, protect personal data and spot an unconfirmed promise. No experience required.' },
   },
   {
     slug: 'microsoft-365-copilot',

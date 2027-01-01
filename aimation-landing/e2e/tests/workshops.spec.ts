@@ -121,6 +121,41 @@ for (const lang of ['de', 'en'] as const) {
       if (workshop.slug === 'copilot-fortgeschrittene') await expect(main.locator('#excel figure')).toBeVisible();
       if (workshop.slug === 'microsoft-365-copilot') {
         await checkSample();
+      } else if (workshop.slug === 'ki-von-anfang-an') {
+        const sample = main.locator('#ausprobieren');
+        await main.locator('a[href="#ausprobieren"]').click();
+        await expect(sample.locator('h2')).toBeInViewport();
+        const options = sample.getByRole('checkbox');
+        const feedback = sample.getByRole('status');
+        const check = sample.getByRole('button', { name: /Auswahl prüfen|Check my choice/ });
+        await expect(options).toHaveCount(4);
+        await expect(main.locator('header a[href="#kontakt"]')).toHaveClass(/engineering-button/);
+        await check.click();
+        await expect(feedback).toContainText(/Tipp|hint/);
+        await options.nth(1).check();
+        await check.click();
+        await expect(feedback).toContainText(/Handynummer|number/);
+        await options.nth(2).check();
+        await check.click();
+        await expect(feedback).toContainText(/beide|both/);
+        await options.nth(1).uncheck();
+        await check.click();
+        await expect(feedback).toContainText(/Einkaufspreis|purchase price/);
+        await options.nth(2).uncheck();
+        await options.first().check();
+        await options.last().check();
+        await check.click();
+        await expect(sample.locator('h2')).toBeFocused();
+        await sample.getByRole('button', { name: /Den Rückruf|The call/ }).click();
+        await expect(feedback).toContainText(/Dienstag|Tuesday/);
+        await fits();
+        await sample.getByRole('button', { name: /Den Besuch|The Tuesday/ }).press('Enter');
+        await expect(sample).toContainText(/Dienstag wäre möglich|Tuesday may be possible/);
+        await page.keyboard.press('Tab');
+        await expect(sample.getByRole('button', { name: /Von vorn|Start again/ })).toBeFocused();
+        await page.keyboard.press('Enter');
+        await expect(sample.getByRole('checkbox', { checked: true })).toHaveCount(0);
+        await expect(options).toHaveCount(4);
       } else {
         await main.locator('aside details summary').click();
         await expect(main.locator('aside details p')).toBeVisible();

@@ -40,10 +40,10 @@ function Quantities({ en }: { en: boolean }) {
 export default function WorkshopDiagram({ slug, en }: { slug: WorkshopTopic; en: boolean }) {
   if (slug === 'ki-technische-produktentwicklung') return <Shaft en={en}/>;
   if (slug === 'ki-von-anfang-an') return <figure className={s.diagram}>
-    <figcaption>{en ? 'Sample chat · First message' : 'Beispielchat · Ihre erste Nachricht'}</figcaption>
-    <p className="ml-6 rounded-lg bg-surface-raised p-3">{en ? 'Write a handover note. Spare parts on the left shelf. Tomorrow’s delivery is unconfirmed.' : 'Schreib eine Schichtnotiz. Ersatzteile im Regal links. Lieferung morgen noch offen.'}</p>
-    <p className="mt-4 text-sm text-muted">{en ? 'Reply' : 'Antwort'}</p>
-    <p className="mt-1">{en ? 'The spare parts are on the left shelf. Tomorrow’s delivery is still unconfirmed.' : 'Die Ersatzteile liegen im Regal links. Die Lieferung für morgen ist noch offen.'}</p>
+    <figcaption>{en ? 'Note from dispatch' : 'Notiz aus der Einsatzplanung'}</figcaption>
+    <p>{en ? 'Tuesday might work. We will call back by 4 pm today.' : 'Dienstag wäre möglich. Rückruf heute bis 16 Uhr zugesagt.'}</p>
+    <p className="mt-4 text-sm text-muted">{en ? 'AI draft · What changed?' : 'KI-Entwurf · Was hat sich geändert?'}</p>
+    <p className="mt-1">{en ? 'Our technician will come on Tuesday.' : 'Unser Techniker kommt am Dienstag.'}</p>
   </figure>;
   if (slug === 'vibe-coding-apps-dashboards') return <figure className={s.diagram}>
     <figcaption>{en ? 'Prototype · 2 marked overdue' : 'Prototyp · 2 als überfällig markiert'}</figcaption>

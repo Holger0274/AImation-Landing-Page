@@ -53,8 +53,8 @@ export const scenarios: Scenario[] = [
   },
   {
     course: 'ki-von-anfang-an',
-    de: ['Zum ersten Mal KI ausprobieren', 'Ich zeige Ihnen, wo Sie klicken. Dann schreiben Sie eine kurze Notiz und bitten die KI, sie zu kürzen.', 'Sie schreiben gemeinsam eine Schichtnotiz. Eine Person tippt, die andere prüft den Lagerort. Dann wechseln Sie.', 'Sie helfen einem Kollegen bei seiner ersten Frage. Sie lassen ihn selbst ausprobieren, wie er die Antwort kürzen kann.'],
-    en: ['Try AI for the first time', 'I show you where to click. Write a note and ask AI to shorten it.', 'Work in pairs. One person types, the other checks the shelf location. Swap roles.', 'Help a colleague ask a first question and let them try shortening the reply.'],
+    de: ['Zum ersten Mal KI ausprobieren', 'Ich zeige Ihnen, wo Sie klicken. Dann bitten Sie die KI um eine Antwort an einen Kunden. Seine private Nummer lassen Sie weg.', 'Eine Person liest die Notiz, die andere den Entwurf. Wo hat die KI aus einer Möglichkeit einen festen Termin gemacht?', 'Sie zeigen einem Kollegen, welche Angaben für die Antwort ausreichen. Er prüft selbst, ob der Termin wirklich bestätigt ist.'],
+    en: ['Try AI for the first time', 'I show you where to click. Ask AI to draft a customer reply, leaving out the private number.', 'One person reads the note and the other the draft. Where did AI turn a possibility into a firm appointment?', 'Help a colleague select the details needed for a reply. Let them check if the appointment is confirmed.'],
   },
   {
     course: 'copilot-studio-agenten',

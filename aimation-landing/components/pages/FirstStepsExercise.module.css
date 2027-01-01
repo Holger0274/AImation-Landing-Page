@@ -1,0 +1,46 @@
+.card {
+  padding: clamp(18px, 2.4vw, 32px);
+  border-radius: 12px;
+  background: var(--glass),var(--surface);
+  box-shadow: var(--gloss);
+  border: 1px solid var(--line-strong);
+  scroll-margin-top: 105px;
+  line-height: 1.55;
+}
+.card h2 { font: 500 clamp(1.45rem, 2vw, 1.9rem)/1.2 var(--font-heading), sans-serif; margin: 20px 0 12px; scroll-margin-top: 150px; }
+.card h2:focus { outline: none; }
+.card p { font-size: 16px; color: var(--muted); }
+.top, .top span, .safe, .next, .reset { display: flex; align-items: center; gap: 10px; }
+.top { justify-content: space-between; color: var(--muted); font: 13px/1.5 var(--font-technical); }
+.progress { display: flex; gap: 6px; margin-top: 14px; }
+.progress span { flex: 1; height: 3px; background: var(--line-strong); }
+.progress [data-active="true"] { background: var(--blueprint); }
+.options, .answers { display: grid; gap: 8px; margin-top: 18px; min-width: 0; }
+.options label, .answers button, .next {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--ground-2);
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+  text-align: left;
+}
+.options label { display: flex; align-items: center; gap: 12px; }
+.options input { width: 20px; height: 20px; flex-shrink: 0; cursor: pointer; accent-color: var(--magenta-light); }
+.options label:has(:checked), .answers button:hover, .options label:hover, .next:hover { background: rgb(249 0 147 / 6%); border-color: var(--magenta-light); }
+.next { margin-top: 16px; justify-content: space-between; width: 100%; background: var(--surface-raised); font-weight: 600; }
+.next svg, .reset { color: var(--magenta-light); }
+.reset { min-height: 44px; margin-top: 10px; font-size: 15px; }
+.safe { color: var(--muted); margin-top: 16px; font-size: 14px; align-items: flex-start; }
+.safe svg { margin-top: 2px; flex-shrink: 0; }
+.hint:not(:empty) { padding-left: 14px; border-left: 2px solid var(--blueprint); margin: 15px 0 0; font-size: 15px; }
+.mail { border-block: 1px solid var(--line); margin-block: 18px; padding-block: 18px; }
+.mail strong { font-size: 14px; font-weight: 500; color: var(--muted); }
+.mail p { color: var(--ink); margin-top: 5px; }
+.mail p + strong { display: flex; margin-top: 15px; }
+@media (max-width: 480px) {
+  .options label, .answers button { padding: 10px; }
+  .top { font-size: 12px; }
+}

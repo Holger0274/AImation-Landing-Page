@@ -5,10 +5,10 @@ import { workshops, workshopPath } from '@/lib/data/workshops';
 // Each language has its own date. Omit URLs without a reliable change date.
 const contentDates: Readonly<Record<string, string | undefined>> = {
   ...Object.fromEntries(topics.map(topic => [topicPath(topic), '2026-12-20'])),
-  '/ki-schulungen-mittelstand': '2026-12-31',
-  '/en/ki-schulungen-mittelstand': '2026-12-31',
   ...Object.fromEntries(['/ki-beratung-bamberg', ...workshops.map(w => workshopPath(w.slug))]
     .flatMap(path => [path, '/en' + path]).map(path => [path, '2026-12-31'])),
+  ...Object.fromEntries(['/ki-schulungen-mittelstand', workshopPath('ki-von-anfang-an')]
+    .flatMap(path => [path, '/en' + path]).map(path => [path, '2027-01-01'])),
   '/blog': '2026-12-24',
   '/blog/themen/cad-fertigung': '2026-12-24',
   '/blog/claude-3d-builds-step-cad': '2026-12-24',
