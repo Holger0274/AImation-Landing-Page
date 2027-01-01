@@ -297,6 +297,14 @@ for (const [from, targets] of [
   ['/ki-schulungen-mittelstand', ['/schulungen/microsoft-365-copilot']],
   ['/use-cases', ['/use-cases/variantenmanagement', '/use-cases/skillmatrix-entwicklung', '/use-cases/projektsteuerung-entwicklung', '/use-cases/technologie-scouting', '/use-cases/meeting-transkript-analyse']],
 ]) for (const target of targets) assert(rendered.get(from).html.includes(`href="${target}"`), `${from}: missing contextual link to ${target}`);
+// The CAD reports are static downloads, not localized pages.
+for (const name of ['bohrung', 'hebel']) {
+  const url = '/belege/geometrie/' + name + '.json';
+  const { response, html } = await get(url);
+  assert.equal(response.status, 200, url);
+  assert.match(response.headers.get('content-type') || '', /application\/json/i, url);
+  assert(JSON.parse(html).modell, url + ': missing CAD model');
+}
 const robots = await get('/robots.txt');
 assert.equal(robots.response.status, 200);
 assert.match(robots.html, /User-agent: OAI-SearchBot\nAllow: \/\nDisallow: \/api\//);
