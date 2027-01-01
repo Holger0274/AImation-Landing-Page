@@ -48,9 +48,9 @@ export default function KiBeratungPage() {
             <ChevronRight className="w-4 h-4" />
             <span className="text-ink font-medium">KI-Beratung für die Produktentwicklung</span>
           </nav>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#f90093] text-magenta-light text-xs font-heading font-semibold mb-6">
-            AImation · Bamberg
-          </div>
+          <Link href="/ki-beratung-bamberg" className="inline-flex min-h-11 items-center gap-2 px-3 py-1.5 rounded-full border border-[#f90093] text-magenta-light text-xs font-heading font-semibold mb-6 hover:underline underline-offset-4">
+            KI in Bamberg und Franken <span aria-hidden="true">→</span>
+          </Link>
           <motion.h1
             initial={false}
             animate={{ opacity: 1, y: 0 }}

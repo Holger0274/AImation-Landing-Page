@@ -65,6 +65,10 @@ export default async function Bamberg({ params }: Props) {
       { question: 'Can we book just the training?', answer: 'Yes. Once we agree on the content, duration and format, you receive a fixed price independent of the number of participants.' },
       { question: 'Do we need to send a CAD model?', answer: 'A description is enough for the first conversation. We can use the AImation sample shaft until you decide which files may be used.' },
     ] : [
+      {
+        question: 'Wie können wir KI in Bamberg im eigenen Betrieb ausprobieren?',
+        answer: 'Ich komme zu Ihnen ins Unternehmen. Vorab frage ich Ihre Mitarbeiter in kurzen Interviews, welche Aufgabe sie mehrmals am Tag aufhält. Daraus entwickle ich eine Übung für Ihr Team. Für den Einstieg reichen Beispieldaten. So kann auch mitmachen, wer noch nie mit KI gearbeitet hat.',
+      },
       { question: 'Kommen Sie für einen Workshop auch zu uns nach Coburg?', answer: 'Ja. Für eine Inhouse-Schulung in Oberfranken oder Unterfranken nennen Sie mir Ihren Standort, die beteiligten Abteilungen und eine typische Aufgabe. In Interviews mit Ihren Mitarbeitern kläre ich vorab, welche Übungen und welches Tempo passen.' },
       { question: 'Können wir die Schulung einzeln buchen?', answer: 'Ja. Sobald Inhalt, Dauer und Format feststehen, erhalten Sie einen Festpreis. Die Teilnehmerzahl ändert den Preis nicht.' },
       { question: 'Müssen wir ein CAD-Modell schicken?', answer: 'Für das Erstgespräch genügt eine Beschreibung. Bis Sie geklärt haben, welche Dateien Sie verwenden dürfen, können wir an der Beispielwelle von AImation arbeiten.' },
@@ -102,8 +106,8 @@ export default async function Bamberg({ params }: Props) {
           </dl>
           <p>{en
             ? 'Suppose design in Coburg and testing in Bamberg share a project. I interview both teams. Together we compare the email thread with the Teams transcript and record who agreed to check the part and by when.'
-            : 'Angenommen, die Konstruktion in Coburg und der Versuch in Bamberg arbeiten am selben Bauteil. Ich führe Interviews mit beiden Teams. Im Copilot-Workshop prüfen wir dann am E-Mail-Verlauf und am Teams-Transkript, wer welche Messung bis wann zugesagt hat.'}</p>
-          <a href={localizedPath('/ki-schulungen-mittelstand', locale) + '#praxisfall'} className="engineering-text-link mt-5 min-h-11">{en ? 'Try the design review example' : 'Zur Übung mit Copilot'} →</a><br />
+            : 'Angenommen, die Konstruktion in Coburg wartet auf eine Messung aus Bamberg. Der Einkauf fragt per E-Mail, ob er die Welle W01 freigeben kann. Im Teams-Transkript steht „Ich messe beide Absätze bis Freitag nach.“ Im Copilot-Workshop prüfen Sie, was Sie dem Einkauf zusagen dürfen. Für die Messung gibt es einen Termin. Die Freigabe ist noch offen.'}</p>
+          <a href={localizedPath('/ki-schulungen-mittelstand', locale) + '#praxisfall'} className="engineering-text-link mt-5 min-h-11">{en ? 'Try the design review example' : 'E-Mail, Teams-Transkript und Aufgaben selbst vergleichen'} →</a><br />
           <a href={localizedPath('/ueber-holger-peschke', locale)} className="engineering-text-link mt-5 min-h-11">{en ? 'About Holger Peschke' : 'Über Holger Peschke'} →</a>
         </div>
         <figure className="relative w-full max-w-[360px] place-self-center min-[901px]:order-first overflow-hidden rounded-lg">
