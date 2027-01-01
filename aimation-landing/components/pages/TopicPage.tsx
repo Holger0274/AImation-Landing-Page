@@ -10,12 +10,12 @@ import TechnicalAtmosphere from '@/components/visuals/TechnicalAtmosphere';
 export type TopicFAQ = { question: string; answer: string };
 export { styles as topicStyles };
 
-export default function TopicPage({ locale, path, label, title, accent, intro, visual, facts, children, faqs, cta, related, parent, closing, kicker, detailLabel, detailHref, introQuestion, primaryContact }: {
+export default function TopicPage({ locale, path, label, title, accent, intro, visual, facts, children, faqs, cta, related, parent, closing, kicker, detailLabel, detailHref, introQuestion, primaryContact, faqVisual }: {
   locale: string; path: string; label: string; title: string; accent: string; intro: string;
   visual: ReactNode; facts: string[]; children: ReactNode; faqs: TopicFAQ[]; cta: string;
   related: { href: string; label: string }[]; parent?: { href: string; label: string };
   kicker?: string; detailLabel?: string; detailHref?: string;
-  introQuestion?: string; primaryContact?: boolean;
+  introQuestion?: string; primaryContact?: boolean; faqVisual?: ReactNode;
   closing?: { title: string; description: string };
 }) {
   const en = locale === 'en';
@@ -46,7 +46,7 @@ export default function TopicPage({ locale, path, label, title, accent, intro, v
       {children}
       <div className="engineering-wrap">
         <section className={`${styles.section} ${styles.faq}`} aria-labelledby="topic-faq">
-          <div><p className={styles.eyebrow}>{en ? 'Before we start' : 'Vor dem Einstieg'}</p><h2 id="topic-faq">{en ? 'Questions worth asking.' : 'Was Sie vorab wissen sollten.'}</h2></div>
+          <div><p className={styles.eyebrow}>{en ? 'Before we start' : 'Vor dem Einstieg'}</p><h2 id="topic-faq">{en ? 'Questions worth asking.' : 'Was Sie vorab wissen sollten.'}</h2>{faqVisual}</div>
           <div>{faqs.map(faq => <article key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></article>)}</div>
         </section>
         <section className={styles.closing}>

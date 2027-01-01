@@ -1,3 +1,4 @@
+import { QuestionBoard } from '@/components/visuals/TrainingSketches';
 import FirstStepsExercise from '@/components/pages/FirstStepsExercise';
 import { firstStepsFaqs, trainingLocationFaq } from '@/lib/data/faqs-ki-schulungen';
 import CopilotModules from '@/components/pages/CopilotModules';
@@ -43,6 +44,7 @@ export default async function WorkshopPage({ params }: Props) {
   <TopicPage locale={locale} path={info.path} label={info.name} parent={parent}
     kicker={firstSteps ? (en ? 'No experience required' : 'KI-Kurs ohne Vorkenntnisse') : (en ? 'In-house training shaped by staff interviews' : 'Inhouse-Schulung mit Interviews vorab')}
     primaryContact={firstSteps}
+    faqVisual={firstSteps ? <QuestionBoard /> : undefined}
     introQuestion={firstSteps ? (en ? '“Could I break something?”' : '„Kann ich da etwas kaputt machen?“') : undefined}
     detailHref={firstSteps ? '#ausprobieren' : undefined}
     detailLabel={firstSteps ? (en ? 'Try it yourself' : 'Selbst ausprobieren') : (en ? 'Sample agenda' : 'Beispielablauf ansehen')}

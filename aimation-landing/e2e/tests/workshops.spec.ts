@@ -125,6 +125,12 @@ for (const lang of ['de', 'en'] as const) {
         const sample = main.locator('#ausprobieren');
         await main.locator('a[href="#ausprobieren"]').click();
         await expect(sample.locator('h2')).toBeInViewport();
+        async function expectSketch(name: string) {
+          const image = sample.locator(`[data-sketch="${name}"] img`);
+          await expect(image).toBeVisible();
+          await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+        }
+        await expectSketch('question');
         const options = sample.getByRole('checkbox');
         const feedback = sample.getByRole('status');
         const check = sample.getByRole('button', { name: /Auswahl prüfen|Check my choice/ });
@@ -146,11 +152,13 @@ for (const lang of ['de', 'en'] as const) {
         await options.last().check();
         await check.click();
         await expect(sample.locator('h2')).toBeFocused();
+        await expectSketch('review');
         await sample.getByRole('button', { name: /Den Rückruf|The call/ }).click();
         await expect(feedback).toContainText(/Dienstag|Tuesday/);
         await fits();
         await sample.getByRole('button', { name: /Den Besuch|The Tuesday/ }).press('Enter');
         await expect(sample).toContainText(/Dienstag wäre möglich|Tuesday may be possible/);
+        await expectSketch('target');
         await page.keyboard.press('Tab');
         await expect(sample.getByRole('button', { name: /Von vorn|Start again/ })).toBeFocused();
         await page.keyboard.press('Enter');

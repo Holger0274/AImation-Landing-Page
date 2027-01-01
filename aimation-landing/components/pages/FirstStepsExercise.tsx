@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, Mail, RotateCcw, ShieldCheck } from 'lucide-react';
+import { ExerciseSketch } from '@/components/visuals/TrainingSketches';
 import s from './FirstStepsExercise.module.css';
 
 type Props = {
@@ -29,7 +30,7 @@ export default function FirstStepsExercise({ en, exercise: [question, situation,
     focusStep.current = false;
     title.focus({ preventScroll: true });
     const top = title.getBoundingClientRect().top;
-    if (top < 115 || top > window.innerHeight * 0.6) title.scrollIntoView({ block: 'start' });
+    if (top < 160 || top > window.innerHeight * 0.6) title.scrollIntoView({ block: 'start' });
   }, [step]);
 
   function show(next: number) {
@@ -52,14 +53,19 @@ export default function FirstStepsExercise({ en, exercise: [question, situation,
   }
 
   return <aside id="ausprobieren" className={s.card} aria-labelledby="sample-heading">
-    <div className={s.top}>
-      <span><Mail size={18} aria-hidden="true"/>{t('Übung · Kundenmail', 'Practice · Customer email')}</span>
-      <span>{step + 1} / 3</span>
+    <div className={s.head}>
+      <div>
+        <div className={s.top}>
+          <span><Mail size={18} aria-hidden="true"/>{t('Kundenmail', 'Customer email')}</span>
+          <span>{step + 1} / 3</span>
+        </div>
+        <div className={s.progress} aria-hidden="true">{[0,1,2].map(n => <span key={n} data-active={step >= n}/>)}</div>
+        <h2 id="sample-heading" ref={heading} tabIndex={-1}>
+          {step === 0 ? question : step === 1 ? t('Was stimmt hier nicht?', 'What went wrong?') : t('Gut, dass Sie nachgesehen haben.', 'You caught it in time.')}
+        </h2>
+      </div>
+      <ExerciseSketch step={step} />
     </div>
-    <div className={s.progress} aria-hidden="true">{[0,1,2].map(n => <span key={n} data-active={step >= n}/>)}</div>
-    <h2 id="sample-heading" ref={heading} tabIndex={-1}>
-      {step === 0 ? question : step === 1 ? t('Was stimmt hier nicht?', 'What went wrong?') : t('Gut, dass Sie nachgesehen haben.', 'You caught it in time.')}
-    </h2>
     {step === 0 && <>
       <p>{situation}</p>
       <fieldset className={s.options}>
