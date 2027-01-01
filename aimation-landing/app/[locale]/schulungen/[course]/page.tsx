@@ -69,8 +69,8 @@ export default async function WorkshopPage({ params }: Props) {
     faqs={[
       ...(firstSteps ? firstStepsFaqs(en) : []),
       trainingLocationFaq(en),
-      { question: en ? 'What do we need to get started?' : 'Was braucht Ihr Team für den Einstieg?', answer: info.prerequisite },
-      { question: en ? 'Can we use our own examples?' : 'Können wir eigene Beispiele mitbringen?', answer: en ? 'Yes. Describe a recurring task. We use examples approved by your company or prepare fictional material for the exercise.' : 'Ja. Beschreiben Sie eine wiederkehrende Aufgabe. Wir üben mit Unterlagen, die Ihr Unternehmen freigegeben hat, oder bereiten dafür fiktive Beispiele vor.' },
+      { question: info.prerequisiteQuestion, answer: info.prerequisite },
+      info.practiceFaq,
       { question: en ? 'What does in-house training cost?' : 'Was kostet die Inhouse-Schulung?', answer: en ? 'Once we agree on the content, duration and format, you receive a fixed price independent of participant count.' : 'Wir stimmen Inhalt, Dauer und Format mit Ihnen ab. Danach erhalten Sie einen Festpreis, unabhängig von der Teilnehmerzahl.' },
     ]}
     related={[
