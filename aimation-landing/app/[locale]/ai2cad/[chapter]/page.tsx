@@ -8,10 +8,18 @@ import AssemblyPreview from '@/components/ai2cad/AssemblyPreview';
 import WatchVideo from '@/components/ai2cad/WatchVideo';
 import VideoSchema from '@/components/ai2cad/VideoSchema';
 import { AI2CAD_VIDEOS, AI2CAD_PATH, AI2CAD_JOURNEY } from '@/lib/data/ai2cad';
+import { workshopPath } from '@/lib/data/workshops';
 import { pageMetadata, SITE_URL } from '@/lib/seo/metadata';
 import { localizedPath } from '@/lib/seo/locales';
 import { Link } from '@/i18n/navigation';
 import styles from '@/components/ai2cad/ai2cad.module.css';
+
+const workshopLabels: Partial<Record<typeof AI2CAD_VIDEOS[number]['id'], string>> = {
+  skizze: 'Im KI-Workshop Zeichnung und CAD-Modell einer Welle vergleichen',
+  drehteil: 'Im Workshop Maßabweichungen an einer Welle finden',
+  zeichnung: 'KI-Schulung für Konstrukteure zur Prüfung von Zeichnungsmaßen',
+  montageanleitung: 'KI-Workshop für Konstruktion und Versuch zum Abgleich von CAD-Modell und Prüfbericht',
+};
 
 type Params = Promise<{ locale: string; chapter: string }>;
 export const dynamicParams = false;
@@ -36,6 +44,7 @@ export default async function ChapterPage({ params }: { params: Params }) {
   if (!chapter) notFound();
   const en = locale === 'en';
   const copy = chapter[en ? 'en' : 'de'];
+  const workshopLabel = !en && workshopLabels[chapter.id];
   const isSketch = chapter.id === 'skizze';
   const extension = 'field' in chapter ? chapter : null;
   const extensionCopy = extension?.[en ? 'en' : 'de'];
@@ -61,7 +70,13 @@ export default async function ChapterPage({ params }: { params: Params }) {
           <p>{en ? 'In a free initial call, we use your sketch to discuss where AI could help and which interfaces your existing CAD system offers.' : 'Im kostenlosen Erstgespräch klären wir an Ihrer Skizze, wo KI helfen kann und welche Schnittstellen Ihr vorhandenes CAD-System dafür bietet.'}</p></div>
           <a href="#kontakt" className={styles.primary}>{en ? 'Discuss my sketch' : 'Meine Skizze besprechen'}</a>
         </aside>}
-        <div className={styles.watchDescription}>{extensionCopy && <p className={styles.standaloneNote}>{extensionCopy.context}</p>}<h2>{isSketch ? (en ? 'How does a hand sketch become a CAD model?' : 'Wie wird aus einer Handskizze ein CAD-Modell?') : extension ? (en ? 'What the video demonstrates' : 'Was das Video zeigt') : chapter.kind === 'AI2CAE' ? (en ? 'How the LLM controls the CAE workflow' : 'Wie das LLM den CAE-Ablauf steuert') : (en ? 'What the LLM does in the CAD system' : 'Was das LLM im CAD-System übernimmt')}</h2><p>{copy.description}</p><ul>{copy.features.map(feature => <li key={feature}>{feature}</li>)}</ul>{!isSketch && !extension && <p>{chapter.kind === 'AI2CAE' ? (en ? 'The LLM coordinates the modelling, calculation and evaluation steps. The CAE system solves the numerical model; engineering review assesses the assumptions and results.' : 'Das LLM steuert Modellaufbau, Berechnung und Auswertung. Das CAE-System löst das numerische Modell; die fachliche Prüfung bewertet Annahmen und Ergebnisse.') : en ? 'The language model performs the shown CAD operations. Instructions and approvals come through the conversation, without manual mouse clicks in the CAD system.' : 'Das Large Language Model führt die gezeigten CAD-Arbeitsschritte aus. Vorgaben und Freigaben erfolgen im Dialog, ohne manuelle Mausklicks im CAD-System.'}</p>}{isSketch && <h3 className="font-heading text-lg font-semibold mt-6">{en ? 'What does the STEP file contain?' : 'Was enthält die STEP-Datei?'}</h3>}<p id="chapter-review" className={styles.watchReview}>{copy.check}</p></div>
+        <div className={styles.watchDescription}>{extensionCopy && <p className={styles.standaloneNote}>{extensionCopy.context}</p>}<h2>{isSketch ? (en ? 'How does a hand sketch become a CAD model?' : 'Wie wird aus einer Handskizze ein CAD-Modell?') : extension ? (en ? 'What the video demonstrates' : 'Was das Video zeigt') : chapter.kind === 'AI2CAE' ? (en ? 'How the LLM controls the CAE workflow' : 'Wie das LLM den CAE-Ablauf steuert') : (en ? 'What the LLM does in the CAD system' : 'Was das LLM im CAD-System übernimmt')}</h2><p>{copy.description}</p><ul>{copy.features.map(feature => <li key={feature}>{feature}</li>)}</ul>{!isSketch && !extension && <p>{chapter.kind === 'AI2CAE' ? (en ? 'The LLM coordinates the modelling, calculation and evaluation steps. The CAE system solves the numerical model; engineering review assesses the assumptions and results.' : 'Das LLM steuert Modellaufbau, Berechnung und Auswertung. Das CAE-System löst das numerische Modell; die fachliche Prüfung bewertet Annahmen und Ergebnisse.') : en ? 'The language model performs the shown CAD operations. Instructions and approvals come through the conversation, without manual mouse clicks in the CAD system.' : 'Das Large Language Model führt die gezeigten CAD-Arbeitsschritte aus. Vorgaben und Freigaben erfolgen im Dialog, ohne manuelle Mausklicks im CAD-System.'}</p>}{isSketch && <h3 className="font-heading text-lg font-semibold mt-6">{en ? 'What does the STEP file contain?' : 'Was enthält die STEP-Datei?'}</h3>}<p id="chapter-review" className={styles.watchReview}>{copy.check}</p>
+          {workshopLabel && (
+            <Link href={workshopPath('ki-technische-produktentwicklung')} className="engineering-text-link mt-4 min-h-11">
+              {workshopLabel} <span aria-hidden="true">→</span>
+            </Link>
+          )}
+        </div>
         {chapter.id === 'prompt' && <p className={styles.watchDescription}>
           <Link className="engineering-text-link" href="/ai2cad/konstruktion-pruefen">{en ? 'How to compare the CAD model with the specified dimensions' : 'So prüfen Sie die Maße des CAD-Modells gegen die Vorgabe'} ↗</Link>
         </p>}

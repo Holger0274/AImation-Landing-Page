@@ -47,6 +47,7 @@ export const MOBILE_CAD_ARTICLE: VideoArticle = {
   ],
   sources: ['fusion-mobile', 'onshape-mobile'],
   related: [
+    { label: 'KI-Schulung für Konstrukteure am Beispiel einer Welle', href: '/schulungen/ki-technische-produktentwicklung' },
     { label: 'Die Wellenskizze und das Ergebnis im Film ansehen', href: film },
     { label: 'Wie aus dem 3D-Modell eine technische Zeichnung wird', href: '/blog/zeichnungsableitung-3d-modell-technische-zeichnung' },
     { label: 'Wie Konstruktionsteams KI im CAD testen können', href: '/blog/ki-cad-zukunft-jetzt-starten' },

@@ -246,6 +246,7 @@ export default async function ProzessdokumentationPage({
               <p className="text-xs font-heading font-semibold text-gray-400 uppercase tracking-widest mb-4">Weiterführende Seiten</p>
               <div className="flex flex-wrap gap-3">
                 {[
+                  { label: 'Transkripte auswerten mit Copilot für Fortgeschrittene', href: '/schulungen/copilot-fortgeschrittene' },
                   { label: 'KI-Umsetzung für den Mittelstand', href: '/ki-automatisierung-mittelstand' },
                   { label: 'KI-Beratung', href: '/ki-beratung-kmu' },
                   { label: 'Use Case: Wissen vernetzen', href: '/use-cases/knowledge-graph-management' },

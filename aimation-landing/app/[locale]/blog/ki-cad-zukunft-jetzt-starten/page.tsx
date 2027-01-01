@@ -300,7 +300,7 @@ export default async function KiCadZukunftPage({
                 {[
                   { label: 'KI-Umsetzung für den Mittelstand', href: '/ki-automatisierung-mittelstand' },
                   { label: 'KI-Beratung', href: '/ki-beratung-kmu' },
-                  { label: 'KI-Schulungen', href: '/ki-schulungen-mittelstand' },
+                  { label: 'KI-Schulung für Konstruktion und Versuch', href: '/schulungen/ki-technische-produktentwicklung' },
                   { label: 'Wo steht Ihr Unternehmen bei KI?', href: '/blog/6-stufen-ki-nutzung' },
                 ].map((link) => (
                   <Link

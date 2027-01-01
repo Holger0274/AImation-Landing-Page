@@ -231,7 +231,7 @@ export default async function SchattenKiPage({
               <p className="text-xs font-heading font-semibold text-gray-400 uppercase tracking-widest mb-4">Weiterführende Seiten</p>
               <div className="flex flex-wrap gap-3">
                 {[
-                  { label: 'KI-Schulungen für den Mittelstand', href: '/ki-schulungen-mittelstand' },
+                  { label: 'Schulung zu EU AI Act und Datenschutz', href: '/schulungen/eu-ai-act-datenschutz' },
                   { label: 'KI-Beratung', href: '/ki-beratung-kmu' },
                   { label: 'KI-Agenten für Unternehmen', href: '/ki-agenten-unternehmen' },
                   { label: 'Die 6 Stufen der KI-Nutzung', href: '/blog/6-stufen-ki-nutzung' },

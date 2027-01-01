@@ -365,7 +365,7 @@ export default async function KiRoadmapIllusionPage({
                 {[
                   { label: 'KI-Beratung für den Mittelstand', href: '/ki-beratung-kmu' },
                   { label: 'KI-Umsetzung & Automatisierung', href: '/ki-automatisierung-mittelstand' },
-                  { label: 'KI-Schulungen für Teams', href: '/ki-schulungen-mittelstand' },
+                  { label: 'KI-Workshop für Führungskräfte', href: '/schulungen/ki-fuer-fuehrungskraefte' },
                   { label: 'KI-Projekte: Das Fundament entscheidet', href: '/blog/ki-projekte-scheitern-fundament' },
                   { label: 'Wo steht Ihr Unternehmen bei KI?', href: '/blog/6-stufen-ki-nutzung' },
                 ].map((link) => (

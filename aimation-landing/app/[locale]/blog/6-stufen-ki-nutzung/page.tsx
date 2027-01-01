@@ -319,7 +319,7 @@ export default async function SechsStufenPage({
               <p className="text-xs font-heading font-semibold text-gray-400 uppercase tracking-widest mb-4">Weiterführende Seiten</p>
               <div className="flex flex-wrap gap-3">
                 {[
-                  { label: 'KI-Schulungen (Stufe 1–2)', href: '/ki-schulungen-mittelstand' },
+                  { label: 'KI ohne Berührungsängste für Einsteiger', href: '/schulungen/ki-von-anfang-an' },
                   { label: 'Sieben Prompt-Vorlagen für den Einstieg', href: '/blog/ki-prompts-die-wirklich-funktionieren' },
                   { label: 'KI-Automatisierung (Stufe 3–4)', href: '/ki-automatisierung-mittelstand' },
                   { label: 'KI-Agenten (Stufe 5–6)', href: '/ki-agenten-unternehmen' },

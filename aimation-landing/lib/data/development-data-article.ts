@@ -62,6 +62,7 @@ export const developmentDataArticle: EngineeringArticle = {
   ],
   sources: ['openai-persoenliche-konten', 'openai-firmenkonten', 'ollama-lokal', 'nvidia-spark-lokal', 'hetzner-kopien', 'azure-verarbeitung', 'eurlex-dsgvo'],
   related: [
+    { label: 'Im Datenschutzworkshop klären, welche Daten die KI braucht', href: '/schulungen/eu-ai-act-datenschutz' },
     { label: 'Wie ein Assistent auf freigegebenes Entwicklungswissen zugreift', href: '/blog/rag-engineering-wissen-versionen-quellen' },
     { label: 'Wie sich Maße am KI-generierten CAD-Modell prüfen lassen', href: '/blog/ki-cad-modell-zeichnung-deterministisch-pruefen' },
   ],

@@ -376,6 +376,10 @@ export const ENGINEERING_ARTICLES: EngineeringArticle[] = [
     ],
     "related": [
       {
+        "label": "Im Workshop einen Agenten mit Copilot Studio bauen",
+        "href": "/schulungen/copilot-studio-agenten"
+      },
+      {
         "label": "Wissenssicherung: Ablauf und Prototyp",
         "href": "/use-cases/knowledge-graph-management"
       },
@@ -537,6 +541,10 @@ export const ENGINEERING_ARTICLES: EngineeringArticle[] = [
       "nasa-configuration"
     ],
     "related": [
+      {
+        "label": "Im Workshop festlegen, wann ein KI-Workflow stoppen muss",
+        "href": "/schulungen/ki-workflows-automatisieren"
+      },
       {
         "label": "CAD-Konstruktion prüfen: eigene Video-Demo",
         "href": "/ai2cad/konstruktion-pruefen"

@@ -57,6 +57,7 @@ export const DRAWING_ARTICLE: VideoArticle = {
   ],
   sources: ['aimation-drawing', 'onshape-projection', 'onshape-drawing-dimensions'],
   related: [
+    { label: 'Im Workshop Zeichnung und CAD-Modell einer Welle vergleichen', href: '/schulungen/ki-technische-produktentwicklung' },
     { label: 'Die eigene technische Zeichnung in zwölf Punkten prüfen', href: '/checklisten/zeichnungspruefung' },
     { label: 'Wie ein KI-generiertes CAD-Modell gegen Sollmaße geprüft wird', href: '/blog/ki-cad-modell-zeichnung-deterministisch-pruefen' },
     { label: 'Die technische Zeichnung der Welle im Film ansehen', href: film },

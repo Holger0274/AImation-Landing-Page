@@ -228,7 +228,7 @@ export default async function KiPromptsPage({
               <p className="text-xs font-heading font-semibold text-gray-400 uppercase tracking-widest mb-4">Weiterführende Seiten</p>
               <div className="flex flex-wrap gap-3">
                 {[
-                  { label: 'KI-Schulungen für den Mittelstand', href: '/ki-schulungen-mittelstand' },
+                  { label: 'Schulung zu ChatGPT und Claude im Büro', href: '/schulungen/ki-im-buero' },
                   { label: 'KI-Beratung', href: '/ki-beratung-kmu' },
                   { label: 'Schatten-KI im Unternehmen', href: '/blog/schatten-ki-unternehmen' },
                   { label: 'Die 6 Stufen der KI-Nutzung', href: '/blog/6-stufen-ki-nutzung' },

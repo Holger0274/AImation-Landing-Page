@@ -538,6 +538,7 @@ export default async function BewertungsmethodenPage({
               <p className="text-xs font-heading font-semibold text-gray-400 uppercase tracking-widest mb-4">Weiterführende Seiten</p>
               <div className="flex flex-wrap gap-3">
                 {[
+                  { label: 'KI-Projekte im Workshop für Führungskräfte vergleichen', href: '/schulungen/ki-fuer-fuehrungskraefte' },
                   { label: 'Teil 1: KI-Projekte priorisieren mit RICE', href: '/blog/ki-projekte-priorisierung-rice' },
                   { label: 'KI-Beratung für den Mittelstand', href: '/ki-beratung-kmu' },
                   { label: 'KI-Umsetzung & Automatisierung', href: '/ki-automatisierung-mittelstand' },

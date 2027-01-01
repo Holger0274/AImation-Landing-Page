@@ -42,7 +42,7 @@ export const geometryArticles: EngineeringArticle[] = [
     contact: { title: 'Welche Zeichnung kostet Sie am meisten Zeit?', text: 'Im kostenlosen Erstgespräch schauen wir gemeinsam darauf, wo sich bei Ihren Ersatzteilen Arbeit einsparen lässt.' },
     sourceNote: 'Fiktiver Ersatzteilauftrag. Für den Geometrievergleich haben wir neun Positionen im CAD nachgerechnet. Die Aufwandsschätzung ist kein gemessener Kundenfall.',
     sources: ['bore-data', 'occt-cut', 'occt-volume', 'aimation-drawing'],
-    related: [{ label: 'Die Zeichnungsableitung am Beispiel einer Welle', href: '/blog/zeichnungsableitung-3d-modell-technische-zeichnung' },
+    related: [{ label: 'Zeichnungsmaße im KI-Workshop mit dem CAD-Modell abgleichen', href: '/schulungen/ki-technische-produktentwicklung' }, { label: 'Die Zeichnungsableitung am Beispiel einer Welle', href: '/blog/zeichnungsableitung-3d-modell-technische-zeichnung' },
       { label: 'Checkliste für die Zeichnungsprüfung', href: '/checklisten/zeichnungspruefung' }],
   },
   {

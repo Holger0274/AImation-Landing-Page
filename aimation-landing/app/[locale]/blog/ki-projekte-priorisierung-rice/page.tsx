@@ -541,6 +541,7 @@ export default async function RicePriorisierungPage({
               <p className="text-xs font-heading font-semibold text-gray-400 uppercase tracking-widest mb-4">Weiterführende Seiten</p>
               <div className="flex flex-wrap gap-3">
                 {[
+                  { label: 'Workshop für Führungskräfte zur Auswahl eines KI-Pilotprojekts', href: '/schulungen/ki-fuer-fuehrungskraefte' },
                   { label: 'KI-Beratung für den Mittelstand', href: '/ki-beratung-kmu' },
                   { label: 'KI-Umsetzung & Automatisierung', href: '/ki-automatisierung-mittelstand' },
                   { label: 'Wo steht Ihr Unternehmen bei KI?', href: '/blog/6-stufen-ki-nutzung' },

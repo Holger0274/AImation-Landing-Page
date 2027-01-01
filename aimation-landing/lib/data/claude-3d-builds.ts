@@ -20,7 +20,7 @@ export const claudeBuildsArticle: EngineeringArticle = {
   date: '2026-12-24',
   title: 'Claude 3D Builds liefert mir eine STEP-Datei. Und jetzt?',
   shortTitle: 'Claude 3D Builds und die erste Änderung',
-  searchTitle: 'Claude 3D Builds für CAD, STEP und 3D-Druck',
+  searchTitle: 'Claude 3D Builds: So erkennen Sie fehlende Maße',
   photo: {
     src: '/images/blog/claude-3d-builds/steckerhalter-3d-druck.webp',
     alt: 'Schwarzer Stecker in einer magentafarbenen Halterung aus dem 3D-Drucker neben der Handskizze.',
