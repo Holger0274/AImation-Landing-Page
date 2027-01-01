@@ -1,10 +1,15 @@
 'use client';
 
 import Copilot from '@lobehub/icons/es/Copilot/components/Color';
+import Claude from '@lobehub/icons/es/Claude/components/Color';
 import OpenAI from '@lobehub/icons/es/OpenAI/components/Mono';
 import Image from 'next/image';
 import { DraftingCompass, MousePointerClick, Workflow, ShieldCheck, UsersRound, PanelsTopLeft } from 'lucide-react';
 import type { WorkshopTopic } from '@/lib/data/workshop-plans';
+
+export function ClaudeIcon() {
+  return <span aria-hidden="true" className="inline-flex"><Claude size={23}/></span>;
+}
 
 export function OfficeIcon({ app, size = 25 }: { app: 'word' | 'outlook' | 'excel' | 'teams' | 'powerpoint' | 'copilot-studio'; size?: number }) {
   const format = app === 'word' || app === 'outlook' ? 'png' : 'svg';

@@ -1,3 +1,5 @@
+import CourseSwitcher from '@/components/pages/CourseSwitcher';
+import CourseFilm from '@/components/visuals/CourseFilm';
 import { QuestionBoard } from '@/components/visuals/TrainingSketches';
 import FirstStepsExercise from '@/components/pages/FirstStepsExercise';
 import { firstStepsFaqs, trainingLocationFaq } from '@/lib/data/faqs-ki-schulungen';
@@ -37,13 +39,16 @@ export default async function WorkshopPage({ params }: Props) {
   setRequestLocale(locale);
   const en = locale === 'en';
   const info = courseInfo(course, locale);
-  const firstSteps = info.slug === 'ki-von-anfang-an';
+  const { slug } = info;
+  const firstSteps = slug === 'ki-von-anfang-an';
   const next = workshops.find(w => w.slug === info.next)!;
   const parent = { href: '/ki-schulungen-mittelstand', label: en ? 'AI training' : 'KI-Schulungen' };
   return <><WorkshopSchema locale={locale} path={info.path} />
   <TopicPage locale={locale} path={info.path} label={info.name} parent={parent}
+    courseNav={<CourseSwitcher en={en} current={info.slug}/>}
+    courseFilm={<CourseFilm en={en} course={info.slug}/>}
     kicker={firstSteps ? (en ? 'No experience required' : 'KI-Kurs ohne Vorkenntnisse') : (en ? 'In-house training shaped by staff interviews' : 'Inhouse-Schulung mit Interviews vorab')}
-    primaryContact={firstSteps}
+    primaryContact
     faqVisual={firstSteps ? <QuestionBoard /> : undefined}
     introQuestion={firstSteps ? (en ? '“Could I break something?”' : '„Kann ich da etwas kaputt machen?“') : undefined}
     detailHref={firstSteps ? '#ausprobieren' : undefined}
@@ -51,7 +56,7 @@ export default async function WorkshopPage({ params }: Props) {
     title={info.heading} accent={info.accent} intro={info.intro}
     visual={firstSteps
       ? <FirstStepsExercise en={en} exercise={info.exercise} />
-      : <WorkshopExercise en={en} slug={info.slug} exercise={info.exercise} />}
+      : <WorkshopExercise en={en} slug={slug} exercise={info.exercise} />}
     facts={[info.level, en ? 'Based in Bamberg · On-site across Germany' : 'Aus Bamberg · Inhouse in ganz Deutschland', en ? 'Fixed price per team' : 'Festpreis für Ihr Team']}
     cta={firstSteps ? (en ? 'Request beginner training' : 'Einstiegskurs anfragen') : info.slug === 'eu-ai-act-datenschutz' ? (en ? 'Request EU AI Act training' : 'EU AI Act Schulung anfragen') : (en ? 'Plan your workshop' : 'Eigene Schulung planen')}
     closing={firstSteps ? {
@@ -85,6 +90,7 @@ export default async function WorkshopPage({ params }: Props) {
             ? (en ? <>Your first <span className="highlight">handover</span> with AI</> : <>Ihre erste <span className="highlight">Übergabe</span> mit KI</>)
             : (en ? <>What your team could <span className="highlight">practise</span></> : <>So könnte Ihr <span className="highlight">Team</span> üben</>)}</h2>
           <p>{info.outcome}</p>
+          {firstSteps && <CourseFilm en={en} course="handover"/>}
           {firstSteps && <p className={s.note}>{en
             ? 'The EU AI Act and data protection are part of this workshop. We check with IT which account to use, who can see your messages and whether the provider stores them or uses them for training.'
             : 'Zum Einstieg gehören auch EU AI Act und Datenschutz. Mit Ihrer IT klären wir, welches Konto Sie nutzen dürfen, wer die Eingaben sehen kann und ob der Anbieter sie speichert oder zum Training verwendet.'}</p>}

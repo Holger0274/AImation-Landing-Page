@@ -10,12 +10,12 @@ import TechnicalAtmosphere from '@/components/visuals/TechnicalAtmosphere';
 export type TopicFAQ = { question: string; answer: string };
 export { styles as topicStyles };
 
-export default function TopicPage({ locale, path, label, title, accent, intro, visual, facts, children, faqs, cta, related, parent, closing, kicker, detailLabel, detailHref, introQuestion, primaryContact, faqVisual }: {
+export default function TopicPage({ locale, path, label, title, accent, intro, visual, facts, children, faqs, cta, related, parent, closing, kicker, detailLabel, detailHref, introQuestion, primaryContact, faqVisual, courseNav, courseFilm }: {
   locale: string; path: string; label: string; title: string; accent: string; intro: string;
   visual: ReactNode; facts: string[]; children: ReactNode; faqs: TopicFAQ[]; cta: string;
   related: { href: string; label: string }[]; parent?: { href: string; label: string };
   kicker?: string; detailLabel?: string; detailHref?: string;
-  introQuestion?: string; primaryContact?: boolean; faqVisual?: ReactNode;
+  introQuestion?: string; primaryContact?: boolean; faqVisual?: ReactNode; courseNav?: ReactNode; courseFilm?: ReactNode;
   closing?: { title: string; description: string };
 }) {
   const en = locale === 'en';
@@ -32,10 +32,12 @@ export default function TopicPage({ locale, path, label, title, accent, intro, v
           {parent && <><a href={localizedPath(parent.href, locale)}>{parent.label}</a><span aria-hidden="true">/</span></>}
           <span aria-current="page">{label}</span>
         </nav>
+        {courseNav}
         <section className={styles.hero}>
           <div><div className={styles.eyebrow}>AImation / {kicker ?? label}</div><h1>{title} <span className="highlight">{accent}</span></h1>
             {introQuestion && <p className="mb-3 text-xl font-medium">{introQuestion}</p>}
             <p className={styles.intro}>{intro}</p>
+            {courseFilm}
             <div className={styles.heroActions}><a href={detailHref ?? '#einblick'} className="engineering-text-link">{detailLabel ?? (en ? 'Explore the details' : 'Den Einblick ansehen')} ↓</a><a href="#kontakt" className={primaryContact ? 'engineering-button' : 'engineering-text-link'}>{cta} ↗</a></div>
           </div>
           {visual}

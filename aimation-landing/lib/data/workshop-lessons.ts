@@ -85,7 +85,7 @@ export const lessons: Record<Exclude<WorkshopSlug, 'microsoft-365-copilot'>, Rec
     de: {
       title: 'ChatGPT und Claude im Berufsalltag | Inhouse-Schulung',
       heading: 'ChatGPT und Claude im', accent: 'Berufsalltag',
-      intro: 'Sie schreiben regelmäßig E-Mails und möchten ChatGPT oder Claude dabei nutzen. An einer Kundenanfrage üben Sie, wie Sie der KI eine Aufgabe erklären und ihren Entwurf Satz für Satz prüfen.',
+      intro: 'Die Antwort klingt gut. Fast hätten Sie auf „Senden“ geklickt. Dann fällt Ihnen auf, dass aus einem möglichen Versandtermin eine feste Lieferzusage wurde. Sie üben mit ChatGPT und Claude, solche Fehler zu finden und die Antwort zu korrigieren.',
       exercise: ['Was dürfen Sie dem Kunden zusagen?', 'Die Notiz aus dem Lager lautet „Versand am Freitag möglich“. Im Entwurf steht „Ihre Sendung kommt am Freitag an“.', 'Der Versand ist noch offen. Ein Ankunftstermin fehlt ganz. Schreiben Sie etwa „Wir prüfen, ob wir am Freitag versenden können, und melden uns dazu.“'],
       outcome: 'Sie nehmen eine Vorlage für wiederkehrende E-Mails mit. Darin stehen der Empfänger, der Anlass und die Fakten, die Sie bestätigen können.',
       steps: [
@@ -99,7 +99,7 @@ export const lessons: Record<Exclude<WorkshopSlug, 'microsoft-365-copilot'>, Rec
     en: {
       title: 'ChatGPT and Claude training for office teams',
       heading: 'ChatGPT and Claude at', accent: 'work',
-      intro: 'You write emails regularly and want to try ChatGPT or Claude. Use a customer enquiry to practise giving instructions and checking each sentence of the draft.',
+      intro: 'You almost hit Send. Then you notice the draft turned a possible shipping date into a firm delivery promise. Practise spotting and correcting these mistakes with ChatGPT and Claude.',
       exercise: ['What can you promise the customer?', 'A warehouse note says “Dispatch may be possible on Friday”. The draft says “Your order will arrive on Friday”.', 'Dispatch is still tentative. There is no arrival date. Try “We are checking whether we can ship on Friday and will get back to you.”'],
       outcome: 'Take away a reusable email template with space for the recipient, the purpose and the facts you can confirm.',
       steps: [
@@ -115,7 +115,7 @@ export const lessons: Record<Exclude<WorkshopSlug, 'microsoft-365-copilot'>, Rec
     de: {
       title: 'Microsoft 365 Copilot Schulung für Fortgeschrittene',
       heading: 'Microsoft 365 Copilot für', accent: 'Fortgeschrittene',
-      intro: 'Die Zusammenfassung einer E-Mail gelingt Ihnen schon. Jetzt brauchen Sie eine verlässliche Übergabe aus mehreren Quellen. Sie üben, wie Sie widersprüchliche Angaben in Outlook, Teams und Word sichtbar machen.',
+      intro: 'Die Fertigung wartet auf Ihre Freigabe. Im Teams-Protokoll steht Donnerstag, in Outlook fragt jemand nach einer Verschiebung. Sie lassen Copilot die Quellen gegenüberstellen und prüfen selbst, was für die Übergabe gilt.',
       exercise: ['Welcher Termin gilt?', 'Im Protokoll vom Montag steht „Freigabe am Donnerstag“. Am Mittwoch schreibt der Einkauf „Freigabe verschieben?“. Copilot meldet eine Verschiebung.', 'Eine Rückfrage ändert keinen Beschluss. Halten Sie den Donnerstag als letzten Beschluss fest. Kennzeichnen Sie die Frage des Einkaufs mit Datum und Quelle als offen.'],
       outcome: 'Ihre Vertretung sieht in einer Übergabe, was entschieden ist, wo der Beleg steht und wer noch antworten muss.',
       steps: [
@@ -129,7 +129,7 @@ export const lessons: Record<Exclude<WorkshopSlug, 'microsoft-365-copilot'>, Rec
     en: {
       title: 'Advanced Microsoft 365 Copilot training for teams',
       heading: 'Advanced Microsoft', accent: 'Copilot',
-      intro: 'You already summarise emails. Now you need a reliable handover based on several sources. Practise identifying conflicting statements across Outlook, Teams and Word.',
+      intro: 'Production is waiting for approval. The Teams minutes say Thursday, but an Outlook email asks about a delay. Use Copilot to compare the sources and decide what belongs in the handover.',
       exercise: ['Which date stands?', 'Monday’s minutes say “Approval on Thursday”. On Wednesday purchasing asks “Postpone approval?” Copilot reports a delay.', 'A question does not change a decision. Record Thursday as the last agreed date. Keep the purchasing question open with its date and source.'],
       outcome: 'Your colleague can see what was decided, where to find the evidence and who still needs to respond.',
       steps: [
@@ -205,7 +205,7 @@ export const lessons: Record<Exclude<WorkshopSlug, 'microsoft-365-copilot'>, Rec
     de: {
       title: 'Vibe Coding Workshop | Apps und Dashboards mit KI bauen',
       heading: 'Vibe Coding für Apps und', accent: 'Dashboards',
-      intro: 'Welche Prüfaufträge sind überfällig? Sie beschreiben in eigenen Worten, was Ihre Anwendung zeigen soll. Die KI schreibt einen ersten Entwurf. Gemeinsam bauen Sie aus einer Excel-Liste eine kleine Web-App und testen sie mit Beispieldaten.',
+      intro: 'Sie erinnern einen Kollegen an eine Prüfung. Er hat sie gestern erledigt. Warum steht der Auftrag noch auf Rot? Sie bauen mit KI aus einer Excel-Liste eine kleine Web-App und testen, ob das Dashboard die richtigen Aufträge anzeigt.',
       exercise: ['Welche Aufträge sind überfällig?', 'Heute ist der 12. Mai. Im Dashboard erscheinen zwei überfällige Aufträge. Prüfen Sie die drei Zeilen.', 'Nur W01 ist überfällig. W02 ist bereits erledigt und W03 erst heute fällig. Lassen Sie den Filter korrigieren und testen Sie ihn mit einem weiteren abgeschlossenen Auftrag.'],
       outcome: 'Am Ende haben Sie einen Prototyp mit Filter, Zähler und Detailansicht. Sie können selbst testen, ob die App bei fehlenden Terminen oder doppelten Zeilen richtig zählt.',
       steps: [
@@ -219,7 +219,7 @@ export const lessons: Record<Exclude<WorkshopSlug, 'microsoft-365-copilot'>, Rec
     en: {
       title: 'Vibe coding workshop | Build apps and dashboards with AI',
       heading: 'Vibe coding for apps and', accent: 'dashboards',
-      intro: 'Which inspections are overdue? Describe the view in plain language. AI drafts the code. Build a small web app from a spreadsheet and test it with sample data.',
+      intro: 'You remind a colleague about an inspection. They finished it yesterday. Why is it still marked overdue? Use AI to build a small web app from an Excel list and test which jobs the dashboard flags.',
       exercise: ['Which orders are overdue?', 'Today is 12 May. The dashboard flags two overdue inspections. Check the three rows.', 'Only W01 is overdue. W02 is complete and W03 is due today. Ask for a corrected filter and test it with another completed order.'],
       outcome: 'Take away a prototype with filters, a counter and a detail view. Test it with missing dates and duplicate lines.',
       steps: [
@@ -235,7 +235,7 @@ export const lessons: Record<Exclude<WorkshopSlug, 'microsoft-365-copilot'>, Rec
     de: {
       title: 'Copilot Studio Schulung | Eigene KI-Agenten erstellen',
       heading: 'Mit Copilot Studio eigene KI-Agenten', accent: 'erstellen',
-      intro: 'Der Vertrieb fragt immer wieder nach Lieferbedingungen. Sie bauen einen Agenten, der in freigegebenen Unterlagen nachschlägt und die passende Stelle nennt. Dann testen Sie, wann er eine Frage weitergeben muss.',
+      intro: 'Zum dritten Mal heute fragt der Vertrieb, was der Versand kostet. Sie bauen einen Agenten, der in freigegebenen Unterlagen nachschlägt und die passende Stelle nennt. Dann testen Sie, wann er eine Frage weitergeben muss.',
       exercise: ['Was darf der Agent antworten?', 'Der Kunde fragt nach Expressversand ins Ausland. In der hinterlegten Versandrichtlinie steht nur, was ein Standardpaket innerhalb Deutschlands kostet.',
         'Für diese Versandart fehlt ein Beleg. Der Agent soll die Lücke benennen, das Zielland erfragen und an den Versand verweisen. Den Inlandspreis darf er nicht übernehmen.'],
       outcome: 'Sie testen einen Prototyp mit beantwortbaren und offenen Fragen. Ihr Prüfprotokoll hält fest, welche Antworten stimmen und wo noch eine Quelle fehlt.',
@@ -250,7 +250,7 @@ export const lessons: Record<Exclude<WorkshopSlug, 'microsoft-365-copilot'>, Rec
     en: {
       title: 'Copilot Studio training | Build your own AI agents',
       heading: 'Build AI agents with Copilot', accent: 'Studio',
-      intro: 'Sales keeps asking about delivery terms. Build an agent that looks up approved documents and cites the relevant passage. Test when it should hand a question to a colleague.',
+      intro: 'Sales has asked for shipping rates three times today. Build an agent that looks up approved documents and cites the relevant passage. Test when it should hand a question to a colleague.',
       exercise: ['What can the agent say?', 'A customer asks about express shipping abroad. The policy only lists standard parcel rates within Germany.',
         'The policy does not cover that service. Ask for the destination and refer the request to shipping. The domestic rate does not apply.'],
       outcome: 'Test a prototype with questions it can answer and questions it should pass on. Record correct answers and missing sources in a test log.',
@@ -267,7 +267,7 @@ export const lessons: Record<Exclude<WorkshopSlug, 'microsoft-365-copilot'>, Rec
     de: {
       title: 'KI-Workflows automatisieren | Workshop für Unternehmen',
       heading: 'Wiederkehrende Abläufe mit KI', accent: 'automatisieren',
-      intro: 'Aus einer E-Mail soll eine Aufgabe für die Disposition werden. Im Workshop entwerfen Sie den Ablauf vom Posteingang bis zur Freigabe und testen ihn mit einer vollständigen und einer lückenhaften Anfrage.',
+      intro: '„Bitte wie beim letzten Mal.“ Für die Disposition fehlt die Stückzahl. Darf die KI den letzten Auftrag kopieren? Im Workshop entwerfen Sie den Ablauf vom Posteingang bis zur Freigabe und testen ihn mit einer vollständigen und einer lückenhaften Anfrage.',
       exercise: ['Wo muss der Ablauf stoppen?', 'In der E-Mail steht „Bitte dieselbe Menge wie zuletzt liefern“. Im System gibt es zwei frühere Aufträge mit unterschiedlichen Mengen.',
         'Der Ablauf darf eine Rückfrage vorbereiten. Das Feld für die Menge bleibt leer. Erst wenn die Disposition die Menge bestätigt, geht der Vorgang weiter.'],
       outcome: 'Sie nehmen einen Ablaufplan mit klaren Zuständigkeiten und Testfällen mit. Damit kann Ihre IT entscheiden, welche Schritte sie automatisiert.',
@@ -282,7 +282,7 @@ export const lessons: Record<Exclude<WorkshopSlug, 'microsoft-365-copilot'>, Rec
     en: {
       title: 'AI workflow automation workshop for teams',
       heading: 'Automate everyday tasks with AI', accent: 'workflows',
-      intro: 'An email should become a task for dispatch. Map the process from inbox to approval and test it with a complete request and one with missing details.',
+      intro: '“Same as last time, please.” Dispatch needs a quantity. Can AI copy the previous order? Map the process from inbox to approval and test it with a complete request and one with missing details.',
       exercise: ['Where should the workflow stop?', 'An email asks for “the same quantity as last time”. The system contains two previous orders with different quantities.',
         'Draft a clarification request and leave the quantity blank. Continue only when dispatch has confirmed the quantity.'],
       outcome: 'Take away a workflow diagram with clear responsibilities and test cases. IT can use it to decide which steps to automate.',

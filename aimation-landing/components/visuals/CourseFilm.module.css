@@ -1,0 +1,61 @@
+.film { position:relative; max-width:552px; margin-block:18px; padding-right:42px; }
+.film > svg { width:100%; overflow:visible; stroke:var(--ink); color:var(--ink); fill:none; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+.film button { position:absolute; right:0; bottom:0; width:44px; height:44px; display:grid; place-items:center; color:var(--muted); cursor:pointer; }
+.film button::before { content:''; position:absolute; inset:6px; border-radius:50%; border:1px solid var(--line-strong); }
+.film button:hover { color:var(--magenta-light); }
+.film button:hover::before { border-color:currentColor; }
+.paper { fill:#071013; }
+.fine { opacity:.78; stroke-width:1.2; }
+.pink,.flash,.ring,.tick,.hand,.redact,.question,.scan { stroke:var(--magenta-light); }
+.glass { fill:rgb(96 175 255 / 14%); stroke:var(--magenta-light); stroke-width:3; }
+.plane,.typing { fill:var(--magenta-light); stroke:var(--magenta-light); }
+.eye { transform-origin:99px 36px; animation:blink 4s infinite; }
+.wag { transform-origin:43px 125px; animation:wag .95s infinite alternate ease-in-out; }
+.head { transform-origin:72px 70px; animation:look 4s infinite ease-in-out; }
+.arm { transform-origin:76px 97px; animation:check 4s infinite ease-in-out; }
+.shackle { animation:latch 4s infinite ease-in-out; }
+.flash { animation:flash 4s infinite; }
+.redact { stroke-width:8; stroke-dasharray:78; animation:hideData 4s infinite ease-in-out; }
+.hand { stroke-width:3; transform-origin:55px 66px; animation:count 6s infinite; }
+.typing { animation:typing 1.5s ease-in-out infinite; }
+.typing:nth-of-type(2) { animation-delay:.18s; }
+.typing:nth-of-type(3) { animation-delay:.36s; }
+.question { transform-origin:53px 35px; animation:ask 3s ease-in-out infinite; }
+.flight { transform:translate(240px,65px); animation:flight 4s linear infinite; }
+.inspect { transform:translate(385px,68px); animation:inspect 4s infinite; }
+.tick { stroke-width:3.5; stroke-dasharray:32; animation:tick 4s infinite; }
+g:nth-of-type(2) > .tick { animation-delay:.4s; }
+g:nth-of-type(3) > .tick { animation-delay:.8s; }
+.slide { animation:measure 5s infinite; }
+.gear { animation:spin 4s infinite; }
+.scan { animation:scan 4s infinite; stroke-width:5; }
+.bar { fill:rgb(249 0 147 / 30%); stroke:var(--magenta-light); transform-origin:0 74px; animation:plot 4s infinite; }
+.bar:nth-child(even) { animation-delay:.3s; }
+.bar:nth-child(3n) { animation-delay:.6s; }
+.ring { stroke-width:3; stroke-dasharray:190; animation:mark 3.2s infinite; }
+.film[data-playing="false"] > svg * { animation-play-state:paused; }
+.film[data-started="false"] > svg * { animation-name:none; }
+@media(prefers-reduced-motion: reduce) {
+  /* Only an explicit play action can start the film here. */
+  .film[data-started="true"] > svg :is(.eye,.wag,.head,.arm,.shackle,.flash,.redact,.hand,.typing,.question,.flight,.inspect,.tick,.slide,.gear,.scan,.bar,.ring) {
+    animation-duration:4s !important; animation-iteration-count:infinite !important;
+  }
+}
+@keyframes blink { 0%,35%,42%,100% { transform:scaleY(1); } 38% { transform:scaleY(.08); } }
+@keyframes wag { from { transform:rotate(-21deg); } to { transform:rotate(32deg); } }
+@keyframes look { 0%,100% { transform:rotate(-8deg); } 35%,75% { transform:rotate(10deg); } }
+@keyframes check { 0%,100% { transform:rotate(-6deg); } 25% { transform:translate(24px,0) rotate(3deg); } 49%,65% { transform:translate(26px,4px) rotate(22deg); } }
+@keyframes latch { 0%,25%,100% { transform:translate(0,-17px); } 49%,90% { transform:translateY(0); } }
+@keyframes flash { 0%,45%,80%,100% { opacity:0; } 55%,70% { opacity:1; } }
+@keyframes hideData { 0%,16%,100% { stroke-dashoffset:78; } 47%,92% { stroke-dashoffset:0; } }
+@keyframes count { 0% { transform:rotate(0); } 42%,55% { transform:rotate(210deg); } 90%,100% { transform:rotate(360deg); } }
+@keyframes typing { 0%,65%,100% { transform:translateY(0); } 30% { transform:translateY(-11px); } }
+@keyframes ask { 0%,60%,100% { transform:rotate(-9deg); } 32%,81% { transform:rotate(12deg) scale(1.28); } }
+@keyframes flight { 0%,5% { transform:translate(142px,90px) rotate(-30deg); opacity:0; } 15% { opacity:1; } 30% { transform:translate(204px,64px) rotate(-5deg); } 64% { transform:translate(286px,83px) rotate(19deg); } 78% { opacity:1; } 95%,100% { transform:translate(357px,78px) rotate(-21deg); opacity:0; } }
+@keyframes inspect { 0%,100% { transform:translate(363px,43px); } 30% { transform:translate(402px,63px); } 52% { transform:translate(364px,88px); } 75% { transform:translate(401px,107px); } }
+@keyframes tick { 0%,21%,100% { stroke-dashoffset:32; } 35%,79% { stroke-dashoffset:0; } }
+@keyframes measure { 0%,100% { transform:translateX(78px); } 42%,80% { transform:translateX(0); } }
+@keyframes spin { 0% { transform:rotate(0); } 68%,100% { transform:rotate(180deg); } }
+@keyframes scan { 0%,100% { transform:translateY(0); } 50% { transform:translateY(40px); } }
+@keyframes plot { 0%,12%,100% { transform:scaleY(.12); } 55%,77% { transform:scaleY(1); } }
+@keyframes mark { 0%,15%,100% { stroke-dashoffset:190; } 63%,88% { stroke-dashoffset:0; } }

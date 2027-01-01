@@ -112,6 +112,15 @@ for (const lang of ['de', 'en'] as const) {
       const path = prefix + workshopPath(workshop.slug);
       await page.goto(path);
       await expect(main.locator('h1')).toBeVisible();
+      const switcher = main.locator('header nav details');
+      await switcher.locator('summary').click();
+      await expect(switcher.locator('ol a')).toHaveCount(workshops.length);
+      await expect(switcher.locator('ol a[aria-current="page"]')).toHaveAttribute('href', path);
+      await fits();
+      await switcher.locator('summary').click();
+      const film = main.locator('header [data-playing]');
+      await expect(film.locator('svg[role="img"]')).toBeVisible();
+      await expect(film.locator('button')).toBeVisible();
       if (['microsoft-365-copilot','copilot-fortgeschrittene'].includes(workshop.slug)) {
         for (const app of ['Outlook', 'Teams', 'Excel', 'PowerPoint']) await expect(main.locator('#kurs-copilot')).toContainText(app);
       }
@@ -165,6 +174,14 @@ for (const lang of ['de', 'en'] as const) {
         await expect(sample.getByRole('checkbox', { checked: true })).toHaveCount(0);
         await expect(options).toHaveCount(4);
       } else {
+        const choices = main.locator('aside button[aria-pressed]');
+        await expect(choices).toHaveCount(2);
+        await choices.first().click();
+        const feedback = main.locator('aside [role="status"]');
+        const first = await feedback.innerText();
+        expect(first.length).toBeGreaterThan(15);
+        await choices.last().click();
+        await expect(feedback).not.toHaveText(first);
         await main.locator('aside details summary').click();
         await expect(main.locator('aside details p')).toBeVisible();
         if (['ki-technische-produktentwicklung', 'copilot-studio-agenten', 'ki-workflows-automatisieren'].includes(workshop.slug)) {

@@ -1,4 +1,6 @@
 'use client';
+import { workshops } from '@/lib/data/workshops';
+import CourseFilm from '@/components/visuals/CourseFilm';
 import { TrainingProcess } from './WorkshopInterviews';
 import WorkshopCase from './WorkshopCase';
 import WorkshopPlanner from './WorkshopPlanner';
@@ -31,7 +33,8 @@ export default function KiSchulungenPage() {
         <div className={s.intro}>
           <p className="technical-label">{l('Inhouse · Bamberg, Franken und deutschlandweit', 'In-house · Bamberg, Franconia and across Germany')}</p>
           <h1>{l('KI-Schulungen für ', 'AI training for ')}<span className="highlight">{l('Unternehmen', 'companies')}</span></h1>
-          <p>{l('Ich bin Holger Peschke. Vor jeder Schulung frage ich Ihr Team, was es täglich aufhält. In kurzen Interviews zeigen mir Ihre Mitarbeiter die Arbeitsschritte. Daraus entwickle ich Ihre Übungen.', 'I’m Holger Peschke. I start with a short staff survey about daily frustrations. In interviews, your colleagues show me the steps involved. I turn those steps into exercises.')}</p>
+          <p>{l('Drei Mails, drei Liefertermine. Welcher gilt? Ich bin Holger Peschke und sammle solche Fälle vorab in einer kurzen Abfrage. In Interviews zeigt mir Ihr Team, wo es hakt. Daraus baue ich Ihre Übungen.', 'Three emails give three delivery dates. Which one stands? I’m Holger Peschke. I collect cases like this in a short survey. In interviews, your colleagues show me where they get stuck. I build exercises around those tasks.')}</p>
+          <CourseFilm en={en} course="overview"/>
           <div className={s.actions}>
             <a href="#kurse" className="engineering-text-link">{l('Alle Kurse', 'All courses')} ↓</a>
             <a href="#programm" className="engineering-text-link">{l('Passenden Kurs finden', 'Find your course')} ↓</a>
@@ -40,7 +43,7 @@ export default function KiSchulungenPage() {
           </div>
         </div>
         <section id="kurse" className={s.catalogue} aria-labelledby="course-heading">
-          <h2 id="course-heading">{l('Unsere Schulungen', 'Our workshops')}</h2>
+          <h2 id="course-heading">{l('Alle '+workshops.length+' KI-Schulungen', 'All '+workshops.length+' AI workshops')}</h2>
           <WorkshopList en={en} />
           <div className={s.request}>
             <button type="button" className="engineering-button" onClick={openLeadForm}>
